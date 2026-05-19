@@ -1,0 +1,15 @@
+=========================================
+Gradual Pattern Mining Results
+Total Patterns Found: 9
+Minimum Support Threshold: 10.00%
+=========================================
+
+Pattern: {Age+}                         | Support: 1.0000
+Pattern: {Salary+}                      | Support: 0.7143
+Pattern: {Vehicle+}                     | Support: 0.2857
+Pattern: {Age+, Salary+}                | Support: 0.7143
+Pattern: {Age+, Salary+, Vehicle+}      | Support: 0.2857
+Pattern: {Age+, Salary-}                | Support: 0.1429
+Pattern: {Age+, Vehicle+}               | Support: 0.2857
+Pattern: {Age+, Vehicle-}               | Support: 0.1429
+Pattern: {Salary+, Vehicle+}            | Support: 0.2857

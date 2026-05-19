@@ -1,0 +1,9 @@
+================ 1. Data Cleaning ================
+数据清洗完毕！
+- 剔除了 Date, Time 列
+- 剔除了含有 -200 (传感器缺失值) 的脏数据行
+原始维度: ? x 15 -> 干净数据维度: 827 x 13
+
+================ 2. Pattern Mining ================
+Algorithm: FGPMiner_2
+Min support threshold: 0.013

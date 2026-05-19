@@ -1,0 +1,269 @@
+================ 1. Data Cleaning ================
+数据清洗完毕！
+- 剔除了 Date, Time 列
+- 剔除了含有 -200 (传感器缺失值) 的脏数据行
+原始维度: ? x 15 -> 干净数据维度: 827 x 13
+
+================ 2. Pattern Mining ================
+Algorithm: FGPMiner_1
+Min support threshold: 0.05
+
+============= CPU 执行时间统计 =============
+Matrix_AND_Operation      :    143.335 ms
+Support_Evaluation        :   1516.163 ms
+Total_Algorithm_Time      :   1846.243 ms
+==========================================
+
+============= 内存占用统计 (Peak Memory) =============
+算法执行产生的峰值内存增量 : 89.123 MB
+======================================================
+
+================ 3. Frequent Gradual Patterns (247 found) ================
+Pattern: {CO(GT)+}                      | Support: 0.0847
+Pattern: {PT08.S1(CO)+}                 | Support: 0.6477
+Pattern: {NMHC(GT)+}                    | Support: 0.5109
+Pattern: {C6H6(GT)+}                    | Support: 0.3099
+Pattern: {PT08.S2(NMHC)+}               | Support: 0.6877
+Pattern: {NOx(GT)+}                     | Support: 0.3535
+Pattern: {PT08.S3(NOx)+}                | Support: 0.6695
+Pattern: {NO2(GT)+}                     | Support: 0.1792
+Pattern: {PT08.S4(NO2)+}                | Support: 0.6961
+Pattern: {PT08.S5(O3)+}                 | Support: 0.7954
+Pattern: {T+}                           | Support: 0.2373
+Pattern: {RH+}                          | Support: 0.5315
+Pattern: {AH+}                          | Support: 0.9274
+Pattern: {CO(GT)+, PT08.S1(CO)+}        | Support: 0.0654
+Pattern: {CO(GT)+, PT08.S1(CO)+, NMHC(GT)+} | Support: 0.0521
+Pattern: {CO(GT)+, PT08.S1(CO)+, C6H6(GT)+} | Support: 0.0533
+Pattern: {CO(GT)+, PT08.S1(CO)+, C6H6(GT)+, PT08.S2(NMHC)+} | Support: 0.0533
+Pattern: {CO(GT)+, PT08.S1(CO)+, PT08.S2(NMHC)+} | Support: 0.0545
+Pattern: {CO(GT)+, PT08.S1(CO)+, NOx(GT)+} | Support: 0.0533
+Pattern: {CO(GT)+, PT08.S1(CO)+, PT08.S4(NO2)+} | Support: 0.0533
+Pattern: {CO(GT)+, NMHC(GT)+}           | Support: 0.0642
+Pattern: {CO(GT)+, NMHC(GT)+, C6H6(GT)+} | Support: 0.0521
+Pattern: {CO(GT)+, NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+} | Support: 0.0521
+Pattern: {CO(GT)+, NMHC(GT)+, PT08.S2(NMHC)+} | Support: 0.0521
+Pattern: {CO(GT)+, NMHC(GT)+, PT08.S3(NOx)-} | Support: 0.0508
+Pattern: {CO(GT)+, NMHC(GT)+, PT08.S4(NO2)+} | Support: 0.0508
+Pattern: {CO(GT)+, C6H6(GT)+}           | Support: 0.0678
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S2(NMHC)+} | Support: 0.0678
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, NOx(GT)+} | Support: 0.0545
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-} | Support: 0.0521
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, NO2(GT)+} | Support: 0.0533
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S4(NO2)+} | Support: 0.0569
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {CO(GT)+, C6H6(GT)+, NOx(GT)+} | Support: 0.0545
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S3(NOx)-} | Support: 0.0521
+Pattern: {CO(GT)+, C6H6(GT)+, NO2(GT)+} | Support: 0.0533
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S4(NO2)+} | Support: 0.0569
+Pattern: {CO(GT)+, C6H6(GT)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {CO(GT)+, PT08.S2(NMHC)+}      | Support: 0.0678
+Pattern: {CO(GT)+, PT08.S2(NMHC)+, NOx(GT)+} | Support: 0.0545
+Pattern: {CO(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-} | Support: 0.0521
+Pattern: {CO(GT)+, PT08.S2(NMHC)+, NO2(GT)+} | Support: 0.0533
+Pattern: {CO(GT)+, PT08.S2(NMHC)+, PT08.S4(NO2)+} | Support: 0.0569
+Pattern: {CO(GT)+, PT08.S2(NMHC)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {CO(GT)+, NOx(GT)+}            | Support: 0.0702
+Pattern: {CO(GT)+, NOx(GT)+, PT08.S4(NO2)+} | Support: 0.0508
+Pattern: {CO(GT)+, NOx(GT)+, PT08.S5(O3)+} | Support: 0.0533
+Pattern: {CO(GT)+, PT08.S3(NOx)-}       | Support: 0.0617
+Pattern: {CO(GT)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0533
+Pattern: {CO(GT)+, NO2(GT)+}            | Support: 0.0593
+Pattern: {CO(GT)+, PT08.S4(NO2)+}       | Support: 0.0666
+Pattern: {CO(GT)+, PT08.S5(O3)+}        | Support: 0.0666
+Pattern: {PT08.S1(CO)+, NMHC(GT)+}      | Support: 0.1065
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, C6H6(GT)+} | Support: 0.0617
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+} | Support: 0.0617
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, PT08.S2(NMHC)+} | Support: 0.0666
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, NOx(GT)+} | Support: 0.0557
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, PT08.S3(NOx)-} | Support: 0.0642
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0508
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, NO2(GT)+} | Support: 0.0508
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, PT08.S4(NO2)+} | Support: 0.0654
+Pattern: {PT08.S1(CO)+, NMHC(GT)+, PT08.S5(O3)+} | Support: 0.0581
+Pattern: {PT08.S1(CO)+, C6H6(GT)+}      | Support: 0.1211
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S2(NMHC)+} | Support: 0.1211
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S2(NMHC)+, NOx(GT)+} | Support: 0.0617
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-} | Support: 0.0666
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0508
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S2(NMHC)+, NO2(GT)+} | Support: 0.0533
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S4(NO2)+} | Support: 0.0714
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S5(O3)+} | Support: 0.0605
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, NOx(GT)+} | Support: 0.0617
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S3(NOx)-} | Support: 0.0666
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0508
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, NO2(GT)+} | Support: 0.0533
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S4(NO2)+} | Support: 0.0714
+Pattern: {PT08.S1(CO)+, C6H6(GT)+, PT08.S5(O3)+} | Support: 0.0605
+Pattern: {PT08.S1(CO)+, PT08.S2(NMHC)+} | Support: 0.1332
+Pattern: {PT08.S1(CO)+, PT08.S2(NMHC)+, NOx(GT)+} | Support: 0.0630
+Pattern: {PT08.S1(CO)+, PT08.S2(NMHC)+, PT08.S3(NOx)-} | Support: 0.0690
+Pattern: {PT08.S1(CO)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0533
+Pattern: {PT08.S1(CO)+, PT08.S2(NMHC)+, NO2(GT)+} | Support: 0.0545
+Pattern: {PT08.S1(CO)+, PT08.S2(NMHC)+, PT08.S4(NO2)+} | Support: 0.0726
+Pattern: {PT08.S1(CO)+, PT08.S2(NMHC)+, PT08.S5(O3)+} | Support: 0.0605
+Pattern: {PT08.S1(CO)+, NOx(GT)+}       | Support: 0.1211
+Pattern: {PT08.S1(CO)+, NOx(GT)+, PT08.S3(NOx)-} | Support: 0.0605
+Pattern: {PT08.S1(CO)+, NOx(GT)+, NO2(GT)+} | Support: 0.0593
+Pattern: {PT08.S1(CO)+, NOx(GT)+, PT08.S4(NO2)+} | Support: 0.0593
+Pattern: {PT08.S1(CO)+, NOx(GT)+, PT08.S5(O3)+} | Support: 0.0617
+Pattern: {PT08.S1(CO)+, PT08.S3(NOx)-}  | Support: 0.1247
+Pattern: {PT08.S1(CO)+, PT08.S3(NOx)-, NO2(GT)+} | Support: 0.0521
+Pattern: {PT08.S1(CO)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0738
+Pattern: {PT08.S1(CO)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0654
+Pattern: {PT08.S1(CO)+, NO2(GT)+}       | Support: 0.0956
+Pattern: {PT08.S1(CO)+, NO2(GT)+, PT08.S4(NO2)+} | Support: 0.0557
+Pattern: {PT08.S1(CO)+, NO2(GT)+, PT08.S5(O3)+} | Support: 0.0545
+Pattern: {PT08.S1(CO)+, PT08.S4(NO2)+}  | Support: 0.1368
+Pattern: {PT08.S1(CO)+, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0642
+Pattern: {PT08.S1(CO)+, PT08.S5(O3)+}   | Support: 0.1295
+Pattern: {PT08.S1(CO)+, T+}             | Support: 0.0630
+Pattern: {PT08.S1(CO)+, RH+}            | Support: 0.0557
+Pattern: {PT08.S1(CO)+, RH-}            | Support: 0.0605
+Pattern: {PT08.S1(CO)+, AH+}            | Support: 0.0763
+Pattern: {NMHC(GT)+, C6H6(GT)+}         | Support: 0.1150
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+} | Support: 0.1150
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, NOx(GT)+} | Support: 0.0617
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-} | Support: 0.0714
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0545
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0508
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, NO2(GT)+} | Support: 0.0557
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S4(NO2)+} | Support: 0.0678
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S2(NMHC)+, PT08.S5(O3)+} | Support: 0.0605
+Pattern: {NMHC(GT)+, C6H6(GT)+, NOx(GT)+} | Support: 0.0617
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S3(NOx)-} | Support: 0.0714
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0545
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0508
+Pattern: {NMHC(GT)+, C6H6(GT)+, NO2(GT)+} | Support: 0.0557
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S4(NO2)+} | Support: 0.0678
+Pattern: {NMHC(GT)+, C6H6(GT)+, PT08.S5(O3)+} | Support: 0.0605
+Pattern: {NMHC(GT)+, PT08.S2(NMHC)+}    | Support: 0.1308
+Pattern: {NMHC(GT)+, PT08.S2(NMHC)+, NOx(GT)+} | Support: 0.0617
+Pattern: {NMHC(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-} | Support: 0.0738
+Pattern: {NMHC(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0557
+Pattern: {NMHC(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {NMHC(GT)+, PT08.S2(NMHC)+, NO2(GT)+} | Support: 0.0581
+Pattern: {NMHC(GT)+, PT08.S2(NMHC)+, PT08.S4(NO2)+} | Support: 0.0702
+Pattern: {NMHC(GT)+, PT08.S2(NMHC)+, PT08.S5(O3)+} | Support: 0.0630
+Pattern: {NMHC(GT)+, NOx(GT)+}          | Support: 0.1017
+Pattern: {NMHC(GT)+, NOx(GT)+, PT08.S3(NOx)-} | Support: 0.0593
+Pattern: {NMHC(GT)+, NOx(GT)+, NO2(GT)+} | Support: 0.0521
+Pattern: {NMHC(GT)+, NOx(GT)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {NMHC(GT)+, PT08.S3(NOx)-}     | Support: 0.1356
+Pattern: {NMHC(GT)+, PT08.S3(NOx)-, NO2(GT)+} | Support: 0.0508
+Pattern: {NMHC(GT)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0726
+Pattern: {NMHC(GT)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0678
+Pattern: {NMHC(GT)+, NO2(GT)+}          | Support: 0.0884
+Pattern: {NMHC(GT)+, PT08.S4(NO2)+}     | Support: 0.1126
+Pattern: {NMHC(GT)+, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0593
+Pattern: {NMHC(GT)+, PT08.S5(O3)+}      | Support: 0.1017
+Pattern: {NMHC(GT)+, T+}                | Support: 0.0702
+Pattern: {NMHC(GT)+, RH+}               | Support: 0.0545
+Pattern: {NMHC(GT)+, RH-}               | Support: 0.0642
+Pattern: {NMHC(GT)+, AH+}               | Support: 0.0642
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+}    | Support: 0.3087
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, NOx(GT)+} | Support: 0.1077
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, NOx(GT)+, PT08.S3(NOx)-} | Support: 0.0678
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, NOx(GT)+, NO2(GT)+} | Support: 0.0605
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, NOx(GT)+, PT08.S4(NO2)+} | Support: 0.0605
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, NOx(GT)+, PT08.S5(O3)+} | Support: 0.0581
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-} | Support: 0.1247
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, NO2(GT)+} | Support: 0.0605
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0751
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0666
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, NO2(GT)+} | Support: 0.0920
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, NO2(GT)+, PT08.S4(NO2)+} | Support: 0.0581
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, NO2(GT)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, PT08.S4(NO2)+} | Support: 0.1356
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0617
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, PT08.S5(O3)+} | Support: 0.1114
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, T+} | Support: 0.0630
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, RH+} | Support: 0.0545
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, RH-} | Support: 0.0642
+Pattern: {C6H6(GT)+, PT08.S2(NMHC)+, AH+} | Support: 0.0666
+Pattern: {C6H6(GT)+, NOx(GT)+}          | Support: 0.1077
+Pattern: {C6H6(GT)+, NOx(GT)+, PT08.S3(NOx)-} | Support: 0.0678
+Pattern: {C6H6(GT)+, NOx(GT)+, NO2(GT)+} | Support: 0.0605
+Pattern: {C6H6(GT)+, NOx(GT)+, PT08.S4(NO2)+} | Support: 0.0605
+Pattern: {C6H6(GT)+, NOx(GT)+, PT08.S5(O3)+} | Support: 0.0581
+Pattern: {C6H6(GT)+, PT08.S3(NOx)-}     | Support: 0.1259
+Pattern: {C6H6(GT)+, PT08.S3(NOx)-, NO2(GT)+} | Support: 0.0617
+Pattern: {C6H6(GT)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0751
+Pattern: {C6H6(GT)+, PT08.S3(NOx)-, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {C6H6(GT)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0666
+Pattern: {C6H6(GT)+, NO2(GT)+}          | Support: 0.0920
+Pattern: {C6H6(GT)+, NO2(GT)+, PT08.S4(NO2)+} | Support: 0.0581
+Pattern: {C6H6(GT)+, NO2(GT)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {C6H6(GT)+, PT08.S4(NO2)+}     | Support: 0.1356
+Pattern: {C6H6(GT)+, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0617
+Pattern: {C6H6(GT)+, PT08.S5(O3)+}      | Support: 0.1114
+Pattern: {C6H6(GT)+, T+}                | Support: 0.0630
+Pattern: {C6H6(GT)+, RH+}               | Support: 0.0545
+Pattern: {C6H6(GT)+, RH-}               | Support: 0.0642
+Pattern: {C6H6(GT)+, AH+}               | Support: 0.0666
+Pattern: {PT08.S2(NMHC)+, NOx(GT)+}     | Support: 0.1199
+Pattern: {PT08.S2(NMHC)+, NOx(GT)+, PT08.S3(NOx)-} | Support: 0.0726
+Pattern: {PT08.S2(NMHC)+, NOx(GT)+, NO2(GT)+} | Support: 0.0630
+Pattern: {PT08.S2(NMHC)+, NOx(GT)+, PT08.S4(NO2)+} | Support: 0.0617
+Pattern: {PT08.S2(NMHC)+, NOx(GT)+, PT08.S5(O3)+} | Support: 0.0605
+Pattern: {PT08.S2(NMHC)+, PT08.S3(NOx)-} | Support: 0.1489
+Pattern: {PT08.S2(NMHC)+, PT08.S3(NOx)-, NO2(GT)+} | Support: 0.0642
+Pattern: {PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0763
+Pattern: {PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0533
+Pattern: {PT08.S2(NMHC)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0726
+Pattern: {PT08.S2(NMHC)+, NO2(GT)+}     | Support: 0.1029
+Pattern: {PT08.S2(NMHC)+, NO2(GT)+, PT08.S4(NO2)+} | Support: 0.0581
+Pattern: {PT08.S2(NMHC)+, NO2(GT)+, PT08.S5(O3)+} | Support: 0.0521
+Pattern: {PT08.S2(NMHC)+, PT08.S4(NO2)+} | Support: 0.1477
+Pattern: {PT08.S2(NMHC)+, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0642
+Pattern: {PT08.S2(NMHC)+, PT08.S5(O3)+} | Support: 0.1186
+Pattern: {PT08.S2(NMHC)+, T+}           | Support: 0.0666
+Pattern: {PT08.S2(NMHC)+, RH+}          | Support: 0.0593
+Pattern: {PT08.S2(NMHC)+, RH-}          | Support: 0.0678
+Pattern: {PT08.S2(NMHC)+, AH+}          | Support: 0.0690
+Pattern: {PT08.S2(NMHC)+, AH-}          | Support: 0.0533
+Pattern: {NOx(GT)+, PT08.S3(NOx)-}      | Support: 0.1102
+Pattern: {NOx(GT)+, PT08.S3(NOx)-, NO2(GT)+} | Support: 0.0533
+Pattern: {NOx(GT)+, PT08.S3(NOx)-, PT08.S4(NO2)+} | Support: 0.0630
+Pattern: {NOx(GT)+, PT08.S3(NOx)-, PT08.S5(O3)+} | Support: 0.0605
+Pattern: {NOx(GT)+, NO2(GT)+}           | Support: 0.1041
+Pattern: {NOx(GT)+, NO2(GT)+, PT08.S4(NO2)+} | Support: 0.0545
+Pattern: {NOx(GT)+, NO2(GT)+, PT08.S5(O3)+} | Support: 0.0557
+Pattern: {NOx(GT)+, PT08.S4(NO2)+}      | Support: 0.1102
+Pattern: {NOx(GT)+, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0581
+Pattern: {NOx(GT)+, PT08.S5(O3)+}       | Support: 0.1162
+Pattern: {NOx(GT)+, T+}                 | Support: 0.0593
+Pattern: {NOx(GT)+, RH+}                | Support: 0.0557
+Pattern: {NOx(GT)+, RH-}                | Support: 0.0605
+Pattern: {NOx(GT)+, AH+}                | Support: 0.0630
+Pattern: {PT08.S3(NOx)+, NO2(GT)-}      | Support: 0.0872
+Pattern: {PT08.S3(NOx)+, NO2(GT)-, PT08.S4(NO2)-} | Support: 0.0569
+Pattern: {PT08.S3(NOx)+, PT08.S4(NO2)-} | Support: 0.1416
+Pattern: {PT08.S3(NOx)+, PT08.S4(NO2)-, PT08.S5(O3)-} | Support: 0.0714
+Pattern: {PT08.S3(NOx)+, PT08.S5(O3)-}  | Support: 0.1271
+Pattern: {PT08.S3(NOx)+, T-}            | Support: 0.0654
+Pattern: {PT08.S3(NOx)+, RH+}           | Support: 0.0617
+Pattern: {PT08.S3(NOx)+, RH-}           | Support: 0.0593
+Pattern: {PT08.S3(NOx)+, AH-}           | Support: 0.0714
+Pattern: {NO2(GT)+, PT08.S4(NO2)+}      | Support: 0.0908
+Pattern: {NO2(GT)+, PT08.S4(NO2)+, PT08.S5(O3)+} | Support: 0.0545
+Pattern: {NO2(GT)+, PT08.S5(O3)+}       | Support: 0.0981
+Pattern: {NO2(GT)+, T+}                 | Support: 0.0630
+Pattern: {NO2(GT)+, RH-}                | Support: 0.0642
+Pattern: {NO2(GT)+, AH+}                | Support: 0.0569
+Pattern: {PT08.S4(NO2)+, PT08.S5(O3)+}  | Support: 0.1283
+Pattern: {PT08.S4(NO2)+, T+}            | Support: 0.0654
+Pattern: {PT08.S4(NO2)+, RH+}           | Support: 0.0605
+Pattern: {PT08.S4(NO2)+, RH-}           | Support: 0.0630
+Pattern: {PT08.S4(NO2)+, AH+}           | Support: 0.0775
+Pattern: {PT08.S5(O3)+, T+}             | Support: 0.0642
+Pattern: {PT08.S5(O3)+, RH+}            | Support: 0.0581
+Pattern: {PT08.S5(O3)+, RH-}            | Support: 0.0557
+Pattern: {PT08.S5(O3)+, AH+}            | Support: 0.0775
+Pattern: {T+, RH-}                      | Support: 0.0872
+Pattern: {T+, RH-, AH-}                 | Support: 0.0521
+Pattern: {T+, AH+}                      | Support: 0.0654
+Pattern: {T+, AH-}                      | Support: 0.0521
+Pattern: {RH+, AH+}                     | Support: 0.0835
+======================================================================
