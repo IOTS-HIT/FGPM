@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="RemoteTargetsManager">
+    <targets>
+      <target name="zj@10.249.42.148:22" type="ssh/sftp" uuid="2f30d650-6de5-414a-9930-f487302bf0d1">
+        <config>
+          <option name="projectRootOnTarget" value="/home/zj/FGP" />
+          <option name="serverName" value="zj@10.249.42.148:22 key" />
+        </config>
+        <ContributedStateBase type="JavaLanguageRuntime">
+          <config>
+            <option name="javaVersionString" value="17.0.18" />
+          </config>
+        </ContributedStateBase>
+      </target>
+    </targets>
+  </component>
+</project>

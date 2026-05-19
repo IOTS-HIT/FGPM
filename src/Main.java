@@ -30,10 +30,10 @@ public class Main {
         // ==================== 1. 参数配置 ====================
         String rawFilePath      = "dataset/rawData/air_quality1k.csv";
         String standardFilePath = "dataset/standardData/air_quality1k_clean.csv";
-        double minSupp          = 0.009;
+        double minSupp          = 0.008;
 
         // ★ 切换算法：修改此处即可
-        AlgoChoice algo = AlgoChoice.FGPMINER;
+        AlgoChoice algo = AlgoChoice.SGRITE;
 
         // ==================== 2. 输出文件路径 ====================
         File rawFile = new File(rawFilePath);
