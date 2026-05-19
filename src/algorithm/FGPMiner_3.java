@@ -6,104 +6,114 @@ import util.TimeLogger;
 import java.util.*;
 
 /**
- * FGPMiner variant 3 — Optimization: heuristic pre-DFS pruning.
+ * FGPMiner 变体 3 (FGPM_prun) —— 仅启发式上界剪枝优化
  *
- * Before running the full O(n²) memoized DFS for support evaluation,
- * three fast upper-bound checks are performed on the matrix:
- *   1. max out-degree < minL  → impossible to have path of length minL
- *   2. active nodes < minL    → not enough nodes for a path
- *   3. total edges < minL*(minL+1)/2 → insufficient edge density
- * If any check fails, DFS is skipped and support is set to 0.
- * Uses FullMatrix + O(n) hash-dedup 1-itemset support.
+ * 与 SGriteMiner 的唯一区别：
+ *   在多项集 DFS 每次候选评估前，先执行三重上界剪枝：
+ *     ① 最大出度  ≥ minL
+ *     ② 活跃节点数 ≥ minL
+ *     ③ 总边数    ≥ minL*(minL+1)/2
+ *   任一不满足则直接返回，跳过 DFS 并剪掉整棵子树。
+ *
+ * 1-项集阶段与 SGriteMiner 完全相同（无 LCSE，完整 O(n²) 构建）。
+ * 矩阵类型与 SGriteMiner 相同（AdjacencyMatrix byte[n²]），公平单点对比。
  */
 public class FGPMiner_3 {
 
     public List<GradualPattern> mine(Dataset dataset, double minSupp) {
-        int numRows = dataset.getNumRows();
-        int numCols = dataset.getNumCols();
-        int minL = (int) Math.ceil(minSupp * (numRows - 1));
+        int n = dataset.getNumRows();
+        int m = dataset.getNumCols();
+        // 预计算最短频繁路径长度
+        int minL = (int) Math.ceil(minSupp * (n - 1));
 
-        Map<Integer, IMatrix> incMatrices = new HashMap<>();
-        Map<Integer, IMatrix> decMatrices = new HashMap<>();
-        List<GradualPattern> frequentPositive1Itemsets = new ArrayList<>();
-        List<GradualPattern> allFrequentPatterns = new ArrayList<>();
+        Map<Integer, AdjacencyMatrix> incMatrices = new HashMap<>();
+        Map<Integer, AdjacencyMatrix> decMatrices = new HashMap<>();
+        List<GradualPattern> frequentPos1 = new ArrayList<>();
+        List<GradualPattern> result = new ArrayList<>();
 
-        // ── Step 1: O(n) hash-dedup + delayed matrix construction ──
-        for (int i = 0; i < numCols; i++) {
-            Set<Double> uniqueValues = new HashSet<>();
-            for (int r = 0; r < numRows; r++) {
-                uniqueValues.add(dataset.getValue(r, i));
+        // ===== Step 1: Baseline 初始化（无 LCSE，与 SGriteMiner 完全相同）=====
+        for (int i = 0; i < m; i++) {
+            AdjacencyMatrix incMatrix = new AdjacencyMatrix(n);
+            for (int u = 0; u < n; u++) {
+                for (int v = 0; v < n; v++) {
+                    if (u != v && dataset.getValue(u, i) < dataset.getValue(v, i))
+                        incMatrix.set(u, v);
+                }
             }
-            double supp = (double) (uniqueValues.size() - 1) / (numRows - 1);
+
+            GradualItem itemPlus = new GradualItem(i, dataset.getAttributeName(i), Variation.INCREASING);
+            GradualPattern pPlus = new GradualPattern(itemPlus);
+            pPlus.setAdjacencyMatrix(incMatrix);
+
+            TimeLogger.start("Support_Evaluation");
+            double supp = SupportEvaluator.evaluateSupport(pPlus);
+            TimeLogger.stop("Support_Evaluation");
 
             if (supp >= minSupp) {
-                FullMatrix incMatrix = new FullMatrix(numRows);
-                for (int u = 0; u < numRows; u++) {
-                    for (int v = 0; v < numRows; v++) {
-                        if (u != v && dataset.getValue(u, i) < dataset.getValue(v, i)) {
-                            incMatrix.set(u, v);
-                        }
-                    }
-                }
-
-                GradualItem itemPlus = new GradualItem(i, dataset.getAttributeName(i), Variation.INCREASING);
-                GradualPattern pPlus = new GradualPattern(itemPlus);
-                pPlus.setMatrix(incMatrix);
-                pPlus.setSupport(supp);
-
-                frequentPositive1Itemsets.add(pPlus);
-                allFrequentPatterns.add(pPlus);
+                frequentPos1.add(pPlus);
+                result.add(pPlus);
                 incMatrices.put(i, incMatrix);
-                decMatrices.put(i, incMatrix.complement());
+                decMatrices.put(i, incMatrix.transpose());
                 util.MemoryLogger.check();
             }
         }
 
-        // ── Step 2 & 3: DFS expansion with pruning support evaluator ──
-        for (GradualPattern prefix : frequentPositive1Itemsets) {
-            int lastAttrIndex = prefix.getItems().get(0).getAttributeIndex();
-            dfsExpand(prefix, lastAttrIndex, minSupp, minL, numCols, incMatrices, decMatrices, dataset, allFrequentPatterns);
+        // ===== Step 2: DFS 扩展（带三重上界剪枝）=====
+        for (GradualPattern prefix : frequentPos1) {
+            int lastIdx = prefix.getItems().get(0).getAttributeIndex();
+            dfsExpand(prefix, lastIdx, minSupp, minL, m,
+                    incMatrices, decMatrices, dataset, result);
         }
-
-        return allFrequentPatterns;
+        return result;
     }
 
-    private void dfsExpand(GradualPattern prefix, int lastAttrIndex, double minSupp, int minL, int numCols,
-                           Map<Integer, IMatrix> incMatrices, Map<Integer, IMatrix> decMatrices,
-                           Dataset dataset, List<GradualPattern> allFrequentPatterns) {
-        for (int nextAttr = lastAttrIndex + 1; nextAttr < numCols; nextAttr++) {
-            if (!incMatrices.containsKey(nextAttr)) continue;
+    private void dfsExpand(GradualPattern prefix, int lastIdx,
+                           double minSupp, int minL, int m,
+                           Map<Integer, AdjacencyMatrix> incMatrices,
+                           Map<Integer, AdjacencyMatrix> decMatrices,
+                           Dataset dataset, List<GradualPattern> result) {
+        for (int next = lastIdx + 1; next < m; next++) {
+            if (!incMatrices.containsKey(next)) continue;
+            String name = dataset.getAttributeName(next);
 
-            GradualItem itemPlus = new GradualItem(nextAttr, dataset.getAttributeName(nextAttr), Variation.INCREASING);
-            processCandidate(prefix, itemPlus, incMatrices.get(nextAttr), nextAttr, minSupp, minL, numCols, incMatrices, decMatrices, dataset, allFrequentPatterns);
+            processCandidate(prefix,
+                    new GradualItem(next, name, Variation.INCREASING),
+                    incMatrices.get(next), next, minSupp, minL, m,
+                    incMatrices, decMatrices, dataset, result);
 
-            GradualItem itemMinus = new GradualItem(nextAttr, dataset.getAttributeName(nextAttr), Variation.DECREASING);
-            processCandidate(prefix, itemMinus, decMatrices.get(nextAttr), nextAttr, minSupp, minL, numCols, incMatrices, decMatrices, dataset, allFrequentPatterns);
+            processCandidate(prefix,
+                    new GradualItem(next, name, Variation.DECREASING),
+                    decMatrices.get(next), next, minSupp, minL, m,
+                    incMatrices, decMatrices, dataset, result);
         }
     }
 
-    private void processCandidate(GradualPattern prefix, GradualItem newItem, IMatrix itemMatrix,
-                                  int nextAttr, double minSupp, int minL, int numCols,
-                                  Map<Integer, IMatrix> incMatrices, Map<Integer, IMatrix> decMatrices,
-                                  Dataset dataset, List<GradualPattern> allFrequentPatterns) {
+    private void processCandidate(GradualPattern prefix, GradualItem newItem,
+                                  AdjacencyMatrix itemMatrix, int nextAttr,
+                                  double minSupp, int minL, int m,
+                                  Map<Integer, AdjacencyMatrix> incMatrices,
+                                  Map<Integer, AdjacencyMatrix> decMatrices,
+                                  Dataset dataset, List<GradualPattern> result) {
         List<GradualItem> newItems = new ArrayList<>(prefix.getItems());
         newItems.add(newItem);
         GradualPattern candidate = new GradualPattern(newItems);
 
         TimeLogger.start("Matrix_AND_Operation");
-        IMatrix candidateMatrix = prefix.getMatrix().and(itemMatrix);
+        AdjacencyMatrix candMatrix = prefix.getAdjacencyMatrix().and(itemMatrix);
         TimeLogger.stop("Matrix_AND_Operation");
-        candidate.setMatrix(candidateMatrix);
+        candidate.setAdjacencyMatrix(candMatrix);
 
+        // [剪枝核心] 三重上界检查，通过后才执行 DFS
         TimeLogger.start("Support_Evaluation");
-        double supp = SupportEvaluator.evaluateSupportWithPruning(candidate, minL);
+        double supp = SupportEvaluator3.evaluateSupportWithPruning(candidate, minL);
         TimeLogger.stop("Support_Evaluation");
 
         util.MemoryLogger.check();
 
         if (supp >= minSupp) {
-            allFrequentPatterns.add(candidate);
-            dfsExpand(candidate, nextAttr, minSupp, minL, numCols, incMatrices, decMatrices, dataset, allFrequentPatterns);
+            result.add(candidate);
+            dfsExpand(candidate, nextAttr, minSupp, minL, m,
+                    incMatrices, decMatrices, dataset, result);
         }
     }
 }

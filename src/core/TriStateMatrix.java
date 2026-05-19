@@ -1,121 +1,124 @@
 package core;
 
-import java.util.BitSet;
-
 /**
- * 优化点 2：基于"三元上三角矩阵"的邻接矩阵
- * 仅存储上三角 (i < j)，利用单个 BitSet[] 数组的位偏移模拟三元逻辑：
- * - 每个 BitSet 的 [0, size-1] 位存储 lt 关系
- * - 每个 BitSet 的 [size, 2*size-1] 位存储 gt 关系
+ * 压缩三元拓扑矩阵 (CTTM - Condensed Ternary Topological Matrix) —— 优化点 2
+ *
+ * 核心设计：
+ *   仅存储上三角区域 (i < j)，使用单一 byte[] 扁平数组。
+ *   状态编码（每格 1 字节，与 AdjacencyMatrix 的每格 1 字节完全对等）：
+ *     0  = 无边 (incomparable / equal)
+ *     1  = 前向边 i→j  (val_i < val_j，递增方向)
+ *     2  = 后向边 j→i  (val_i > val_j，逆向)
+ *
+ * 内存对比（公平基准：同一字节粒度）：
+ *   AdjacencyMatrix : n² 字节
+ *   TriStateMatrix  : n*(n-1)/2 字节  ← 严格等于前者的一半
+ *
+ * AND 操作对比：
+ *   AdjacencyMatrix.and() : 处理 n² 个字节
+ *   TriStateMatrix.and()  : 处理 n*(n-1)/2 个字节  ← 严格等于前者的一半
+ *
+ * 索引公式（i < j）：
+ *   idx(i, j) = i*n - i*(i+1)/2 + j - i - 1
+ *
+ * 验证（n=4，共 6 格）：
+ *   (0,1)→0  (0,2)→1  (0,3)→2
+ *   (1,2)→3  (1,3)→4
+ *   (2,3)→5
  */
 public class TriStateMatrix {
-    private final int size;
-    // 使用一个 BitSet 数组来存储上三角矩阵的三元状态
-    // 每个 BitSet 的前 size 位存储 lt 关系，后 size 位存储 gt 关系
-    private final BitSet[] upperTriangularBits; // 存储上三角部分的 lt 和 gt 状态
 
-    public TriStateMatrix(int size) {
-        this.size = size;
-        this.upperTriangularBits = new BitSet[size];
-        for (int i = 0; i < size; i++) {
-            // 每个 BitSet 至少需要 2 * size 位来存储 lt 和 gt 状态
-            this.upperTriangularBits[i] = new BitSet(2 * size);
-        }
-    }
-
+    private final int n;
     /**
-     * 设置三元状态 (强制保证 i < j)
-     * 在单个 BitSet 中，通过偏移量区分 lt 和 gt 状态
+     * 上三角扁平数组，大小 n*(n-1)/2 字节
+     * upper[idx(i,j)] ∈ {0, 1, 2}
      */
-    public void setRelation(int i, int j, boolean isLessThan) {
-        if (i >= j) return;
-        if (isLessThan) {
-            upperTriangularBits[i].set(j); // 设置 lt 状态位
-            upperTriangularBits[i].clear(j + size); // 确保 gt 状态位为 0
-        } else {
-            upperTriangularBits[i].set(j + size); // 设置 gt 状态位
-            upperTriangularBits[i].clear(j); // 确保 lt 状态位为 0
-        }
-    }
+    private final byte[] upper;
 
-    // 获取 LT 状态的 BitSet 行 (克隆，避免外部修改)
-    public BitSet getLtRow(int i) {
-        BitSet ltRow = (BitSet) upperTriangularBits[i].clone();
-        ltRow.clear(size, 2 * size); // 清除 gt 状态位
-        return ltRow;
-    }
-
-    // 获取 GT 状态的 BitSet 行 (克隆，避免外部修改)
-    public BitSet getGtRow(int i) {
-        BitSet gtRow = (BitSet) upperTriangularBits[i].clone();
-        gtRow.clear(0, size); // 清除 lt 状态位
-        // 将 gt 状态位移动到 BitSet 的起始部分，以便像普通 BitSet 一样使用
-        // 由于 BitSet 没有直接的位移操作，这里需要逐位拷贝或者重新构建
-        BitSet shiftedGtRow = new BitSet(size);
-        for (int j = gtRow.nextSetBit(size); j >= 0; j = gtRow.nextSetBit(j + 1)) {
-            shiftedGtRow.set(j - size);
-        }
-        return shiftedGtRow;
-    }
-
-    public int getSize() {
-        return size;
+    public TriStateMatrix(int n) {
+        this.n = n;
+        this.upper = new byte[n * (n - 1) / 2];
     }
 
     /**
-     * 并行按位与 (AND)：直接消化了 ?*1=?, 1*0=? 等三元碰撞逻辑
-     * 在单个 BitSet 中进行操作
+     * 计算上三角线性索引，要求 i < j
+     * idx(i,j) = i*n - i*(i+1)/2 + j - i - 1
+     */
+    public int idx(int i, int j) {
+        return i * n - ((i * (i + 1)) >> 1) + j - i - 1;
+    }
+
+    /**
+     * 计算节点 i 所在行的起始偏移（供评估器批量访问）
+     * rowStart(i) = i*n - i*(i+1)/2
+     */
+    public int rowStart(int i) {
+        return i * n - ((i * (i + 1)) >> 1);
+    }
+
+    /**
+     * 设置 (i, j) 处的拓扑关系（要求 i < j）
+     *   isForward=true  → state=1，前向边 i→j (val_i < val_j)
+     *   isForward=false → state=2，后向边 j→i (val_i > val_j)
+     *   相等时不调用此方法，保持 state=0
+     */
+    public void setRelation(int i, int j, boolean isForward) {
+        if (i >= j) return;
+        upper[idx(i, j)] = isForward ? (byte) 1 : (byte) 2;
+    }
+
+    /** 读取 (i, j) 处的状态（要求 i < j） */
+    public byte getState(int i, int j) {
+        return upper[idx(i, j)];
+    }
+
+    public int getSize()    { return n; }
+    public byte[] getUpper(){ return upper; }
+
+    /**
+     * 三元 AND 运算（CTTM 核心操作）
+     *
+     * 规则（与论文 Table 1 对应）：
+     *   state_a == state_b && state_a != 0  →  保留 state_a（双方一致）
+     *   否则                                →  0（矛盾或含无边项）
+     *
+     * 处理量：n*(n-1)/2 个字节，严格为 AdjacencyMatrix AND 的一半。
      */
     public TriStateMatrix and(TriStateMatrix other) {
-        TriStateMatrix result = new TriStateMatrix(this.size);
-        for (int i = 0; i < this.size; i++) {
-            // 克隆当前 BitSet，然后与 other 的对应 BitSet 进行 AND 操作
-            result.upperTriangularBits[i] = (BitSet) this.upperTriangularBits[i].clone();
-            result.upperTriangularBits[i].and(other.upperTriangularBits[i]);
+        if (this.n != other.n)
+            throw new IllegalArgumentException("矩阵维度不一致！");
+        TriStateMatrix result = new TriStateMatrix(n);
+        byte[] a = this.upper, b = other.upper, c = result.upper;
+        for (int k = 0; k < a.length; k++) {
+            c[k] = (a[k] != 0 && a[k] == b[k]) ? a[k] : 0;
         }
         return result;
     }
 
     /**
-     * O(1)极速互补：递减矩阵直接颠倒 lt 和 gt 状态
-     * 通过交换 BitSet 中的 lt 和 gt 部分来实现
+     * O(n*(n-1)/2) 互补操作：递增矩阵 ↔ 递减矩阵
+     * 只需将 1↔2 互换，无需转置，比 AdjacencyMatrix.transpose() 更快
      */
     public TriStateMatrix getComplement() {
-        TriStateMatrix result = new TriStateMatrix(this.size);
-        for (int i = 0; i < this.size; i++) {
-            BitSet currentBits = this.upperTriangularBits[i];
-            BitSet complementedBits = new BitSet(2 * size);
-
-            // 复制 gt 部分到新 BitSet 的 lt 部分
-            for (int j = currentBits.nextSetBit(size); j >= 0 && j < 2 * size; j = currentBits.nextSetBit(j + 1)) {
-                complementedBits.set(j - size); // gt (j) -> lt (j-size)
-            }
-            // 复制 lt 部分到新 BitSet 的 gt 部分
-            for (int j = currentBits.nextSetBit(0); j >= 0 && j < size; j = currentBits.nextSetBit(j + 1)) {
-                complementedBits.set(j + size); // lt (j) -> gt (j+size)
-            }
-            result.upperTriangularBits[i] = complementedBits;
+        TriStateMatrix result = new TriStateMatrix(n);
+        byte[] src = this.upper, dst = result.upper;
+        for (int k = 0; k < src.length; k++) {
+            if      (src[k] == 1) dst[k] = 2;
+            else if (src[k] == 2) dst[k] = 1;
+            // else: 0 → 0（无边保持不变）
         }
         return result;
     }
 
+    /** 调试用：打印上三角拓扑关系 */
     public void printMatrix() {
-        System.out.println("Upper Triangular Tri-State Representation:");
-        for (int i = 0; i < size; i++) {
-            for (int j = i + 1; j < size; j++) {
-                boolean isLt = upperTriangularBits[i].get(j);
-                boolean isGt = upperTriangularBits[i].get(j + size);
-
-                if (isLt && !isGt) {
-                    System.out.println(i + " -> " + j + " (State LT)");
-                } else if (!isLt && isGt) {
-                    System.out.println(i + " <- " + j + " (State GT)");
-                } else if (!isLt && !isGt) {
-                    // System.out.println(i + " <-> " + j + " (State UNKNOWN/NO_RELATION)");
-                } else {
-                    // This case should ideally not happen if setRelation is used correctly
-                    System.out.println(i + " <-> " + j + " (State CONTRADICTION)");
-                }
+        System.out.println("CTTM Upper Triangle (n=" + n + ", size=" + upper.length + " bytes):");
+        for (int i = 0; i < n; i++) {
+            int rs = rowStart(i);
+            for (int j = i + 1; j < n; j++) {
+                byte s = upper[rs + j - i - 1];
+                if      (s == 1) System.out.println("  " + i + " → " + j + "  (forward)");
+                else if (s == 2) System.out.println("  " + j + " → " + i + "  (backward)");
             }
         }
     }

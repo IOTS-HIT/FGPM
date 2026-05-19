@@ -4,95 +4,60 @@ import core.AdjacencyMatrix;
 import core.GradualPattern;
 
 import java.util.Arrays;
-import java.util.BitSet;
 
 /**
- * 优化点 3：基于"传递闭包特性的启发式上界剪枝"的支持度计算器
+ * 渐进模式支持度评估器（三重启发式上界剪枝版，适配 byte[] AdjacencyMatrix）
+ *
+ * 剪枝策略（基于传递闭包特性，论文 Theorem 1-3）：
+ *   若 DAG 存在长度 ≥ minL 的路径，则必须满足：
+ *   ① 最大出度  ≥ minL          （Theorem 1: Max Out-degree Bound）
+ *   ② 活跃节点数 ≥ minL         （Theorem 2: Active Nodes Bound）
+ *   ③ 总边数    ≥ minL*(minL+1)/2 （Theorem 3: Transitive Edges Bound）
+ *
+ * 若任一条件不满足，立即返回 support=0，跳过昂贵的 DFS。
  */
 public class SupportEvaluator3 {
 
     /**
-     * @param pattern 候选渐进模式
-     * @param minL    当前阈值下，判定为频繁所需要的"最小路径长度" (边数)
+     * @param pattern 候选渐进模式（已设置 AdjacencyMatrix）
+     * @param minL    频繁所需的最短路径长度，= ceil(minSupp * (n-1))
      */
-    /* public static double evaluateSupportWithPruning(GradualPattern pattern, int minL) {
+    public static double evaluateSupportWithPruning(GradualPattern pattern, int minL) {
         AdjacencyMatrix matrix = pattern.getAdjacencyMatrix();
         int n = matrix.getSize();
-        if (n <= 1) {
-            pattern.setSupport(0.0);
-            return 0.0;
-        }
+        if (n <= 1) { pattern.setSupport(0.0); return 0.0; }
 
-        // ==========================================
-        // 【核心优化】：在 DFS 之前进行极速上界探测
-        // ==========================================
-        int maxOutDegree = 0;    // 最大出度
-        int activeNodeCount = 0; // 出度 > 0 的节点数
-        int totalEdges = 0;      // 总边数
+        byte[] flat = matrix.getFlat();
+
+        // ===== 第一阶段：O(n²) 单次扫描，同时收集三重剪枝所需统计量 =====
+        int maxOutDeg = 0, activeNodes = 0, totalEdges = 0;
 
         for (int i = 0; i < n; i++) {
-            BitSet row = matrix.getRow(i);
-            if (!row.isEmpty()) {
-                activeNodeCount++;
-                int outDeg = row.cardinality(); // 硬件级指令，极速求 1 的个数
-                totalEdges += outDeg;
-                if (outDeg > maxOutDegree) {
-                    maxOutDegree = outDeg;
-                }
-            }
+            int outDeg = 0;
+            int base = i * n;
+            for (int j = 0; j < n; j++)
+                outDeg += flat[base + j];   // flat 值为 0 或 1，直接累加即可
+            totalEdges += outDeg;
+            if (outDeg > 0)      activeNodes++;
+            if (outDeg > maxOutDeg) maxOutDeg = outDeg;
         }
 
-        // --- 剪枝策略 1：最大出度界限 ---
-        // 传递闭包图中，若要存在长度为 minL 的路径，必须存在出度至少为 minL 的起点
-        if (maxOutDegree < minL) {
+        // ===== 第二阶段：三重上界剪枝 =====
+        long minEdgesRequired = ((long) minL * (minL + 1)) / 2;
+        if (maxOutDeg < minL || activeNodes < minL || totalEdges < minEdgesRequired) {
             pattern.setSupport(0.0);
-            return 0.0; // 成功剪枝！省下了巨大的 DFS 开销！
+            return 0.0;   // 剪枝成功，省去 DFS 开销
         }
 
-        // --- 剪枝策略 2：活跃节点数界限 ---
-        // 长度为 minL 的路径，至少需要 minL 个能作为起点的节点
-        if (activeNodeCount < minL) {
-            pattern.setSupport(0.0);
-            return 0.0;
-        }
-
-        // --- 剪枝策略 3：传递图总边数界限 ---
-        // 传递闭包中，长度为 minL 的路径必定隐含了至少 minL*(minL+1)/2 条边
-        int minRequiredEdges = (minL * (minL + 1)) / 2;
-        if (totalEdges < minRequiredEdges) {
-            pattern.setSupport(0.0);
-            return 0.0;
-        }
-
-        // ==========================================
-        // 上界探测通过，说明这个图很有可能满足阈值，执行精确的 DFS
-        // ==========================================
+        // ===== 第三阶段：三重上界均通过，执行精确 DFS =====
         int[] memo = new int[n];
         Arrays.fill(memo, -1);
+        int maxPath = 0;
+        for (int i = 0; i < n; i++)
+            maxPath = Math.max(maxPath, SupportEvaluator.dfs(i, n, flat, memo));
 
-        int maxPathLength = 0;
-        for (int i = 0; i < n; i++) {
-            maxPathLength = Math.max(maxPathLength, dfs(i, matrix, memo));
-            // 运行时早停优化：如果在 DFS 过程中已经发现了一条满足最小长度的路径，
-            // 且你只关心是否频繁，还可以进一步加入早停机制 (这里保留原计算完整支持度的逻辑)
-        }
-
-        double support = (double) maxPathLength / (n - 1);
+        double support = (double) maxPath / (n - 1);
         pattern.setSupport(support);
         return support;
-    }*/
-
-    /* private static int dfs(int u, AdjacencyMatrix matrix, int[] memo) {
-        if (memo[u] != -1) return memo[u];
-
-        int maxLengthFromU = 0;
-        BitSet row = matrix.getRow(u);
-
-        for (int v = row.nextSetBit(0); v >= 0; v = row.nextSetBit(v + 1)) {
-            maxLengthFromU = Math.max(maxLengthFromU, 1 + dfs(v, matrix, memo));
-        }
-
-        memo[u] = maxLengthFromU;
-        return maxLengthFromU;
-    }*/
+    }
 }

@@ -9,83 +9,94 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Baseline gradual pattern miner (SGrite Miner).
- * Uses FullMatrix (n×n BitSet array) and standard DFS support evaluation.
+ * SGriteMiner —— Baseline 对照算法（DFS 版本）
+ *
+ * 无任何优化：
+ *   · 1-项集：O(n²) 构建完整邻接矩阵 → 计算支持度 → 过滤
+ *   · 多项集：AdjacencyMatrix AND (n² 字节) + 记忆化 DFS
+ *
+ * 使用 byte[] AdjacencyMatrix（公平比较基准）。
  */
 public class SGriteMiner {
 
     public List<GradualPattern> mine(Dataset dataset, double minSupp) {
-        int numRows = dataset.getNumRows();
-        int numCols = dataset.getNumCols();
+        int n = dataset.getNumRows();
+        int m = dataset.getNumCols();
 
-        Map<Integer, IMatrix> incMatrices = new HashMap<>();
-        Map<Integer, IMatrix> decMatrices = new HashMap<>();
-        List<GradualPattern> frequentPositive1Itemsets = new ArrayList<>();
-        List<GradualPattern> allFrequentPatterns = new ArrayList<>();
+        Map<Integer, AdjacencyMatrix> incMatrices = new HashMap<>();
+        Map<Integer, AdjacencyMatrix> decMatrices = new HashMap<>();
+        List<GradualPattern> frequentPos1 = new ArrayList<>();
+        List<GradualPattern> result = new ArrayList<>();
 
-        // ── Step 1: Generate 1-itemsets with FullMatrix ──
-        for (int i = 0; i < numCols; i++) {
-            FullMatrix incMatrix = new FullMatrix(numRows);
-            for (int u = 0; u < numRows; u++) {
-                for (int v = 0; v < numRows; v++) {
-                    if (u != v && dataset.getValue(u, i) < dataset.getValue(v, i)) {
+        // ===== Step 1: 逐列构建完整 n×n 矩阵，计算并过滤 1-项集 =====
+        for (int i = 0; i < m; i++) {
+            AdjacencyMatrix incMatrix = new AdjacencyMatrix(n);
+            for (int u = 0; u < n; u++) {
+                for (int v = 0; v < n; v++) {
+                    if (u != v && dataset.getValue(u, i) < dataset.getValue(v, i))
                         incMatrix.set(u, v);
-                    }
                 }
             }
 
             GradualItem itemPlus = new GradualItem(i, dataset.getAttributeName(i), Variation.INCREASING);
             GradualPattern pPlus = new GradualPattern(itemPlus);
-            pPlus.setMatrix(incMatrix);
+            pPlus.setAdjacencyMatrix(incMatrix);
 
             TimeLogger.start("Support_Evaluation");
             double supp = SupportEvaluator.evaluateSupport(pPlus);
             TimeLogger.stop("Support_Evaluation");
 
             if (supp >= minSupp) {
-                frequentPositive1Itemsets.add(pPlus);
-                allFrequentPatterns.add(pPlus);
+                frequentPos1.add(pPlus);
+                result.add(pPlus);
                 incMatrices.put(i, incMatrix);
-                decMatrices.put(i, incMatrix.complement());
+                decMatrices.put(i, incMatrix.transpose());
                 util.MemoryLogger.check();
             }
         }
 
-        // ── Step 2 & 3: DFS expansion ──
-        for (GradualPattern prefix : frequentPositive1Itemsets) {
-            int lastAttrIndex = prefix.getItems().get(0).getAttributeIndex();
-            dfsExpand(prefix, lastAttrIndex, minSupp, numCols, incMatrices, decMatrices, dataset, allFrequentPatterns);
+        // ===== Step 2: DFS 扩展多项集 =====
+        for (GradualPattern prefix : frequentPos1) {
+            int lastIdx = prefix.getItems().get(0).getAttributeIndex();
+            dfsExpand(prefix, lastIdx, minSupp, m, incMatrices, decMatrices, dataset, result);
         }
-
-        return allFrequentPatterns;
+        return result;
     }
 
-    private void dfsExpand(GradualPattern prefix, int lastAttrIndex, double minSupp, int numCols,
-                           Map<Integer, IMatrix> incMatrices, Map<Integer, IMatrix> decMatrices,
-                           Dataset dataset, List<GradualPattern> allFrequentPatterns) {
-        for (int nextAttr = lastAttrIndex + 1; nextAttr < numCols; nextAttr++) {
-            if (!incMatrices.containsKey(nextAttr)) continue;
+    private void dfsExpand(GradualPattern prefix, int lastIdx, double minSupp, int m,
+                           Map<Integer, AdjacencyMatrix> incMatrices,
+                           Map<Integer, AdjacencyMatrix> decMatrices,
+                           Dataset dataset, List<GradualPattern> result) {
+        for (int next = lastIdx + 1; next < m; next++) {
+            if (!incMatrices.containsKey(next)) continue;
+            String name = dataset.getAttributeName(next);
 
-            GradualItem itemPlus = new GradualItem(nextAttr, dataset.getAttributeName(nextAttr), Variation.INCREASING);
-            processCandidate(prefix, itemPlus, incMatrices.get(nextAttr), nextAttr, minSupp, numCols, incMatrices, decMatrices, dataset, allFrequentPatterns);
+            processCandidate(prefix,
+                    new GradualItem(next, name, Variation.INCREASING),
+                    incMatrices.get(next), next, minSupp, m,
+                    incMatrices, decMatrices, dataset, result);
 
-            GradualItem itemMinus = new GradualItem(nextAttr, dataset.getAttributeName(nextAttr), Variation.DECREASING);
-            processCandidate(prefix, itemMinus, decMatrices.get(nextAttr), nextAttr, minSupp, numCols, incMatrices, decMatrices, dataset, allFrequentPatterns);
+            processCandidate(prefix,
+                    new GradualItem(next, name, Variation.DECREASING),
+                    decMatrices.get(next), next, minSupp, m,
+                    incMatrices, decMatrices, dataset, result);
         }
     }
 
-    private void processCandidate(GradualPattern prefix, GradualItem newItem, IMatrix itemMatrix,
-                                  int nextAttr, double minSupp, int numCols,
-                                  Map<Integer, IMatrix> incMatrices, Map<Integer, IMatrix> decMatrices,
-                                  Dataset dataset, List<GradualPattern> allFrequentPatterns) {
+    private void processCandidate(GradualPattern prefix, GradualItem newItem,
+                                  AdjacencyMatrix itemMatrix, int nextAttr,
+                                  double minSupp, int m,
+                                  Map<Integer, AdjacencyMatrix> incMatrices,
+                                  Map<Integer, AdjacencyMatrix> decMatrices,
+                                  Dataset dataset, List<GradualPattern> result) {
         List<GradualItem> newItems = new ArrayList<>(prefix.getItems());
         newItems.add(newItem);
         GradualPattern candidate = new GradualPattern(newItems);
 
         TimeLogger.start("Matrix_AND_Operation");
-        IMatrix candidateMatrix = prefix.getMatrix().and(itemMatrix);
+        AdjacencyMatrix candMatrix = prefix.getAdjacencyMatrix().and(itemMatrix);
         TimeLogger.stop("Matrix_AND_Operation");
-        candidate.setMatrix(candidateMatrix);
+        candidate.setAdjacencyMatrix(candMatrix);
 
         TimeLogger.start("Support_Evaluation");
         double supp = SupportEvaluator.evaluateSupport(candidate);
@@ -94,8 +105,8 @@ public class SGriteMiner {
         util.MemoryLogger.check();
 
         if (supp >= minSupp) {
-            allFrequentPatterns.add(candidate);
-            dfsExpand(candidate, nextAttr, minSupp, numCols, incMatrices, decMatrices, dataset, allFrequentPatterns);
+            result.add(candidate);
+            dfsExpand(candidate, nextAttr, minSupp, m, incMatrices, decMatrices, dataset, result);
         }
     }
 }

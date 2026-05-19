@@ -17,7 +17,7 @@ public class GradualPattern {
     private final List<GradualItem> items;
 
     // 该模式在数据集上导出的邻接矩阵 (用于支持度计算和生成下一层模式)
-    private IMatrix matrix;
+    private AdjacencyMatrix adjacencyMatrix;
 
     // 该模式的渐进支持度 (Gradual Support)
     private double support;
@@ -47,12 +47,12 @@ public class GradualPattern {
         return items.size();
     }
 
-    public IMatrix getMatrix() {
-        return matrix;
+    public AdjacencyMatrix getAdjacencyMatrix() {
+        return adjacencyMatrix;
     }
 
-    public void setMatrix(IMatrix matrix) {
-        this.matrix = matrix;
+    public void setAdjacencyMatrix(AdjacencyMatrix adjacencyMatrix) {
+        this.adjacencyMatrix = adjacencyMatrix;
     }
 
     public double getSupport() {
