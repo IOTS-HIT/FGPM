@@ -62,6 +62,7 @@ public class FGPMiner_1 {
         for (GradualPattern prefix : frequentPos1) {
             int lastIdx = prefix.getItems().get(0).getAttributeIndex();
             dfsExpand(prefix, lastIdx, minSupp, m, incMatrices, decMatrices, dataset, result);
+            prefix.setAdjacencyMatrix(null);
         }
         return result;
     }
@@ -110,6 +111,7 @@ public class FGPMiner_1 {
         if (supp >= minSupp) {
             result.add(candidate);
             dfsExpand(candidate, nextAttr, minSupp, m, incMatrices, decMatrices, dataset, result);
+            candidate.setAdjacencyMatrix(null); // 释放矩阵内存，只保留 items 和 support
         }
     }
 }

@@ -63,6 +63,7 @@ public class FGPMiner_3 {
             int lastIdx = prefix.getItems().get(0).getAttributeIndex();
             dfsExpand(prefix, lastIdx, minSupp, minL, m,
                     incMatrices, decMatrices, dataset, result);
+            prefix.setAdjacencyMatrix(null);
         }
         return result;
     }
@@ -114,6 +115,7 @@ public class FGPMiner_3 {
             result.add(candidate);
             dfsExpand(candidate, nextAttr, minSupp, minL, m,
                     incMatrices, decMatrices, dataset, result);
+            candidate.setAdjacencyMatrix(null); // 释放矩阵内存，只保留 items 和 support
         }
     }
 }

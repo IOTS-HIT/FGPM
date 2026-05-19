@@ -59,6 +59,7 @@ public class SGriteMiner {
         for (GradualPattern prefix : frequentPos1) {
             int lastIdx = prefix.getItems().get(0).getAttributeIndex();
             dfsExpand(prefix, lastIdx, minSupp, m, incMatrices, decMatrices, dataset, result);
+            prefix.setAdjacencyMatrix(null); // DFS 完成，释放 1-项集模式上的矩阵引用
         }
         return result;
     }
@@ -107,6 +108,7 @@ public class SGriteMiner {
         if (supp >= minSupp) {
             result.add(candidate);
             dfsExpand(candidate, nextAttr, minSupp, m, incMatrices, decMatrices, dataset, result);
+            candidate.setAdjacencyMatrix(null); // 释放矩阵内存，只保留 items 和 support
         }
     }
 }
