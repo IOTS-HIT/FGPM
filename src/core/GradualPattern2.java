@@ -4,16 +4,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 /**
- * 专为 FGPMiner_2 (优化版本) 设计的候选模式
- * 内部承载的矩阵类型替换为 TriStateMatrix
+ * 专为 FGPMiner_2 (基于稀疏邻接表无矩阵版本) 设计的候选模式
+ * 内部完全抛弃矩阵存储，改为极度压缩的邻接表 int[][] adjList
  */
 public class GradualPattern2 {
 
     private final List<GradualItem> items;
-    private TriStateMatrix triStateMatrix;
+    private int[][] adjList; // 稀疏邻接表：adjList[u] 存储节点 u 的所有出边终点
     private double support;
 
     public GradualPattern2(List<GradualItem> items) {
@@ -27,10 +26,23 @@ public class GradualPattern2 {
     }
 
     public List<GradualItem> getItems() { return Collections.unmodifiableList(items); }
-    public TriStateMatrix getTriStateMatrix() { return triStateMatrix; }
-    public void setTriStateMatrix(TriStateMatrix triStateMatrix) { this.triStateMatrix = triStateMatrix; }
+    public int[][] getAdjList() { return adjList; }
+    public void setAdjList(int[][] adjList) { this.adjList = adjList; }
     public double getSupport() { return support; }
     public void setSupport(double support) { this.support = support; }
+
+    public int length() {
+        return items.size();
+    }
+
+    public boolean hasContradiction() {
+        for (int i = 0; i < items.size() - 1; i++) {
+            if (items.get(i).getAttributeIndex() == items.get(i + 1).getAttributeIndex()) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -48,7 +60,7 @@ public class GradualPattern2 {
     @Override
     public String toString() {
         return "{" + items.stream()
-                .map(GradualItem::toString)
-                .collect(Collectors.joining(", ")) + "}";
+                .map(item -> item.getAttributeName() + item.getVariation().getSymbol())
+                .collect(java.util.stream.Collectors.joining(", ")) + "}";
     }
 }

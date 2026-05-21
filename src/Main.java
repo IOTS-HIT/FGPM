@@ -2,6 +2,7 @@ import algorithm.*;
 import core.Dataset;
 import core.GradualPattern;
 import core.GradualPattern2;
+import core.GradualPattern3;
 import io.DataLoader;
 import util.MemoryLogger;
 import util.TimeLogger;
@@ -17,16 +18,15 @@ import java.util.List;
  * 支持的算法：
  *   SGriteMiner  —— Baseline，无优化
  *   FGPMiner_1   —— FGPM_lcse：仅 LCSE 优化
- *   FGPMiner_2   —— FGPM_cttm：仅 CTTM 优化（返回 GradualPattern2）
- *   FGPMiner_3   —— FGPM_prun：仅剪枝优化
- *   FGPMiner     —— 完整版：LCSE + CTTM + 剪枝（返回 GradualPattern2）
+ *   FGPMiner_2   —— FGPM_cttm：仅 稀疏邻接表优化 优化（返回 GradualPattern2）
+ *   FGPMiner     —— 完整版：LCSE + CTTM + 剪枝（返回 GradualPattern3）
  *
  * 本版本会遍历所有算法和多个支持度阈值，依次执行并记录结果。
  */
 public class Main {
 
     // ==================== 算法选择枚举 ====================
-    enum AlgoChoice { SGRITE, FGPMINER_1, FGPMINER_2, FGPMINER_3, FGPMINER }
+    enum AlgoChoice { SGRITE, FGPMINER_1, FGPMINER_2, FGPMiner}
 
     public static void main(String[] args) {
         // ==================== 1. 参数配置 ====================
@@ -34,7 +34,7 @@ public class Main {
         String standardFilePath = "dataset/standardData/air_quality1k_clean.csv";
 
         // ★ 在此数组中设置需要测试的支持度阈值
-        double[] minSupps = {0.01, 0.009, 0.008, 0.007, 0.006, 0.005};
+        double[] minSupps = {0.006, 0.005, 0.004};
 
         // ==================== 2. 准备数据（仅需一次） ====================
         try {
@@ -97,18 +97,11 @@ public class Main {
                                 printStats2(patterns, patternCount = patterns.size());
                                 break;
                             }
-                            case FGPMINER_3: {
-                                FGPMiner_3 miner = new FGPMiner_3();
-                                List<GradualPattern> patterns = miner.mine(dataset, minSupp);
-                                TimeLogger.stop("Total_Algorithm_Time");
-                                printStats(patterns, patternCount = patterns.size());
-                                break;
-                            }
-                            case FGPMINER: {
+                            case FGPMiner: {
                                 FGPMiner miner = new FGPMiner();
-                                List<GradualPattern2> patterns = miner.mine(dataset, minSupp);
+                                List<GradualPattern3> patterns = miner.mine(dataset, minSupp);
                                 TimeLogger.stop("Total_Algorithm_Time");
-                                printStats2(patterns, patternCount = patterns.size());
+                                printStats3(patterns, patternCount = patterns.size());
                                 break;
                             }
                         }
@@ -151,6 +144,15 @@ public class Main {
         MemoryLogger.printReport();
         System.out.println("\n================ 3. 频繁渐进模式结果 (" + count + " 个) ================");
         for (GradualPattern2 p : patterns)
+            System.out.printf("模式: %-35s | 支持度: %.4f%n", p.toString(), p.getSupport());
+        System.out.println("======================================================================");
+    }
+
+    private static void printStats3(List<GradualPattern3> patterns, int count) {
+        TimeLogger.printReport();
+        MemoryLogger.printReport();
+        System.out.println("\n================ 3. 频繁渐进模式结果 (" + count + " 个) ================");
+        for (GradualPattern3 p : patterns)
             System.out.printf("模式: %-35s | 支持度: %.4f%n", p.toString(), p.getSupport());
         System.out.println("======================================================================");
     }

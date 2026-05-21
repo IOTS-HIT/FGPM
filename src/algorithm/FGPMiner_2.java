@@ -2,23 +2,12 @@ package algorithm;
 
 import core.*;
 import util.TimeLogger;
+import util.MemoryLogger;
 
 import java.util.*;
 
 /**
- * FGPMiner 变体 2 (FGPM_cttm) —— 仅 CTTM 优化
- *
- * 与 SGriteMiner 的区别：
- *   邻接矩阵从 byte[n²] (AdjacencyMatrix) 换为 byte[n*(n-1)/2] (TriStateMatrix)
- *
- * 带来的提升：
- *   · 内存：n*(n-1)/2 字节 ≈ 基线的 1/2
- *   · AND 操作：处理 n*(n-1)/2 个字节 ≈ 基线的 1/2
- *   · 1-项集矩阵构建：仅遍历上三角，迭代次数约减半
- *   · getComplement() 替代 transpose()：O(n*(n-1)/2) 无需转置
- *   · andWithDegree() 融合 AND + 出度统计，省一次 upper[] 扫描
- *
- * 1-项集支持度计算仍走 DFS（无 LCSE），体现单独 CTTM 的贡献。
+ * FGPMiner 变体 2 (FGPM_sparse) —— 稀疏邻接表优化（取正向一半模式版本）
  */
 public class FGPMiner_2 {
 
@@ -26,100 +15,136 @@ public class FGPMiner_2 {
         int n = dataset.getNumRows();
         int m = dataset.getNumCols();
 
-        Map<Integer, TriStateMatrix> incMatrices = new HashMap<>();
-        Map<Integer, TriStateMatrix> decMatrices = new HashMap<>();
+        Map<Integer, int[][]> incAdjLists = new HashMap<>();
+        Map<Integer, int[][]> decAdjLists = new HashMap<>();
         List<GradualPattern2> frequentPos1 = new ArrayList<>();
         List<GradualPattern2> result = new ArrayList<>();
 
-        // ===== Step 1: 仅遍历上三角构建 CTTM，再计算支持度过滤 =====
+        // ===== Step 1: 1-项集构建稀疏邻接表并过滤（只以正向 + 为源头扩展） =====
         for (int i = 0; i < m; i++) {
-            TriStateMatrix incMatrix = new TriStateMatrix(n);
+            String attrName = dataset.getAttributeName(i);
+
+            // 1. 构建递增(+)的稀疏邻接表
+            int[][] incAdj = new int[n][];
             for (int u = 0; u < n; u++) {
-                for (int v = u + 1; v < n; v++) {
-                    double valU = dataset.getValue(u, i);
-                    double valV = dataset.getValue(v, i);
-                    if      (valU < valV) incMatrix.setRelation(u, v, true);
-                    else if (valU > valV) incMatrix.setRelation(u, v, false);
+                int[] temp = new int[n];
+                int count = 0;
+                double valU = dataset.getValue(u, i);
+                for (int v = 0; v < n; v++) {
+                    if (u != v && valU < dataset.getValue(v, i)) {
+                        temp[count++] = v;
+                    }
+                }
+                if (count > 0) {
+                    incAdj[u] = Arrays.copyOf(temp, count);
                 }
             }
 
-            GradualItem itemPlus = new GradualItem(i, dataset.getAttributeName(i), Variation.INCREASING);
-            GradualPattern2 pPlus = new GradualPattern2(itemPlus);
-            pPlus.setTriStateMatrix(incMatrix);
+            GradualItem incItem = new GradualItem(i, attrName, Variation.INCREASING);
+            GradualPattern2 incPattern = new GradualPattern2(incItem);
+            incPattern.setAdjList(incAdj);
 
-            TimeLogger.start("Support_Evaluation_v2");
-            double supp = SupportEvaluator2.evaluateSupport(pPlus);
-            TimeLogger.stop("Support_Evaluation_v2");
+            // 仅对正向项计算支持度
+            double incSupp = SupportEvaluator2.evaluateSupport(incPattern, n);
+            if (incSupp >= minSupp) {
+                frequentPos1.add(incPattern);
+                result.add(incPattern);
+                incAdjLists.put(i, incAdj);
 
-            if (supp >= minSupp) {
-                frequentPos1.add(pPlus);
-                result.add(pPlus);
-                incMatrices.put(i, incMatrix);
-                decMatrices.put(i, incMatrix.getComplement());
-                util.MemoryLogger.check();
+                // 2. 【核心优化】：只有当该列频繁时，才构建递减(-)的稀疏邻接表
+                // 仅用于后续 DFS 阶段作为右子树扩展项，不单独计算支持度，也不加入 frequentPos1
+                int[][] decAdj = new int[n][];
+                for (int u = 0; u < n; u++) {
+                    int[] temp = new int[n];
+                    int count = 0;
+                    double valU = dataset.getValue(u, i);
+                    for (int v = 0; v < n; v++) {
+                        if (u != v && valU > dataset.getValue(v, i)) {
+                            temp[count++] = v;
+                        }
+                    }
+                    if (count > 0) {
+                        decAdj[u] = Arrays.copyOf(temp, count);
+                    }
+                }
+                decAdjLists.put(i, decAdj);
             }
         }
 
-        // ===== Step 2: DFS 扩展（CTTM AND + 融合出度统计，无剪枝）=====
-        for (GradualPattern2 prefix : frequentPos1) {
-            int lastIdx = prefix.getItems().get(0).getAttributeIndex();
-            dfsExpand(prefix, lastIdx, minSupp, m, incMatrices, decMatrices, dataset, result);
-            prefix.setTriStateMatrix(null);
+        // ===== Step 2: 深度优先搜索 (DFS) 扩展多项集 =====
+        for (GradualPattern2 fp1 : frequentPos1) {
+            int startAttr = fp1.getItems().get(0).getAttributeIndex();
+            dfsExpand(fp1, startAttr, minSupp, m, incAdjLists, decAdjLists, dataset, result);
         }
+
         return result;
     }
 
-    private void dfsExpand(GradualPattern2 prefix, int lastIdx, double minSupp, int m,
-                           Map<Integer, TriStateMatrix> incMatrices,
-                           Map<Integer, TriStateMatrix> decMatrices,
+    private void dfsExpand(GradualPattern2 prefix, int lastAttr, double minSupp, int m,
+                           Map<Integer, int[][]> incAdjLists,
+                           Map<Integer, int[][]> decAdjLists,
                            Dataset dataset, List<GradualPattern2> result) {
-        for (int next = lastIdx + 1; next < m; next++) {
-            if (!incMatrices.containsKey(next)) continue;
-            String name = dataset.getAttributeName(next);
+        for (int next = lastAttr + 1; next < m; next++) {
+            String nextName = dataset.getAttributeName(next);
 
-            processCandidate(prefix,
-                    new GradualItem(next, name, Variation.INCREASING),
-                    incMatrices.get(next), next, minSupp, m,
-                    incMatrices, decMatrices, dataset, result);
-
-            processCandidate(prefix,
-                    new GradualItem(next, name, Variation.DECREASING),
-                    decMatrices.get(next), next, minSupp, m,
-                    incMatrices, decMatrices, dataset, result);
+            // 虽然后续扩展项可以是 + 或 -，但它们的前提是该属性在 1-项集阶段是频繁的
+            if (incAdjLists.containsKey(next)) {
+                processCandidate(prefix, new GradualItem(next, nextName, Variation.INCREASING),
+                        next, minSupp, dataset, result, incAdjLists, decAdjLists);
+            }
+            if (decAdjLists.containsKey(next)) {
+                processCandidate(prefix, new GradualItem(next, nextName, Variation.DECREASING),
+                        next, minSupp, dataset, result, incAdjLists, decAdjLists);
+            }
         }
     }
 
     private void processCandidate(GradualPattern2 prefix, GradualItem newItem,
-                                  TriStateMatrix itemMatrix, int nextAttr,
-                                  double minSupp, int m,
-                                  Map<Integer, TriStateMatrix> incMatrices,
-                                  Map<Integer, TriStateMatrix> decMatrices,
-                                  Dataset dataset, List<GradualPattern2> result) {
+                                  int nextAttr, double minSupp, Dataset dataset,
+                                  List<GradualPattern2> result,
+                                  Map<Integer, int[][]> incAdjLists,
+                                  Map<Integer, int[][]> decAdjLists) {
+        int n = dataset.getNumRows();
+        int[][] parentAdj = prefix.getAdjList();
+        int[][] childAdj = new int[n][];
+        boolean isIncreasing = newItem.getVariation() == Variation.INCREASING;
+
+        TimeLogger.start("Edge_Filtering_No_Matrix");
+        for (int u = 0; u < n; u++) {
+            if (parentAdj[u] == null || parentAdj[u].length == 0) continue;
+
+            int[] tempEdges = new int[parentAdj[u].length];
+            int edgeCount = 0;
+            double valU = dataset.getValue(u, nextAttr);
+
+            for (int v : parentAdj[u]) {
+                double valV = dataset.getValue(v, nextAttr);
+                if (isIncreasing ? valU < valV : valU > valV) {
+                    tempEdges[edgeCount++] = v;
+                }
+            }
+
+            if (edgeCount > 0) {
+                childAdj[u] = Arrays.copyOf(tempEdges, edgeCount);
+            }
+        }
+        TimeLogger.stop("Edge_Filtering_No_Matrix");
+
         List<GradualItem> newItems = new ArrayList<>(prefix.getItems());
         newItems.add(newItem);
         GradualPattern2 candidate = new GradualPattern2(newItems);
+        candidate.setAdjList(childAdj);
 
-        // 融合 AND + 出度统计：一次遍历同时完成 AND 运算和出度计算
-        TimeLogger.start("Matrix_AND_Operation_v2");
-        Object[] andResult = prefix.getTriStateMatrix().andWithDegree(itemMatrix);
-        TimeLogger.stop("Matrix_AND_Operation_v2");
-
-        TriStateMatrix candMatrix = (TriStateMatrix) andResult[0];
-        int[] degree = (int[]) andResult[1];
-        candidate.setTriStateMatrix(candMatrix);
-
-        // 使用已有出度直接构建 CSR，省去度数统计扫描
         TimeLogger.start("Support_Evaluation_v2");
-        double supp = SupportEvaluator2.evaluateSupport(candMatrix, degree);
+        double supp = SupportEvaluator2.evaluateSupport(candidate, n);
         TimeLogger.stop("Support_Evaluation_v2");
 
-        candidate.setSupport(supp);
-        util.MemoryLogger.check();
+        MemoryLogger.check();
 
         if (supp >= minSupp) {
             result.add(candidate);
-            dfsExpand(candidate, nextAttr, minSupp, m, incMatrices, decMatrices, dataset, result);
-            candidate.setTriStateMatrix(null);
+            dfsExpand(candidate, nextAttr, minSupp, dataset.getNumCols(), incAdjLists, decAdjLists, dataset, result);
+            candidate.setAdjList(null);
         }
     }
 }
