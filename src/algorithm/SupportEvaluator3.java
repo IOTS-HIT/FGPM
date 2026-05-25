@@ -11,7 +11,7 @@ import java.util.Arrays;
 public class SupportEvaluator3 {
 
     public static double evaluateSupport(GradualPattern3 pattern, int n) {
-        int[][] adjList = pattern.getAdjList();
+        short[][] adjList = pattern.getAdjList();
         if (adjList == null) {
             pattern.setSupport(0.0);
             return 0.0;
@@ -31,7 +31,7 @@ public class SupportEvaluator3 {
         return support;
     }
 
-    private static int dfs(int u, int[][] adjList, int[] memo) {
+    private static int dfs(int u, short[][] adjList, int[] memo) {
         if (memo[u] != -1) return memo[u];
         // 如果该节点没有分配边数组，证明没有出度，路径长为0
         if (adjList[u] == null || adjList[u].length == 0) {

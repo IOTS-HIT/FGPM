@@ -1,6 +1,7 @@
 package algorithm;
 
 import core.*;
+import util.CandidateCounter;
 import util.TimeLogger;
 
 import java.util.ArrayList;
@@ -43,6 +44,7 @@ public class SGriteMiner {
             pPlus.setAdjacencyMatrix(incMatrix);
 
             TimeLogger.start("Support_Evaluation");
+            CandidateCounter.increment();
             double supp = SupportEvaluator.evaluateSupport(pPlus);
             TimeLogger.stop("Support_Evaluation");
 
@@ -100,6 +102,7 @@ public class SGriteMiner {
         candidate.setAdjacencyMatrix(candMatrix);
 
         TimeLogger.start("Support_Evaluation");
+        CandidateCounter.increment();
         double supp = SupportEvaluator.evaluateSupport(candidate);
         TimeLogger.stop("Support_Evaluation");
 

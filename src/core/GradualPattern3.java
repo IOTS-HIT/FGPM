@@ -12,7 +12,7 @@ import java.util.Objects;
 public class GradualPattern3 {
 
     private final List<GradualItem> items;
-    private int[][] adjList; // 稀疏邻接表，绝不使用稠密矩阵
+    private short[][] adjList; // 稀疏邻接表，绝不使用稠密矩阵
     private double support;
 
     public GradualPattern3(List<GradualItem> items) {
@@ -26,8 +26,8 @@ public class GradualPattern3 {
     }
 
     public List<GradualItem> getItems() { return Collections.unmodifiableList(items); }
-    public int[][] getAdjList() { return adjList; }
-    public void setAdjList(int[][] adjList) { this.adjList = adjList; }
+    public short[][] getAdjList() { return adjList; }
+    public void setAdjList(short[][] adjList) { this.adjList = adjList; }
     public double getSupport() { return support; }
     public void setSupport(double support) { this.support = support; }
 

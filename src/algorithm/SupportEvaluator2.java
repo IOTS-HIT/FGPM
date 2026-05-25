@@ -9,7 +9,7 @@ import java.util.Arrays;
 public class SupportEvaluator2 {
 
     public static double evaluateSupport(GradualPattern2 pattern, int n) {
-        int[][] adjList = pattern.getAdjList();
+        short[][] adjList = pattern.getAdjList();
         if (adjList == null) {
             pattern.setSupport(0.0);
             return 0.0;
@@ -28,7 +28,7 @@ public class SupportEvaluator2 {
         return support;
     }
 
-    private static int dfs(int u, int[][] adjList, int[] memo) {
+    private static int dfs(int u, short[][] adjList, int[] memo) {
         if (memo[u] != -1) return memo[u];
         if (adjList[u] == null || adjList[u].length == 0) {
             memo[u] = 0;

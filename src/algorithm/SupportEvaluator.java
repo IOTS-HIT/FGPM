@@ -6,7 +6,7 @@ import core.GradualPattern;
 import java.util.Arrays;
 
 /**
- * 渐进模式支持度评估器（适配 byte[] AdjacencyMatrix）
+ * 渐进模式支持度评估器（适配 short[] AdjacencyMatrix）
  *
  * 算法：记忆化 DFS 在 DAG 中寻找最长路径
  * 时间：O(n²)（遍历 n 个节点，每节点检查 n 条潜在出边）
@@ -21,7 +21,7 @@ public class SupportEvaluator {
         int n = matrix.getSize();
         if (n <= 1) { pattern.setSupport(0.0); return 0.0; }
 
-        byte[] flat = matrix.getFlat();
+        short[] flat = matrix.getFlat();
         int[] memo = new int[n];
         Arrays.fill(memo, -1);
 
@@ -34,11 +34,7 @@ public class SupportEvaluator {
         return support;
     }
 
-    /**
-     * 记忆化 DFS
-     * 对节点 u，线性扫描 flat[u*n .. u*n+n-1]，跳过 0，找出所有出边
-     */
-    static int dfs(int u, int n, byte[] flat, int[] memo) {
+    static int dfs(int u, int n, short[] flat, int[] memo) {
         if (memo[u] != -1) return memo[u];
         int max = 0;
         int base = u * n;

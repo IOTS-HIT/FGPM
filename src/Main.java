@@ -4,175 +4,155 @@ import core.GradualPattern;
 import core.GradualPattern2;
 import core.GradualPattern3;
 import io.DataLoader;
+import util.CandidateCounter;
 import util.MemoryLogger;
 import util.TimeLogger;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * 主入口 —— 批量运行版
- *
- * 支持的算法：
- *   SGriteMiner  —— Baseline，无优化
- *   FGPMiner_1   —— FGPM_lcse：仅 LCSE 优化
- *   FGPMiner_2   —— FGPM_cttm：仅 稀疏邻接表优化 优化（返回 GradualPattern2）
- *   FGPMiner     —— 完整版：LCSE + CTTM + 剪枝（返回 GradualPattern3）
- *
- * 本版本会遍历所有算法和多个支持度阈值，依次执行并记录结果。
+ * 单次实验执行器 —— 通过命令行参数指定 (数据集, 支持度, 算法)
+ * 用法: java Main <数据集名> <支持度> <算法名>
  */
 public class Main {
 
-    // ==================== 算法选择枚举 ====================
-    enum AlgoChoice { SGRITE, FGPMINER_1, FGPMINER_2, FGPMiner}
+    enum AlgoChoice { FGPMINER_1, FGPMiner, FGPMINER_2, SGRITE }
 
-    public static void main(String[] args) {
-        // ==================== 1. 参数配置 ====================
-        String rawFilePath      = "dataset/rawData/air_quality1k.csv";
-        String standardFilePath = "dataset/standardData/air_quality1k_clean.csv";
-
-        // ★ 在此数组中设置需要测试的支持度阈值
-        double[] minSupps = {0.006, 0.005, 0.004};
-
-        // ==================== 2. 准备数据（仅需一次） ====================
-        try {
-            prepareSampleData(rawFilePath);
-            Dataset dataset = DataLoader.loadAndCleanData(rawFilePath, standardFilePath);
-
-            String dsName = new File(rawFilePath).getName().replaceAll("\\.csv$", "");
-            String outputDir = "output/";
-            new File(outputDir).mkdirs();
-
-            PrintStream originalOut = System.out;   // 保存原始控制台输出
-
-            // ==================== 3. 遍历所有支持度与算法 ====================
-            for (double minSupp : minSupps) {
-                for (AlgoChoice algo : AlgoChoice.values()) {
-                    // 构造日志文件名，包含算法、数据集名和支持度
-                    String logFile = String.format("%s%s_%s_supp%s.txt",
-                            outputDir, algo.name(), dsName, minSupp);
-
-                    PrintStream fileOut = null;
-                    try {
-                        fileOut = new PrintStream(new FileOutputStream(logFile));
-                        System.setOut(fileOut);     // 重定向到文件
-
-                        // 每次运行前重置计时与内存统计
-                        TimeLogger.reset();
-                        MemoryLogger.reset();
-                        MemoryLogger.start();
-                        TimeLogger.start("Total_Algorithm_Time");
-
-                        System.out.println("================ 1. 数据清洗阶段 ================");
-                        System.out.println("（已提前完成，直接使用缓存数据）");
-
-                        System.out.println("\n================ 2. 模式挖掘阶段 ================");
-                        System.out.println("算法: " + algo.name());
-                        System.out.println("最小支持度: " + minSupp);
-
-                        int patternCount = 0;
-
-                        // 根据算法类型执行挖掘
-                        switch (algo) {
-                            case SGRITE: {
-                                SGriteMiner miner = new SGriteMiner();
-                                List<GradualPattern> patterns = miner.mine(dataset, minSupp);
-                                TimeLogger.stop("Total_Algorithm_Time");
-                                printStats(patterns, patternCount = patterns.size());
-                                break;
-                            }
-                            case FGPMINER_1: {
-                                FGPMiner_1 miner = new FGPMiner_1();
-                                List<GradualPattern> patterns = miner.mine(dataset, minSupp);
-                                TimeLogger.stop("Total_Algorithm_Time");
-                                printStats(patterns, patternCount = patterns.size());
-                                break;
-                            }
-                            case FGPMINER_2: {
-                                FGPMiner_2 miner = new FGPMiner_2();
-                                List<GradualPattern2> patterns = miner.mine(dataset, minSupp);
-                                TimeLogger.stop("Total_Algorithm_Time");
-                                printStats2(patterns, patternCount = patterns.size());
-                                break;
-                            }
-                            case FGPMiner: {
-                                FGPMiner miner = new FGPMiner();
-                                List<GradualPattern3> patterns = miner.mine(dataset, minSupp);
-                                TimeLogger.stop("Total_Algorithm_Time");
-                                printStats3(patterns, patternCount = patterns.size());
-                                break;
-                            }
-                        }
-
-                    } catch (Exception e) {
-                        // 出错时先将错误信息输出到 originalOut，避免被重定向掩盖
-                        System.setOut(originalOut);
-                        System.err.println("运行出错 [" + algo.name() + ", supp=" + minSupp + "]: " + e.getMessage());
-                        e.printStackTrace();
-                    } finally {
-                        // 刷新并关闭文件输出流，恢复原始输出
-                        if (fileOut != null) {
-                            System.out.flush();
-                            fileOut.close();
-                        }
-                        System.setOut(originalOut);
-                    }
-                }
-            }
-            System.out.println("全部运行结束！结果保存在 " + outputDir + " 目录下。");
-        } catch (Exception e) {
-            System.err.println("全局错误: " + e.getMessage());
-            e.printStackTrace();
-        }
+    private static final Map<String, String> DATASET_PATHS = new LinkedHashMap<>();
+    static {
+        DATASET_PATHS.put("air_quality1k",      "dataset/rawData/air_quality1k.csv");
+        DATASET_PATHS.put("eeg_eye_state",      "dataset/rawData/eeg_eye_state.csv");
+        DATASET_PATHS.put("appliances_energy",  "dataset/rawData/appliances_energy_prediction/energydata_complete.csv");
+        DATASET_PATHS.put("breast_cancer",      "dataset/rawData/breast_cancer_wisconsin_diagnostic/wdbc.data");
+        DATASET_PATHS.put("parkinsons_telemonitoring", "dataset/rawData/parkinsons_telemonitoring/parkinsons_updrs.data");
+        DATASET_PATHS.put("page_blocks",        "dataset/rawData/page_blocks_classification/page-blocks.data.Z");
+        DATASET_PATHS.put("synthetic_n500_m20",       "dataset/rawData/synthetic_n500_m20.csv");
+        DATASET_PATHS.put("synthetic_n1k_m20",       "dataset/rawData/synthetic_n1k_m20.csv");
+        DATASET_PATHS.put("synthetic_n2k_m20",       "dataset/rawData/synthetic_n2k_m20.csv");
+        DATASET_PATHS.put("synthetic_n4k_m40",       "dataset/rawData/synthetic_n4k_m40.csv");
+        DATASET_PATHS.put("synthetic_n8k_m40",       "dataset/rawData/synthetic_n8k_m40.csv");
+        DATASET_PATHS.put("synthetic_n16k_m40",       "dataset/rawData/synthetic_n16k_m40.csv");
     }
 
-    // ==================== 辅助方法（保持不变） ====================
+    public static void main(String[] args) throws Exception {
+        if (args.length != 3) {
+            System.out.println("用法: java Main <数据集名> <支持度> <算法名>");
+            System.out.println("算法名可选: SGRITE, FGPMINER_1, FGPMINER_2, FGPMiner");
+            System.exit(1);
+        }
 
-    private static void printStats(List<GradualPattern> patterns, int count) {
+        String datasetName = args[0];
+        double minSupp = Double.parseDouble(args[1]);
+        AlgoChoice algo = AlgoChoice.valueOf(args[2]);
+
+        // 1. 加载数据
+        String rawPath = DATASET_PATHS.get(datasetName);
+        if (rawPath == null) {
+            System.err.println("未知数据集: " + datasetName);
+            System.exit(1);
+        }
+        String standardPath = "dataset/standardData/" + datasetName + "_clean.csv";
+        Dataset dataset = DataLoader.loadAndCleanData(rawPath, standardPath);
+
+        // 2. 输出重定向到文件
+        String outputDir = "output/";
+        new File(outputDir).mkdirs();
+        String logFile = String.format("%s%s_%s_supp%s.txt",
+                outputDir, algo.name(), datasetName, minSupp);
+        PrintStream fileOut = new PrintStream(new FileOutputStream(logFile));
+        System.setOut(fileOut);
+
+        // 3. 初始化测量工具
+        TimeLogger.reset();
+        MemoryLogger.reset();
+        CandidateCounter.reset();
+        MemoryLogger.start();
+        TimeLogger.start("Total_Algorithm_Time");
+
+        // 4. 打印基本信息
+        System.out.println("================ 1. 数据清洗阶段 ================");
+        System.out.println("数据集: " + datasetName);
+        System.out.println("清洗后维度: " + dataset.getNumRows() + " x " + dataset.getNumCols());
+        System.out.println("\n================ 2. 模式挖掘阶段 ================");
+        System.out.println("算法: " + algo.name());
+        System.out.println("最小支持度: " + minSupp);
+
+        // 5. 执行算法
+        int patternCount = 0;
+        switch (algo) {
+            case SGRITE: {
+                SGriteMiner miner = new SGriteMiner();
+                List<GradualPattern> patterns = miner.mine(dataset, minSupp);
+                TimeLogger.stop("Total_Algorithm_Time");
+                printStats(patterns);
+                patternCount = patterns.size();
+                break;
+            }
+            case FGPMINER_1: {
+                FGPMiner_1 miner = new FGPMiner_1();
+                List<GradualPattern> patterns = miner.mine(dataset, minSupp);
+                TimeLogger.stop("Total_Algorithm_Time");
+                printStats(patterns);
+                patternCount = patterns.size();
+                break;
+            }
+            case FGPMINER_2: {
+                FGPMiner_2 miner = new FGPMiner_2();
+                List<GradualPattern2> patterns = miner.mine(dataset, minSupp);
+                TimeLogger.stop("Total_Algorithm_Time");
+                printStats2(patterns);
+                patternCount = patterns.size();
+                break;
+            }
+            case FGPMiner: {
+                FGPMiner miner = new FGPMiner();
+                List<GradualPattern3> patterns = miner.mine(dataset, minSupp);
+                TimeLogger.stop("Total_Algorithm_Time");
+                printStats3(patterns);
+                patternCount = patterns.size();
+                break;
+            }
+        }
+
+        System.out.println("\n模式总数: " + patternCount);
+        fileOut.flush();
+        fileOut.close();
+        System.exit(0);
+    }
+
+    // 辅助打印方法
+    private static void printStats(List<GradualPattern> patterns) {
         TimeLogger.printReport();
         MemoryLogger.printReport();
-        System.out.println("\n================ 3. 频繁渐进模式结果 (" + count + " 个) ================");
+        CandidateCounter.printReport();
+        System.out.println("\n================ 3. 频繁渐进模式结果 (" + patterns.size() + " 个) ================");
         for (GradualPattern p : patterns)
             System.out.printf("模式: %-35s | 支持度: %.4f%n", p.toString(), p.getSupport());
         System.out.println("======================================================================");
     }
 
-    private static void printStats2(List<GradualPattern2> patterns, int count) {
+    private static void printStats2(List<GradualPattern2> patterns) {
         TimeLogger.printReport();
         MemoryLogger.printReport();
-        System.out.println("\n================ 3. 频繁渐进模式结果 (" + count + " 个) ================");
+        CandidateCounter.printReport();
+        System.out.println("\n================ 3. 频繁渐进模式结果 (" + patterns.size() + " 个) ================");
         for (GradualPattern2 p : patterns)
             System.out.printf("模式: %-35s | 支持度: %.4f%n", p.toString(), p.getSupport());
         System.out.println("======================================================================");
     }
 
-    private static void printStats3(List<GradualPattern3> patterns, int count) {
+    private static void printStats3(List<GradualPattern3> patterns) {
         TimeLogger.printReport();
         MemoryLogger.printReport();
-        System.out.println("\n================ 3. 频繁渐进模式结果 (" + count + " 个) ================");
+        CandidateCounter.printReport();
+        System.out.println("\n================ 3. 频繁渐进模式结果 (" + patterns.size() + " 个) ================");
         for (GradualPattern3 p : patterns)
             System.out.printf("模式: %-35s | 支持度: %.4f%n", p.toString(), p.getSupport());
         System.out.println("======================================================================");
-    }
-
-    /** 若数据文件不存在则自动生成示例 CSV */
-    private static void prepareSampleData(String rawFilePath) throws java.io.IOException {
-        File file = new File(rawFilePath);
-        if (file.exists()) return;
-        if (file.getParentFile() != null) file.getParentFile().mkdirs();
-        try (java.io.FileWriter w = new java.io.FileWriter(file)) {
-            w.write("Name,Age,Salary,Vehicle\n");
-            w.write("o1,20,1200,1\n");
-            w.write("o2,28,1850,1\n");
-            w.write("o3,24,1200,0\n");
-            w.write("o4,35,2200,1\n");
-            w.write("o5,30,2000,1\n");
-            w.write("o6,40,3400,1\n");
-            w.write("o_dirty,45,-200,1\n");
-            w.write("o7,52,3400,2\n");
-            w.write("o8,41,5000,2\n");
-        }
     }
 }

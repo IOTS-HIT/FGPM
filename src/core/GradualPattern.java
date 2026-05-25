@@ -7,14 +7,14 @@ import java.util.Objects;
 
 /**
  * 渐进模式 (Gradual Pattern / Gradual Itemset)
- * 扩展版：添加了 outDegrees 数组，作为支持度最长路径计算过程中的 O(n) 副产物，用于高效剪枝。
+ * 使用 AdjacencyMatrix 存储图结构，供 SGriteMiner 和 FGPMiner_1 使用。
  */
 public class GradualPattern {
 
     private final List<GradualItem> items;
     private AdjacencyMatrix adjacencyMatrix;
     private double support;
-    private int[] outDegrees; // [新增副产物] 每个节点的精确出度，用于 O(n) 的前置上界推导剪枝
+    private int[] outDegrees; // 每个节点的出度（预留字段，当前算法中未使用）
 
     public GradualPattern(List<GradualItem> items) {
         this.items = new ArrayList<>(items);

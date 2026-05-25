@@ -1,6 +1,7 @@
 package algorithm;
 
 import core.*;
+import util.CandidateCounter;
 import util.TimeLogger;
 
 import java.util.*;
@@ -33,6 +34,7 @@ public class FGPMiner_1 {
             for (int r = 0; r < n; r++) uniqueVals.add(dataset.getValue(r, i));
             // Lemma 1：1-项集最长路径 = 唯一值个数 - 1
             double supp = (double) (uniqueVals.size() - 1) / (n - 1);
+            CandidateCounter.increment();
 
             if (supp >= minSupp) {
                 // [惰性实例化] 只有频繁时才构建 O(n²) 矩阵
@@ -103,6 +105,7 @@ public class FGPMiner_1 {
         candidate.setAdjacencyMatrix(candMatrix);
 
         TimeLogger.start("Support_Evaluation");
+        CandidateCounter.increment();
         double supp = SupportEvaluator.evaluateSupport(candidate);
         TimeLogger.stop("Support_Evaluation");
 

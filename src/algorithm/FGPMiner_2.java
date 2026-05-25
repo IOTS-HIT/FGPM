@@ -1,6 +1,7 @@
 package algorithm;
 
 import core.*;
+import util.CandidateCounter;
 import util.TimeLogger;
 import util.MemoryLogger;
 
@@ -15,8 +16,7 @@ public class FGPMiner_2 {
         int n = dataset.getNumRows();
         int m = dataset.getNumCols();
 
-        Map<Integer, int[][]> incAdjLists = new HashMap<>();
-        Map<Integer, int[][]> decAdjLists = new HashMap<>();
+        Map<Integer, short[][]> incAdjLists = new HashMap<>();
         List<GradualPattern2> frequentPos1 = new ArrayList<>();
         List<GradualPattern2> result = new ArrayList<>();
 
@@ -25,14 +25,14 @@ public class FGPMiner_2 {
             String attrName = dataset.getAttributeName(i);
 
             // 1. 构建递增(+)的稀疏邻接表
-            int[][] incAdj = new int[n][];
+            short[][] incAdj = new short[n][];
             for (int u = 0; u < n; u++) {
-                int[] temp = new int[n];
+                short[] temp = new short[n];
                 int count = 0;
                 double valU = dataset.getValue(u, i);
                 for (int v = 0; v < n; v++) {
                     if (u != v && valU < dataset.getValue(v, i)) {
-                        temp[count++] = v;
+                        temp[count++] = (short) v;
                     }
                 }
                 if (count > 0) {
@@ -45,56 +45,37 @@ public class FGPMiner_2 {
             incPattern.setAdjList(incAdj);
 
             // 仅对正向项计算支持度
+            CandidateCounter.increment();
             double incSupp = SupportEvaluator2.evaluateSupport(incPattern, n);
             if (incSupp >= minSupp) {
                 frequentPos1.add(incPattern);
                 result.add(incPattern);
                 incAdjLists.put(i, incAdj);
-
-                // 2. 【核心优化】：只有当该列频繁时，才构建递减(-)的稀疏邻接表
-                // 仅用于后续 DFS 阶段作为右子树扩展项，不单独计算支持度，也不加入 frequentPos1
-                int[][] decAdj = new int[n][];
-                for (int u = 0; u < n; u++) {
-                    int[] temp = new int[n];
-                    int count = 0;
-                    double valU = dataset.getValue(u, i);
-                    for (int v = 0; v < n; v++) {
-                        if (u != v && valU > dataset.getValue(v, i)) {
-                            temp[count++] = v;
-                        }
-                    }
-                    if (count > 0) {
-                        decAdj[u] = Arrays.copyOf(temp, count);
-                    }
-                }
-                decAdjLists.put(i, decAdj);
             }
         }
 
         // ===== Step 2: 深度优先搜索 (DFS) 扩展多项集 =====
         for (GradualPattern2 fp1 : frequentPos1) {
             int startAttr = fp1.getItems().get(0).getAttributeIndex();
-            dfsExpand(fp1, startAttr, minSupp, m, incAdjLists, decAdjLists, dataset, result);
+            dfsExpand(fp1, startAttr, minSupp, m, incAdjLists, dataset, result);
         }
 
         return result;
     }
 
     private void dfsExpand(GradualPattern2 prefix, int lastAttr, double minSupp, int m,
-                           Map<Integer, int[][]> incAdjLists,
-                           Map<Integer, int[][]> decAdjLists,
+                           Map<Integer, short[][]> incAdjLists,
                            Dataset dataset, List<GradualPattern2> result) {
         for (int next = lastAttr + 1; next < m; next++) {
             String nextName = dataset.getAttributeName(next);
 
-            // 虽然后续扩展项可以是 + 或 -，但它们的前提是该属性在 1-项集阶段是频繁的
+            // 由于 support(A+) == support(A-)，incAdjLists 包含了所有频繁属性
+            // 递增和递减都用 incAdjLists.containsKey 判断频繁性
             if (incAdjLists.containsKey(next)) {
                 processCandidate(prefix, new GradualItem(next, nextName, Variation.INCREASING),
-                        next, minSupp, dataset, result, incAdjLists, decAdjLists);
-            }
-            if (decAdjLists.containsKey(next)) {
+                        next, minSupp, dataset, result, incAdjLists);
                 processCandidate(prefix, new GradualItem(next, nextName, Variation.DECREASING),
-                        next, minSupp, dataset, result, incAdjLists, decAdjLists);
+                        next, minSupp, dataset, result, incAdjLists);
             }
         }
     }
@@ -102,25 +83,24 @@ public class FGPMiner_2 {
     private void processCandidate(GradualPattern2 prefix, GradualItem newItem,
                                   int nextAttr, double minSupp, Dataset dataset,
                                   List<GradualPattern2> result,
-                                  Map<Integer, int[][]> incAdjLists,
-                                  Map<Integer, int[][]> decAdjLists) {
+                                  Map<Integer, short[][]> incAdjLists) {
         int n = dataset.getNumRows();
-        int[][] parentAdj = prefix.getAdjList();
-        int[][] childAdj = new int[n][];
+        short[][] parentAdj = prefix.getAdjList();
+        short[][] childAdj = new short[n][];
         boolean isIncreasing = newItem.getVariation() == Variation.INCREASING;
 
         TimeLogger.start("Edge_Filtering_No_Matrix");
         for (int u = 0; u < n; u++) {
             if (parentAdj[u] == null || parentAdj[u].length == 0) continue;
 
-            int[] tempEdges = new int[parentAdj[u].length];
+            short[] tempEdges = new short[parentAdj[u].length];
             int edgeCount = 0;
             double valU = dataset.getValue(u, nextAttr);
 
             for (int v : parentAdj[u]) {
                 double valV = dataset.getValue(v, nextAttr);
                 if (isIncreasing ? valU < valV : valU > valV) {
-                    tempEdges[edgeCount++] = v;
+                    tempEdges[edgeCount++] = (short) v;
                 }
             }
 
@@ -136,6 +116,7 @@ public class FGPMiner_2 {
         candidate.setAdjList(childAdj);
 
         TimeLogger.start("Support_Evaluation_v2");
+        CandidateCounter.increment();
         double supp = SupportEvaluator2.evaluateSupport(candidate, n);
         TimeLogger.stop("Support_Evaluation_v2");
 
@@ -143,7 +124,7 @@ public class FGPMiner_2 {
 
         if (supp >= minSupp) {
             result.add(candidate);
-            dfsExpand(candidate, nextAttr, minSupp, dataset.getNumCols(), incAdjLists, decAdjLists, dataset, result);
+            dfsExpand(candidate, nextAttr, minSupp, dataset.getNumCols(), incAdjLists, dataset, result);
             candidate.setAdjList(null);
         }
     }
