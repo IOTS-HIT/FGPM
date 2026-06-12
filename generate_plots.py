@@ -6,10 +6,7 @@ Scans every .txt result file from the `output/` folder and writes:
   • time_comparison.pdf       — line chart  (Runtime)
   • memory_comparison.pdf     — grouped bar chart  (Peak Memory)
   • candidates_comparison.pdf — grouped bar chart  (Candidates)
-
-Requirements:  pip install matplotlib numpy
-Usage:         python generate_plots.py
-               (run from the project root alongside the `output/` folder)
+  • scale_comparison.pdf      — 1x3 line charts (Scale Test on Synthetic Data)
 """
 
 import os, re, glob, sys
@@ -110,18 +107,20 @@ def collect_results(output_dir):
 
 def _ordered_datasets(results):
     present = set(results.keys())
-    return ([d for d in DATASET_ORDER if d in present] +
-            sorted(d for d in present if d not in DATASET_ORDER))
+    # 在通用画图中排除合成数据集，使得前三个 PDF 仅展示真实数据集
+    real_present = {d for d in present if not d.startswith('synthetic')}
+    return ([d for d in DATASET_ORDER if d in real_present] +
+            sorted(d for d in real_present if d not in DATASET_ORDER))
 
 
 def _apply_rc():
     plt.rcParams.update({
         'font.family':    'DejaVu Sans',
-        'font.size':       20,
-        'axes.titlesize':  22,
-        'axes.labelsize':  18,
-        'xtick.labelsize': 16,
-        'ytick.labelsize': 16,
+        'font.size':       15,      # 基准字号 ≈1.5×原10pt
+        'axes.titlesize':  17,      # 子图标题
+        'axes.labelsize':  14,      # 轴标签
+        'xtick.labelsize': 12,      # 横坐标刻度
+        'ytick.labelsize': 12,      # 纵坐标刻度
         'axes.linewidth':   0.8,
         'grid.linewidth':   0.45,
         'grid.linestyle':  '--',
@@ -136,12 +135,15 @@ def _make_line_pdf(results, metric, y_label, out_path, log_y=False):
     datasets = _ordered_datasets(results)
     n = len(datasets)
     if n == 0:
-        print(f'  [WARN] No data — skipping {out_path}.')
         return
 
     NCOLS = 2
     nrows = (n + NCOLS - 1) // NCOLS
-    fig, raw_axes = plt.subplots(nrows, NCOLS, figsize=(7.5 * NCOLS, 7.6 * nrows + 1.8))
+    fig, raw_axes = plt.subplots(
+        nrows, NCOLS,
+        figsize=(7.5 * NCOLS, 6.2 * nrows + 1.0),
+        gridspec_kw={'hspace': 0.22, 'wspace': 0.18}
+    )
     axes = np.array(raw_axes).reshape(nrows, NCOLS)
 
     for idx, dataset in enumerate(datasets):
@@ -170,11 +172,9 @@ def _make_line_pdf(results, metric, y_label, out_path, log_y=False):
 
         if all_x:
             if max(all_x) < 0.01:
-                ax.xaxis.set_major_formatter(
-                    mticker.FuncFormatter(lambda v, _: f'{v:.0e}'))
+                ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f'{v:.0e}'))
             else:
-                ax.xaxis.set_major_formatter(
-                    mticker.FuncFormatter(lambda v, _: f'{v:g}'))
+                ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f'{v:g}'))
             for lbl in ax.get_xticklabels():
                 lbl.set_rotation(0)
                 lbl.set_ha('center')
@@ -183,15 +183,14 @@ def _make_line_pdf(results, metric, y_label, out_path, log_y=False):
         axes[divmod(idx, NCOLS)].set_visible(False)
 
     legend_handles = [
-        plt.Line2D([0], [0], color=ALGO_STYLE[a]['color'],
-                   marker=ALGO_STYLE[a]['marker'], linestyle='-',
-                   linewidth=1.8, markersize=6, label=ALGO_STYLE[a]['label'])
+        plt.Line2D([0], [0], color=ALGO_STYLE[a]['color'], marker=ALGO_STYLE[a]['marker'],
+                   linestyle='-', linewidth=1.8, markersize=6, label=ALGO_STYLE[a]['label'])
         for a in ALGO_KEYS
     ]
     fig.legend(handles=legend_handles, loc='lower center', ncol=len(ALGO_KEYS),
-               bbox_to_anchor=(0.5, 0.0), fontsize=18, frameon=True,
+               bbox_to_anchor=(0.5, 0.05), fontsize=14, frameon=True,
                edgecolor='#aaaaaa', handlelength=2.0)
-    plt.tight_layout(rect=[0, 0.07, 1, 1])
+    plt.tight_layout(rect=[0, 0.05, 1, 1])
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     fig.savefig(out_path, format='pdf', bbox_inches='tight')
     plt.close(fig)
@@ -201,17 +200,19 @@ def _make_line_pdf(results, metric, y_label, out_path, log_y=False):
 # ═══════════════════════════  Bar chart (Memory / Candidates)  ═══════════════
 
 def _make_bar_pdf(results, metric, y_label, out_path, log_y=False):
-    """Grouped bar chart: x = minSupp values, groups = algorithms."""
     _apply_rc()
     datasets = _ordered_datasets(results)
     n = len(datasets)
     if n == 0:
-        print(f'  [WARN] No data — skipping {out_path}.')
         return
 
     NCOLS = 2
     nrows = (n + NCOLS - 1) // NCOLS
-    fig, raw_axes = plt.subplots(nrows, NCOLS, figsize=(7.8 * NCOLS, 7.6 * nrows + 1.8))
+    fig, raw_axes = plt.subplots(
+        nrows, NCOLS,
+        figsize=(7.8 * NCOLS, 6.2 * nrows + 1.0),
+        gridspec_kw={'hspace': 0.22, 'wspace': 0.18}
+    )
     axes = np.array(raw_axes).reshape(nrows, NCOLS)
 
     n_algos   = len(ALGO_KEYS)
@@ -244,19 +245,15 @@ def _make_bar_pdf(results, metric, y_label, out_path, log_y=False):
             data = results[dataset][algo]
             vals = [data.get(s, {}).get(metric) for s in all_supps]
             bar_heights = [v if v is not None else 0.0 for v in vals]
-            bars = ax.bar(x_pos + offsets[ai], bar_heights,
-                          width=bar_w * 0.92,
-                          color=st['color'],
-                          hatch=st['hatch'],
-                          label=st['label'],
-                          linewidth=0.5)
+            ax.bar(x_pos + offsets[ai], bar_heights, width=bar_w * 0.92,
+                   color=st['color'], hatch=st['hatch'], label=st['label'], linewidth=0.5)
 
         if max(all_supps) < 0.01:
             tick_labels = [f'{s:.0e}' for s in all_supps]
         else:
             tick_labels = [f'{s:g}' for s in all_supps]
         ax.set_xticks(x_pos)
-        ax.set_xticklabels(tick_labels, rotation=0, ha='center', fontsize=15)
+        ax.set_xticklabels(tick_labels, rotation=0, ha='center', fontsize=11)
         ax.set_xlabel('minSupp')
         ax.margins(x=0.04)
 
@@ -265,19 +262,109 @@ def _make_bar_pdf(results, metric, y_label, out_path, log_y=False):
         axes[row, col].set_visible(False)
 
     legend_handles = [
-        mpatches.Patch(color=ALGO_STYLE[a]['color'],
-                       hatch=ALGO_STYLE[a]['hatch'],
-                       label=ALGO_STYLE[a]['label'])
+        mpatches.Patch(color=ALGO_STYLE[a]['color'], hatch=ALGO_STYLE[a]['hatch'], label=ALGO_STYLE[a]['label'])
         for a in ALGO_KEYS
     ]
     fig.legend(handles=legend_handles, loc='lower center', ncol=len(ALGO_KEYS),
-               bbox_to_anchor=(0.5, 0.0), fontsize=18, frameon=True,
+               bbox_to_anchor=(0.5, 0.05), fontsize=14, frameon=True,
                edgecolor='#aaaaaa', handlelength=1.8)
-    plt.tight_layout(rect=[0, 0.07, 1, 1])
+    plt.tight_layout(rect=[0, 0.05, 1, 1])
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     fig.savefig(out_path, format='pdf', bbox_inches='tight')
     plt.close(fig)
     print(f'  Saved  →  {out_path}')
+
+
+# ═══════════════════════════  Scale Test (1x3 Line Chart)  ═══════════════════
+
+def _make_scale_pdf(results, out_path):
+    _apply_rc()
+
+    # 筛选合成数据集
+    synth_ds = [ds for ds in results.keys() if ds.startswith('synthetic')]
+    if not synth_ds:
+        print(f'  [WARN] No synthetic datasets found — skipping {out_path}.')
+        return
+
+    # 提取数据集中的规模大小进行排序，例如 synthetic_n500_m20 提取出 500
+    def parse_size(name):
+        m = re.search(r'_n(\d+)(k?)_', name)
+        if m:
+            v = int(m.group(1))
+            return v * 1000 if m.group(2) == 'k' else v
+        return 0
+
+    synth_ds.sort(key=parse_size)
+
+    # 提取并格式化横轴标签，例如：'500', '1k', '2k' 等
+    x_labels = []
+    for ds in synth_ds:
+        m = re.search(r'_n(\d+k?)_', ds)
+        x_labels.append(m.group(1) if m else ds)
+
+    # 1行3列水平排布（高度略增至 5.4，给下沉的图例留一点呼吸空间）
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4.4), gridspec_kw={'wspace': 0.28})
+
+    metrics = [
+        ('runtime', '(a) RunTime', 'Runtime (s)', False),
+        ('candidates', '(b) GeneratedCandidates', 'Candidates', True),
+        ('memory', '(c) MemoryUsage', 'Memory (MB)', False)
+    ]
+
+    for ax_idx, (metric_key, title, ylabel, is_log) in enumerate(metrics):
+        ax = axes[ax_idx]
+        ax.set_title(title)
+        ax.set_xlabel('size')
+        ax.set_ylabel(ylabel)
+        if is_log:
+            ax.set_yscale('log')
+        ax.grid(True)
+
+        x_pos = np.arange(len(synth_ds))
+
+        for algo in ALGO_KEYS:
+            st = ALGO_STYLE[algo]
+            ys = []
+            valid_plot = False
+
+            for ds in synth_ds:
+                if algo in results[ds]:
+                    # 规模测试通常固定 support (例如 0.03)，我们直接取解析出的第一个 supp 的值
+                    supps = list(results[ds][algo].keys())
+                    if supps:
+                        val = results[ds][algo][supps[0]].get(metric_key)
+                        ys.append(val)
+                        if val is not None:
+                            valid_plot = True
+                        continue
+                ys.append(None)
+
+            if valid_plot:
+                # 填充 np.nan 以防有断点也能被 matplotlib 妥善处理
+                ys_clean = [y if y is not None else np.nan for y in ys]
+                ax.plot(x_pos, ys_clean, label=st['label'], color=st['color'],
+                        marker=st['marker'], linestyle='-', linewidth=1.8, markersize=7)
+
+        ax.set_xticks(x_pos)
+        ax.set_xticklabels(x_labels)
+
+    # 底部图例 —— 锚点 y 设为 -0.06，整体下沉避开横坐标数字
+    legend_handles = [
+        plt.Line2D([0], [0], color=ALGO_STYLE[a]['color'], marker=ALGO_STYLE[a]['marker'],
+                   linestyle='-', linewidth=1.8, markersize=7, label=ALGO_STYLE[a]['label'])
+        for a in ALGO_KEYS
+    ]
+    fig.legend(handles=legend_handles, loc='lower center', ncol=len(ALGO_KEYS),
+               bbox_to_anchor=(0.5, -0.11), fontsize=14, frameon=True,
+               edgecolor='#aaaaaa', handlelength=2.0)
+
+    # 底部留白收小到 0.06（图例已沉到画面外，不需要在 figure 内部留 0.1 的大缝）
+    plt.tight_layout(rect=[0, 0.06, 1, 1])
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    fig.savefig(out_path, format='pdf', bbox_inches='tight')
+    plt.close(fig)
+    print(f'  Saved  →  {out_path}')
+
 
 
 # ═══════════════════════════  Entry Point  ══════════════════════════════════
@@ -310,6 +397,12 @@ def main():
         results, 'candidates', 'Candidates',
         os.path.join(PLOTS_DIR, 'candidates_comparison.pdf'),
         log_y=True,
+    )
+
+    # === 新增：规模测试合成数据三连图 ===
+    _make_scale_pdf(
+        results,
+        os.path.join(PLOTS_DIR, 'scale_comparison.pdf')
     )
 
     print('\n  All done.  PDFs are in the "' + PLOTS_DIR + '/" folder.')

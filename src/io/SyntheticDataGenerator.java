@@ -86,10 +86,8 @@ public class SyntheticDataGenerator {
         generateDataset("dataset/rawData/synthetic_n500_m20.csv", 500, 20, 0.1);
         generateDataset("dataset/rawData/synthetic_n1k_m20.csv", 1000, 20, 0.1);
         generateDataset("dataset/rawData/synthetic_n2k_m20.csv", 2000, 20, 0.1);
-
-        // 4-6: 测试列数 m 的变动 (固定行数 n = 2000)
-        generateDataset("dataset/rawData/synthetic_n4k_m40.csv", 4000, 40, 0.1);
-        generateDataset("dataset/rawData/synthetic_n8k_m40.csv", 8000, 40, 0.1);
-        generateDataset("dataset/rawData/synthetic_n16k_m40.csv", 16000, 40, 0.1);
+        generateDataset("dataset/rawData/synthetic_n4k_m20.csv", 4000, 20, 0.1);
+        generateDataset("dataset/rawData/synthetic_n8k_m20.csv", 8000, 20, 0.1);
+        generateDataset("dataset/rawData/synthetic_n16k_m20.csv", 16000, 20, 0.1);
     }
 }

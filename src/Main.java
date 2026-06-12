@@ -26,17 +26,17 @@ public class Main {
     private static final Map<String, String> DATASET_PATHS = new LinkedHashMap<>();
     static {
         DATASET_PATHS.put("air_quality1k",      "dataset/rawData/air_quality1k.csv");
-        DATASET_PATHS.put("eeg_eye_state",      "dataset/rawData/eeg_eye_state.csv");
-        DATASET_PATHS.put("appliances_energy",  "dataset/rawData/appliances_energy_prediction/energydata_complete.csv");
         DATASET_PATHS.put("breast_cancer",      "dataset/rawData/breast_cancer_wisconsin_diagnostic/wdbc.data");
-        DATASET_PATHS.put("parkinsons_telemonitoring", "dataset/rawData/parkinsons_telemonitoring/parkinsons_updrs.data");
+        DATASET_PATHS.put("eeg_eye_state",      "dataset/rawData/eeg_eye_state.csv");
         DATASET_PATHS.put("page_blocks",        "dataset/rawData/page_blocks_classification/page-blocks.data.Z");
+        DATASET_PATHS.put("parkinsons_telemonitoring", "dataset/rawData/parkinsons_telemonitoring/parkinsons_updrs.data");
+        DATASET_PATHS.put("wall_following_robot_navigation",  "dataset/rawData/wall_following_robot_navigation/sensor_readings_24.data");
         DATASET_PATHS.put("synthetic_n500_m20",       "dataset/rawData/synthetic_n500_m20.csv");
         DATASET_PATHS.put("synthetic_n1k_m20",       "dataset/rawData/synthetic_n1k_m20.csv");
         DATASET_PATHS.put("synthetic_n2k_m20",       "dataset/rawData/synthetic_n2k_m20.csv");
-        DATASET_PATHS.put("synthetic_n4k_m40",       "dataset/rawData/synthetic_n4k_m40.csv");
-        DATASET_PATHS.put("synthetic_n8k_m40",       "dataset/rawData/synthetic_n8k_m40.csv");
-        DATASET_PATHS.put("synthetic_n16k_m40",       "dataset/rawData/synthetic_n16k_m40.csv");
+        DATASET_PATHS.put("synthetic_n4k_m20",       "dataset/rawData/synthetic_n4k_m20.csv");
+        DATASET_PATHS.put("synthetic_n8k_m20",       "dataset/rawData/synthetic_n8k_m20.csv");
+        DATASET_PATHS.put("synthetic_n16k_m20",       "dataset/rawData/synthetic_n16k_m20.csv");
     }
 
     public static void main(String[] args) throws Exception {

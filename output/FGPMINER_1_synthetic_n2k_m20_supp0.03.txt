@@ -1,0 +1,1516 @@
+================ 1. 数据清洗阶段 ================
+数据集: synthetic_n2k_m20
+清洗后维度: 2000 x 20
+
+================ 2. 模式挖掘阶段 ================
+算法: FGPMINER_1
+最小支持度: 0.03
+
+============= CPU 执行时间统计 =============
+Matrix_AND_Operation      :  26095.835 ms
+Support_Evaluation        :  79475.317 ms
+Total_Algorithm_Time      : 106202.645 ms
+==========================================
+
+============= 内存占用统计 (Peak Memory) =============
+算法执行产生的峰值内存增量 : 664.488 MB
+======================================================
+
+============ 候选模式统计 (Candidate Count) ============
+计算过支持度的候选模式总数 : 15688
+======================================================
+
+================ 3. 频繁渐进模式结果 (1490 个) ================
+模式: {Attr0+}                            | 支持度: 0.9990
+模式: {Attr1+}                            | 支持度: 0.9985
+模式: {Attr2+}                            | 支持度: 0.9990
+模式: {Attr3+}                            | 支持度: 0.9995
+模式: {Attr4+}                            | 支持度: 0.9990
+模式: {Attr5+}                            | 支持度: 0.9990
+模式: {Attr6+}                            | 支持度: 0.9985
+模式: {Attr7+}                            | 支持度: 1.0000
+模式: {Attr8+}                            | 支持度: 1.0000
+模式: {Attr9+}                            | 支持度: 0.9985
+模式: {Attr10+}                           | 支持度: 0.9995
+模式: {Attr11+}                           | 支持度: 0.9990
+模式: {Attr12+}                           | 支持度: 0.9985
+模式: {Attr13+}                           | 支持度: 1.0000
+模式: {Attr14+}                           | 支持度: 0.9995
+模式: {Attr15+}                           | 支持度: 0.9990
+模式: {Attr16+}                           | 支持度: 1.0000
+模式: {Attr17+}                           | 支持度: 0.9995
+模式: {Attr18+}                           | 支持度: 0.9995
+模式: {Attr19+}                           | 支持度: 0.9990
+模式: {Attr0+, Attr1+}                    | 支持度: 0.0490
+模式: {Attr0+, Attr1+, Attr2+}            | 支持度: 0.0325
+模式: {Attr0+, Attr1+, Attr7+}            | 支持度: 0.0335
+模式: {Attr0+, Attr1+, Attr8+}            | 支持度: 0.0310
+模式: {Attr0+, Attr1+, Attr15+}           | 支持度: 0.0300
+模式: {Attr0+, Attr1-}                    | 支持度: 0.0540
+模式: {Attr0+, Attr1-, Attr2+}            | 支持度: 0.0335
+模式: {Attr0+, Attr1-, Attr3-}            | 支持度: 0.0300
+模式: {Attr0+, Attr1-, Attr7+}            | 支持度: 0.0360
+模式: {Attr0+, Attr1-, Attr8+}            | 支持度: 0.0345
+模式: {Attr0+, Attr1-, Attr13+}           | 支持度: 0.0300
+模式: {Attr0+, Attr1-, Attr15+}           | 支持度: 0.0335
+模式: {Attr0+, Attr2+}                    | 支持度: 0.1531
+模式: {Attr0+, Attr2+, Attr3+}            | 支持度: 0.0300
+模式: {Attr0+, Attr2+, Attr3-}            | 支持度: 0.0355
+模式: {Attr0+, Attr2+, Attr4+}            | 支持度: 0.0350
+模式: {Attr0+, Attr2+, Attr4-}            | 支持度: 0.0310
+模式: {Attr0+, Attr2+, Attr6+}            | 支持度: 0.0355
+模式: {Attr0+, Attr2+, Attr6-}            | 支持度: 0.0325
+模式: {Attr0+, Attr2+, Attr7+}            | 支持度: 0.0765
+模式: {Attr0+, Attr2+, Attr7+, Attr8+}    | 支持度: 0.0520
+模式: {Attr0+, Attr2+, Attr7+, Attr8+, Attr15+} | 支持度: 0.0395
+模式: {Attr0+, Attr2+, Attr7+, Attr15+}   | 支持度: 0.0495
+模式: {Attr0+, Attr2+, Attr8+}            | 支持度: 0.0760
+模式: {Attr0+, Attr2+, Attr8+, Attr15+}   | 支持度: 0.0515
+模式: {Attr0+, Attr2+, Attr9+}            | 支持度: 0.0315
+模式: {Attr0+, Attr2+, Attr9-}            | 支持度: 0.0345
+模式: {Attr0+, Attr2+, Attr11+}           | 支持度: 0.0335
+模式: {Attr0+, Attr2+, Attr12+}           | 支持度: 0.0330
+模式: {Attr0+, Attr2+, Attr12-}           | 支持度: 0.0315
+模式: {Attr0+, Attr2+, Attr13+}           | 支持度: 0.0330
+模式: {Attr0+, Attr2+, Attr14+}           | 支持度: 0.0355
+模式: {Attr0+, Attr2+, Attr14-}           | 支持度: 0.0305
+模式: {Attr0+, Attr2+, Attr15+}           | 支持度: 0.0725
+模式: {Attr0+, Attr2+, Attr16+}           | 支持度: 0.0345
+模式: {Attr0+, Attr2+, Attr16-}           | 支持度: 0.0305
+模式: {Attr0+, Attr3+}                    | 支持度: 0.0500
+模式: {Attr0+, Attr3+, Attr7+}            | 支持度: 0.0300
+模式: {Attr0+, Attr3+, Attr8+}            | 支持度: 0.0305
+模式: {Attr0+, Attr3+, Attr15+}           | 支持度: 0.0315
+模式: {Attr0+, Attr3-}                    | 支持度: 0.0580
+模式: {Attr0+, Attr3-, Attr4+}            | 支持度: 0.0300
+模式: {Attr0+, Attr3-, Attr7+}            | 支持度: 0.0360
+模式: {Attr0+, Attr3-, Attr8+}            | 支持度: 0.0360
+模式: {Attr0+, Attr3-, Attr9-}            | 支持度: 0.0310
+模式: {Attr0+, Attr3-, Attr11+}           | 支持度: 0.0320
+模式: {Attr0+, Attr3-, Attr12+}           | 支持度: 0.0300
+模式: {Attr0+, Attr3-, Attr15+}           | 支持度: 0.0355
+模式: {Attr0+, Attr3-, Attr16+}           | 支持度: 0.0310
+模式: {Attr0+, Attr4+}                    | 支持度: 0.0580
+模式: {Attr0+, Attr4+, Attr6+}            | 支持度: 0.0300
+模式: {Attr0+, Attr4+, Attr7+}            | 支持度: 0.0340
+模式: {Attr0+, Attr4+, Attr8+}            | 支持度: 0.0355
+模式: {Attr0+, Attr4+, Attr11+}           | 支持度: 0.0305
+模式: {Attr0+, Attr4+, Attr13+}           | 支持度: 0.0310
+模式: {Attr0+, Attr4+, Attr15+}           | 支持度: 0.0350
+模式: {Attr0+, Attr4+, Attr16+}           | 支持度: 0.0315
+模式: {Attr0+, Attr4-}                    | 支持度: 0.0465
+模式: {Attr0+, Attr4-, Attr7+}            | 支持度: 0.0310
+模式: {Attr0+, Attr5+}                    | 支持度: 0.0405
+模式: {Attr0+, Attr5-}                    | 支持度: 0.0460
+模式: {Attr0+, Attr5-, Attr7+}            | 支持度: 0.0305
+模式: {Attr0+, Attr5-, Attr15+}           | 支持度: 0.0300
+模式: {Attr0+, Attr6+}                    | 支持度: 0.0590
+模式: {Attr0+, Attr6+, Attr7+}            | 支持度: 0.0350
+模式: {Attr0+, Attr6+, Attr8+}            | 支持度: 0.0365
+模式: {Attr0+, Attr6+, Attr11+}           | 支持度: 0.0305
+模式: {Attr0+, Attr6+, Attr14+}           | 支持度: 0.0300
+模式: {Attr0+, Attr6+, Attr15+}           | 支持度: 0.0355
+模式: {Attr0+, Attr6+, Attr16+}           | 支持度: 0.0300
+模式: {Attr0+, Attr6-}                    | 支持度: 0.0505
+模式: {Attr0+, Attr6-, Attr7+}            | 支持度: 0.0320
+模式: {Attr0+, Attr6-, Attr8+}            | 支持度: 0.0320
+模式: {Attr0+, Attr6-, Attr15+}           | 支持度: 0.0310
+模式: {Attr0+, Attr7+}                    | 支持度: 0.1466
+模式: {Attr0+, Attr7+, Attr8+}            | 支持度: 0.0725
+模式: {Attr0+, Attr7+, Attr8+, Attr15+}   | 支持度: 0.0505
+模式: {Attr0+, Attr7+, Attr9+}            | 支持度: 0.0340
+模式: {Attr0+, Attr7+, Attr9-}            | 支持度: 0.0325
+模式: {Attr0+, Attr7+, Attr11+}           | 支持度: 0.0330
+模式: {Attr0+, Attr7+, Attr11-}           | 支持度: 0.0310
+模式: {Attr0+, Attr7+, Attr12+}           | 支持度: 0.0335
+模式: {Attr0+, Attr7+, Attr12-}           | 支持度: 0.0305
+模式: {Attr0+, Attr7+, Attr13+}           | 支持度: 0.0355
+模式: {Attr0+, Attr7+, Attr14+}           | 支持度: 0.0335
+模式: {Attr0+, Attr7+, Attr14-}           | 支持度: 0.0305
+模式: {Attr0+, Attr7+, Attr15+}           | 支持度: 0.0725
+模式: {Attr0+, Attr7+, Attr16+}           | 支持度: 0.0340
+模式: {Attr0+, Attr7+, Attr16-}           | 支持度: 0.0305
+模式: {Attr0+, Attr8+}                    | 支持度: 0.1531
+模式: {Attr0+, Attr8+, Attr9+}            | 支持度: 0.0305
+模式: {Attr0+, Attr8+, Attr9-}            | 支持度: 0.0350
+模式: {Attr0+, Attr8+, Attr11+}           | 支持度: 0.0360
+模式: {Attr0+, Attr8+, Attr12+}           | 支持度: 0.0370
+模式: {Attr0+, Attr8+, Attr12-}           | 支持度: 0.0305
+模式: {Attr0+, Attr8+, Attr13+}           | 支持度: 0.0355
+模式: {Attr0+, Attr8+, Attr14+}           | 支持度: 0.0360
+模式: {Attr0+, Attr8+, Attr14-}           | 支持度: 0.0320
+模式: {Attr0+, Attr8+, Attr15+}           | 支持度: 0.0735
+模式: {Attr0+, Attr8+, Attr16+}           | 支持度: 0.0350
+模式: {Attr0+, Attr8+, Attr16-}           | 支持度: 0.0325
+模式: {Attr0+, Attr9+}                    | 支持度: 0.0520
+模式: {Attr0+, Attr9+, Attr15+}           | 支持度: 0.0305
+模式: {Attr0+, Attr9-}                    | 支持度: 0.0555
+模式: {Attr0+, Attr9-, Attr13+}           | 支持度: 0.0300
+模式: {Attr0+, Attr9-, Attr15+}           | 支持度: 0.0330
+模式: {Attr0+, Attr10+}                   | 支持度: 0.0435
+模式: {Attr0+, Attr10-}                   | 支持度: 0.0405
+模式: {Attr0+, Attr11+}                   | 支持度: 0.0600
+模式: {Attr0+, Attr11+, Attr14+}          | 支持度: 0.0300
+模式: {Attr0+, Attr11+, Attr15+}          | 支持度: 0.0315
+模式: {Attr0+, Attr11+, Attr16+}          | 支持度: 0.0305
+模式: {Attr0+, Attr11-}                   | 支持度: 0.0475
+模式: {Attr0+, Attr11-, Attr15+}          | 支持度: 0.0300
+模式: {Attr0+, Attr12+}                   | 支持度: 0.0570
+模式: {Attr0+, Attr12+, Attr15+}          | 支持度: 0.0335
+模式: {Attr0+, Attr12-}                   | 支持度: 0.0515
+模式: {Attr0+, Attr12-, Attr15+}          | 支持度: 0.0325
+模式: {Attr0+, Attr13+}                   | 支持度: 0.0580
+模式: {Attr0+, Attr13+, Attr14+}          | 支持度: 0.0305
+模式: {Attr0+, Attr13+, Attr15+}          | 支持度: 0.0340
+模式: {Attr0+, Attr13+, Attr16+}          | 支持度: 0.0300
+模式: {Attr0+, Attr13-}                   | 支持度: 0.0485
+模式: {Attr0+, Attr13-, Attr15+}          | 支持度: 0.0310
+模式: {Attr0+, Attr14+}                   | 支持度: 0.0560
+模式: {Attr0+, Attr14+, Attr15+}          | 支持度: 0.0340
+模式: {Attr0+, Attr14-}                   | 支持度: 0.0485
+模式: {Attr0+, Attr14-, Attr15+}          | 支持度: 0.0330
+模式: {Attr0+, Attr15+}                   | 支持度: 0.1466
+模式: {Attr0+, Attr15+, Attr16+}          | 支持度: 0.0315
+模式: {Attr0+, Attr16+}                   | 支持度: 0.0575
+模式: {Attr0+, Attr16-}                   | 支持度: 0.0485
+模式: {Attr0+, Attr17+}                   | 支持度: 0.0425
+模式: {Attr0+, Attr17-}                   | 支持度: 0.0410
+模式: {Attr0+, Attr18+}                   | 支持度: 0.0410
+模式: {Attr0+, Attr18-}                   | 支持度: 0.0405
+模式: {Attr0+, Attr19+}                   | 支持度: 0.0435
+模式: {Attr0+, Attr19-}                   | 支持度: 0.0410
+模式: {Attr1+, Attr2+}                    | 支持度: 0.0540
+模式: {Attr1+, Attr2+, Attr7+}            | 支持度: 0.0320
+模式: {Attr1+, Attr2+, Attr8+}            | 支持度: 0.0320
+模式: {Attr1+, Attr2+, Attr15+}           | 支持度: 0.0335
+模式: {Attr1+, Attr2-}                    | 支持度: 0.0545
+模式: {Attr1+, Attr2-, Attr3+}            | 支持度: 0.0310
+模式: {Attr1+, Attr2-, Attr7-}            | 支持度: 0.0335
+模式: {Attr1+, Attr2-, Attr8-}            | 支持度: 0.0340
+模式: {Attr1+, Attr2-, Attr9+}            | 支持度: 0.0300
+模式: {Attr1+, Attr2-, Attr15-}           | 支持度: 0.0335
+模式: {Attr1+, Attr3+}                    | 支持度: 0.1481
+模式: {Attr1+, Attr3+, Attr4-}            | 支持度: 0.0750
+模式: {Attr1+, Attr3+, Attr4-, Attr6-}    | 支持度: 0.0515
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr9+} | 支持度: 0.0390
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr9+, Attr11-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0305
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr9+, Attr12-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr9+, Attr13-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0305
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr9+, Attr14-} | 支持度: 0.0325
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr9+, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr11-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr11-, Attr12-} | 支持度: 0.0325
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0310
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr11-, Attr13-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0305
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr11-, Attr14-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr11-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr12-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr12-, Attr13-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr12-, Attr14-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr12-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr13-} | 支持度: 0.0420
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0305
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr13-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr14-} | 支持度: 0.0410
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr6-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr3+, Attr4-, Attr9+}    | 支持度: 0.0505
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr11-} | 支持度: 0.0390
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr11-, Attr12-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0305
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr11-, Attr14-} | 支持度: 0.0330
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr11-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr12-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr12-, Attr13-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr12-, Attr14-} | 支持度: 0.0320
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0305
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr12-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr13-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr13-, Attr14-} | 支持度: 0.0320
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr4-, Attr9+, Attr16-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr4-, Attr11-}   | 支持度: 0.0515
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr12-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr12-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr12-, Attr16-} | 支持度: 0.0330
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr13-} | 支持度: 0.0410
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr13-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr4-, Attr11-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr3+, Attr4-, Attr12-}   | 支持度: 0.0495
+模式: {Attr1+, Attr3+, Attr4-, Attr12-, Attr13-} | 支持度: 0.0380
+模式: {Attr1+, Attr3+, Attr4-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr4-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0325
+模式: {Attr1+, Attr3+, Attr4-, Attr12-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr4-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr4-, Attr12-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr4-, Attr13-}   | 支持度: 0.0515
+模式: {Attr1+, Attr3+, Attr4-, Attr13-, Attr14-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr4-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr4-, Attr13-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr3+, Attr4-, Attr14-}   | 支持度: 0.0510
+模式: {Attr1+, Attr3+, Attr4-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr4-, Attr16-}   | 支持度: 0.0520
+模式: {Attr1+, Attr3+, Attr6-}            | 支持度: 0.0775
+模式: {Attr1+, Attr3+, Attr6-, Attr9+}    | 支持度: 0.0520
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr12-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0305
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr14-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr11-, Attr16-} | 支持度: 0.0330
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr12-} | 支持度: 0.0415
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr12-, Attr13-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0305
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr12-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr12-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr13-} | 支持度: 0.0420
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr14-} | 支持度: 0.0415
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr14-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr6-, Attr9+, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr3+, Attr6-, Attr11-}   | 支持度: 0.0525
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr12-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr12-, Attr14-} | 支持度: 0.0325
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr12-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr13-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0355
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr13-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr14-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr1+, Attr3+, Attr6-, Attr11-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr3+, Attr6-, Attr12-}   | 支持度: 0.0500
+模式: {Attr1+, Attr3+, Attr6-, Attr12-, Attr13-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr6-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr1+, Attr3+, Attr6-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0310
+模式: {Attr1+, Attr3+, Attr6-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr6-, Attr12-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr6-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr6-, Attr12-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr6-, Attr13-}   | 支持度: 0.0520
+模式: {Attr1+, Attr3+, Attr6-, Attr13-, Attr14-} | 支持度: 0.0410
+模式: {Attr1+, Attr3+, Attr6-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr6-, Attr13-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr3+, Attr6-, Attr14-}   | 支持度: 0.0530
+模式: {Attr1+, Attr3+, Attr6-, Attr14-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr3+, Attr6-, Attr16-}   | 支持度: 0.0525
+模式: {Attr1+, Attr3+, Attr7-}            | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr9+}            | 支持度: 0.0750
+模式: {Attr1+, Attr3+, Attr9+, Attr11-}   | 支持度: 0.0505
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr12-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr13-} | 支持度: 0.0420
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0350
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr14-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr9+, Attr11-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr3+, Attr9+, Attr12-}   | 支持度: 0.0520
+模式: {Attr1+, Attr3+, Attr9+, Attr12-, Attr13-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr9+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0345
+模式: {Attr1+, Attr3+, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr9+, Attr12-, Attr14-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr9+, Attr12-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr9+, Attr13-}   | 支持度: 0.0515
+模式: {Attr1+, Attr3+, Attr9+, Attr13-, Attr14-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr9+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr9+, Attr13-, Attr16-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr9+, Attr14-}   | 支持度: 0.0495
+模式: {Attr1+, Attr3+, Attr9+, Attr14-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr3+, Attr9+, Attr16-}   | 支持度: 0.0530
+模式: {Attr1+, Attr3+, Attr11-}           | 支持度: 0.0730
+模式: {Attr1+, Attr3+, Attr11-, Attr12-}  | 支持度: 0.0515
+模式: {Attr1+, Attr3+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr3+, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0330
+模式: {Attr1+, Attr3+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr1+, Attr3+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr11-, Attr13-}  | 支持度: 0.0510
+模式: {Attr1+, Attr3+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr3+, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0325
+模式: {Attr1+, Attr3+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr3+, Attr11-, Attr14-}  | 支持度: 0.0515
+模式: {Attr1+, Attr3+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr3+, Attr11-, Attr16-}  | 支持度: 0.0545
+模式: {Attr1+, Attr3+, Attr12-}           | 支持度: 0.0770
+模式: {Attr1+, Attr3+, Attr12-, Attr13-}  | 支持度: 0.0510
+模式: {Attr1+, Attr3+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr1+, Attr3+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr12-, Attr14-}  | 支持度: 0.0510
+模式: {Attr1+, Attr3+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr12-, Attr16-}  | 支持度: 0.0520
+模式: {Attr1+, Attr3+, Attr13-}           | 支持度: 0.0770
+模式: {Attr1+, Attr3+, Attr13-, Attr14-}  | 支持度: 0.0520
+模式: {Attr1+, Attr3+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0395
+模式: {Attr1+, Attr3+, Attr13-, Attr16-}  | 支持度: 0.0495
+模式: {Attr1+, Attr3+, Attr14-}           | 支持度: 0.0735
+模式: {Attr1+, Attr3+, Attr14-, Attr16-}  | 支持度: 0.0510
+模式: {Attr1+, Attr3+, Attr16-}           | 支持度: 0.0760
+模式: {Attr1+, Attr3+, Attr19+}           | 支持度: 0.0300
+模式: {Attr1+, Attr4-}                    | 支持度: 0.1476
+模式: {Attr1+, Attr4-, Attr6-}            | 支持度: 0.0755
+模式: {Attr1+, Attr4-, Attr6-, Attr9+}    | 支持度: 0.0490
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr11-} | 支持度: 0.0390
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr11-, Attr12-} | 支持度: 0.0325
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0345
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0300
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr11-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr11-, Attr16-} | 支持度: 0.0325
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr12-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr12-, Attr13-} | 支持度: 0.0330
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr12-, Attr14-} | 支持度: 0.0345
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr12-, Attr16-} | 支持度: 0.0325
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr13-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr14-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr4-, Attr6-, Attr9+, Attr16-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr6-, Attr11-}   | 支持度: 0.0525
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr12-} | 支持度: 0.0400
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0340
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr12-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr12-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr13-} | 支持度: 0.0415
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0330
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr13-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr1+, Attr4-, Attr6-, Attr11-, Attr16-} | 支持度: 0.0420
+模式: {Attr1+, Attr4-, Attr6-, Attr12-}   | 支持度: 0.0515
+模式: {Attr1+, Attr4-, Attr6-, Attr12-, Attr13-} | 支持度: 0.0405
+模式: {Attr1+, Attr4-, Attr6-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr1+, Attr4-, Attr6-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr6-, Attr12-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr4-, Attr6-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr1+, Attr4-, Attr6-, Attr12-, Attr16-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr6-, Attr13-}   | 支持度: 0.0515
+模式: {Attr1+, Attr4-, Attr6-, Attr13-, Attr14-} | 支持度: 0.0410
+模式: {Attr1+, Attr4-, Attr6-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr4-, Attr6-, Attr13-, Attr16-} | 支持度: 0.0420
+模式: {Attr1+, Attr4-, Attr6-, Attr14-}   | 支持度: 0.0510
+模式: {Attr1+, Attr4-, Attr6-, Attr14-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr4-, Attr6-, Attr16-}   | 支持度: 0.0525
+模式: {Attr1+, Attr4-, Attr9+}            | 支持度: 0.0735
+模式: {Attr1+, Attr4-, Attr9+, Attr11-}   | 支持度: 0.0500
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr12-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0330
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0330
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0325
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0400
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0350
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr4-, Attr9+, Attr11-, Attr16-} | 支持度: 0.0390
+模式: {Attr1+, Attr4-, Attr9+, Attr12-}   | 支持度: 0.0505
+模式: {Attr1+, Attr4-, Attr9+, Attr12-, Attr13-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr9+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0320
+模式: {Attr1+, Attr4-, Attr9+, Attr12-, Attr14-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr9+, Attr12-, Attr16-} | 支持度: 0.0385
+模式: {Attr1+, Attr4-, Attr9+, Attr13-}   | 支持度: 0.0515
+模式: {Attr1+, Attr4-, Attr9+, Attr13-, Attr14-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr9+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr4-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr4-, Attr9+, Attr14-}   | 支持度: 0.0500
+模式: {Attr1+, Attr4-, Attr9+, Attr14-, Attr16-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr9+, Attr16-}   | 支持度: 0.0495
+模式: {Attr1+, Attr4-, Attr11-}           | 支持度: 0.0735
+模式: {Attr1+, Attr4-, Attr11-, Attr12-}  | 支持度: 0.0490
+模式: {Attr1+, Attr4-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0395
+模式: {Attr1+, Attr4-, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr4-, Attr11-, Attr12-, Attr14-} | 支持度: 0.0390
+模式: {Attr1+, Attr4-, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr4-, Attr11-, Attr12-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr4-, Attr11-, Attr13-}  | 支持度: 0.0520
+模式: {Attr1+, Attr4-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0405
+模式: {Attr1+, Attr4-, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr4-, Attr11-, Attr13-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr4-, Attr11-, Attr14-}  | 支持度: 0.0515
+模式: {Attr1+, Attr4-, Attr11-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr4-, Attr11-, Attr16-}  | 支持度: 0.0540
+模式: {Attr1+, Attr4-, Attr12-}           | 支持度: 0.0735
+模式: {Attr1+, Attr4-, Attr12-, Attr13-}  | 支持度: 0.0500
+模式: {Attr1+, Attr4-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr4-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr4-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0390
+模式: {Attr1+, Attr4-, Attr12-, Attr14-}  | 支持度: 0.0505
+模式: {Attr1+, Attr4-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0400
+模式: {Attr1+, Attr4-, Attr12-, Attr16-}  | 支持度: 0.0495
+模式: {Attr1+, Attr4-, Attr13-}           | 支持度: 0.0750
+模式: {Attr1+, Attr4-, Attr13-, Attr14-}  | 支持度: 0.0510
+模式: {Attr1+, Attr4-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr4-, Attr13-, Attr16-}  | 支持度: 0.0515
+模式: {Attr1+, Attr4-, Attr14-}           | 支持度: 0.0750
+模式: {Attr1+, Attr4-, Attr14-, Attr16-}  | 支持度: 0.0505
+模式: {Attr1+, Attr4-, Attr15-}           | 支持度: 0.0315
+模式: {Attr1+, Attr4-, Attr16-}           | 支持度: 0.0745
+模式: {Attr1+, Attr5+}                    | 支持度: 0.0405
+模式: {Attr1+, Attr5-}                    | 支持度: 0.0425
+模式: {Attr1+, Attr6-}                    | 支持度: 0.1511
+模式: {Attr1+, Attr6-, Attr9+}            | 支持度: 0.0770
+模式: {Attr1+, Attr6-, Attr9+, Attr11-}   | 支持度: 0.0535
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr12-} | 支持度: 0.0410
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0350
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0300
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0310
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0340
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0355
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0420
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0305
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr14-} | 支持度: 0.0410
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr6-, Attr9+, Attr11-, Attr16-} | 支持度: 0.0400
+模式: {Attr1+, Attr6-, Attr9+, Attr12-}   | 支持度: 0.0525
+模式: {Attr1+, Attr6-, Attr9+, Attr12-, Attr13-} | 支持度: 0.0400
+模式: {Attr1+, Attr6-, Attr9+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0345
+模式: {Attr1+, Attr6-, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr6-, Attr9+, Attr12-, Attr14-} | 支持度: 0.0395
+模式: {Attr1+, Attr6-, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr6-, Attr9+, Attr12-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr6-, Attr9+, Attr13-}   | 支持度: 0.0525
+模式: {Attr1+, Attr6-, Attr9+, Attr13-, Attr14-} | 支持度: 0.0405
+模式: {Attr1+, Attr6-, Attr9+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr6-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0420
+模式: {Attr1+, Attr6-, Attr9+, Attr14-}   | 支持度: 0.0520
+模式: {Attr1+, Attr6-, Attr9+, Attr14-, Attr16-} | 支持度: 0.0400
+模式: {Attr1+, Attr6-, Attr9+, Attr16-}   | 支持度: 0.0510
+模式: {Attr1+, Attr6-, Attr10-}           | 支持度: 0.0315
+模式: {Attr1+, Attr6-, Attr11-}           | 支持度: 0.0770
+模式: {Attr1+, Attr6-, Attr11-, Attr12-}  | 支持度: 0.0525
+模式: {Attr1+, Attr6-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0410
+模式: {Attr1+, Attr6-, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0330
+模式: {Attr1+, Attr6-, Attr11-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0305
+模式: {Attr1+, Attr6-, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0350
+模式: {Attr1+, Attr6-, Attr11-, Attr12-, Attr14-} | 支持度: 0.0405
+模式: {Attr1+, Attr6-, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr6-, Attr11-, Attr12-, Attr16-} | 支持度: 0.0420
+模式: {Attr1+, Attr6-, Attr11-, Attr13-}  | 支持度: 0.0530
+模式: {Attr1+, Attr6-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0410
+模式: {Attr1+, Attr6-, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr6-, Attr11-, Attr13-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr6-, Attr11-, Attr14-}  | 支持度: 0.0525
+模式: {Attr1+, Attr6-, Attr11-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr6-, Attr11-, Attr16-}  | 支持度: 0.0515
+模式: {Attr1+, Attr6-, Attr12-}           | 支持度: 0.0750
+模式: {Attr1+, Attr6-, Attr12-, Attr13-}  | 支持度: 0.0515
+模式: {Attr1+, Attr6-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0415
+模式: {Attr1+, Attr6-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr6-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr6-, Attr12-, Attr14-}  | 支持度: 0.0495
+模式: {Attr1+, Attr6-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0395
+模式: {Attr1+, Attr6-, Attr12-, Attr16-}  | 支持度: 0.0520
+模式: {Attr1+, Attr6-, Attr13-}           | 支持度: 0.0765
+模式: {Attr1+, Attr6-, Attr13-, Attr14-}  | 支持度: 0.0510
+模式: {Attr1+, Attr6-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0420
+模式: {Attr1+, Attr6-, Attr13-, Attr16-}  | 支持度: 0.0545
+模式: {Attr1+, Attr6-, Attr14-}           | 支持度: 0.0750
+模式: {Attr1+, Attr6-, Attr14-, Attr16-}  | 支持度: 0.0515
+模式: {Attr1+, Attr6-, Attr16-}           | 支持度: 0.0750
+模式: {Attr1+, Attr7+}                    | 支持度: 0.0520
+模式: {Attr1+, Attr7+, Attr8+}            | 支持度: 0.0330
+模式: {Attr1+, Attr7+, Attr15+}           | 支持度: 0.0330
+模式: {Attr1+, Attr7-}                    | 支持度: 0.0570
+模式: {Attr1+, Attr7-, Attr8-}            | 支持度: 0.0340
+模式: {Attr1+, Attr7-, Attr9+}            | 支持度: 0.0305
+模式: {Attr1+, Attr7-, Attr11-}           | 支持度: 0.0300
+模式: {Attr1+, Attr7-, Attr12-}           | 支持度: 0.0300
+模式: {Attr1+, Attr7-, Attr13-}           | 支持度: 0.0310
+模式: {Attr1+, Attr7-, Attr14-}           | 支持度: 0.0300
+模式: {Attr1+, Attr7-, Attr15-}           | 支持度: 0.0345
+模式: {Attr1+, Attr8+}                    | 支持度: 0.0515
+模式: {Attr1+, Attr8+, Attr15+}           | 支持度: 0.0325
+模式: {Attr1+, Attr8-}                    | 支持度: 0.0555
+模式: {Attr1+, Attr8-, Attr9+}            | 支持度: 0.0300
+模式: {Attr1+, Attr8-, Attr13-}           | 支持度: 0.0300
+模式: {Attr1+, Attr8-, Attr15-}           | 支持度: 0.0355
+模式: {Attr1+, Attr9+}                    | 支持度: 0.1606
+模式: {Attr1+, Attr9+, Attr11-}           | 支持度: 0.0770
+模式: {Attr1+, Attr9+, Attr11-, Attr12-}  | 支持度: 0.0530
+模式: {Attr1+, Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0420
+模式: {Attr1+, Attr9+, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr1+, Attr9+, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0335
+模式: {Attr1+, Attr9+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0410
+模式: {Attr1+, Attr9+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr1+, Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr9+, Attr11-, Attr13-}  | 支持度: 0.0520
+模式: {Attr1+, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0395
+模式: {Attr1+, Attr9+, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr9+, Attr11-, Attr14-}  | 支持度: 0.0525
+模式: {Attr1+, Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr9+, Attr11-, Attr16-}  | 支持度: 0.0535
+模式: {Attr1+, Attr9+, Attr12-}           | 支持度: 0.0760
+模式: {Attr1+, Attr9+, Attr12-, Attr13-}  | 支持度: 0.0530
+模式: {Attr1+, Attr9+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0415
+模式: {Attr1+, Attr9+, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr1+, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr9+, Attr12-, Attr14-}  | 支持度: 0.0530
+模式: {Attr1+, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr9+, Attr12-, Attr16-}  | 支持度: 0.0530
+模式: {Attr1+, Attr9+, Attr13-}           | 支持度: 0.0795
+模式: {Attr1+, Attr9+, Attr13-, Attr14-}  | 支持度: 0.0525
+模式: {Attr1+, Attr9+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0410
+模式: {Attr1+, Attr9+, Attr13-, Attr16-}  | 支持度: 0.0505
+模式: {Attr1+, Attr9+, Attr14-}           | 支持度: 0.0760
+模式: {Attr1+, Attr9+, Attr14-, Attr16-}  | 支持度: 0.0510
+模式: {Attr1+, Attr9+, Attr16-}           | 支持度: 0.0760
+模式: {Attr1+, Attr10+}                   | 支持度: 0.0395
+模式: {Attr1+, Attr10-}                   | 支持度: 0.0405
+模式: {Attr1+, Attr11-}                   | 支持度: 0.1491
+模式: {Attr1+, Attr11-, Attr12-}          | 支持度: 0.0750
+模式: {Attr1+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0515
+模式: {Attr1+, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0400
+模式: {Attr1+, Attr11-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0325
+模式: {Attr1+, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0510
+模式: {Attr1+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr1+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0550
+模式: {Attr1+, Attr11-, Attr13-}          | 支持度: 0.0745
+模式: {Attr1+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0520
+模式: {Attr1+, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0400
+模式: {Attr1+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0530
+模式: {Attr1+, Attr11-, Attr14-}          | 支持度: 0.0735
+模式: {Attr1+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0520
+模式: {Attr1+, Attr11-, Attr16-}          | 支持度: 0.0780
+模式: {Attr1+, Attr11-, Attr17-}          | 支持度: 0.0300
+模式: {Attr1+, Attr12-}                   | 支持度: 0.1481
+模式: {Attr1+, Attr12-, Attr13-}          | 支持度: 0.0735
+模式: {Attr1+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0520
+模式: {Attr1+, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0415
+模式: {Attr1+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0510
+模式: {Attr1+, Attr12-, Attr14-}          | 支持度: 0.0745
+模式: {Attr1+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0510
+模式: {Attr1+, Attr12-, Attr16-}          | 支持度: 0.0760
+模式: {Attr1+, Attr12-, Attr19+}          | 支持度: 0.0300
+模式: {Attr1+, Attr13-}                   | 支持度: 0.1536
+模式: {Attr1+, Attr13-, Attr14-}          | 支持度: 0.0750
+模式: {Attr1+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0520
+模式: {Attr1+, Attr13-, Attr15-}          | 支持度: 0.0305
+模式: {Attr1+, Attr13-, Attr16-}          | 支持度: 0.0790
+模式: {Attr1+, Attr14-}                   | 支持度: 0.1486
+模式: {Attr1+, Attr14-, Attr16-}          | 支持度: 0.0745
+模式: {Attr1+, Attr15+}                   | 支持度: 0.0525
+模式: {Attr1+, Attr15-}                   | 支持度: 0.0555
+模式: {Attr1+, Attr16-}                   | 支持度: 0.1551
+模式: {Attr1+, Attr17+}                   | 支持度: 0.0415
+模式: {Attr1+, Attr17-}                   | 支持度: 0.0410
+模式: {Attr1+, Attr18+}                   | 支持度: 0.0400
+模式: {Attr1+, Attr18-}                   | 支持度: 0.0425
+模式: {Attr1+, Attr19+}                   | 支持度: 0.0440
+模式: {Attr1+, Attr19-}                   | 支持度: 0.0405
+模式: {Attr2+, Attr3+}                    | 支持度: 0.0465
+模式: {Attr2+, Attr3+, Attr7+}            | 支持度: 0.0305
+模式: {Attr2+, Attr3+, Attr8+}            | 支持度: 0.0300
+模式: {Attr2+, Attr3-}                    | 支持度: 0.0550
+模式: {Attr2+, Attr3-, Attr4+}            | 支持度: 0.0300
+模式: {Attr2+, Attr3-, Attr6+}            | 支持度: 0.0305
+模式: {Attr2+, Attr3-, Attr7+}            | 支持度: 0.0340
+模式: {Attr2+, Attr3-, Attr8+}            | 支持度: 0.0340
+模式: {Attr2+, Attr3-, Attr11+}           | 支持度: 0.0305
+模式: {Attr2+, Attr3-, Attr14+}           | 支持度: 0.0305
+模式: {Attr2+, Attr3-, Attr15+}           | 支持度: 0.0365
+模式: {Attr2+, Attr3-, Attr16+}           | 支持度: 0.0310
+模式: {Attr2+, Attr4+}                    | 支持度: 0.0575
+模式: {Attr2+, Attr4+, Attr7+}            | 支持度: 0.0350
+模式: {Attr2+, Attr4+, Attr8+}            | 支持度: 0.0365
+模式: {Attr2+, Attr4+, Attr11+}           | 支持度: 0.0310
+模式: {Attr2+, Attr4+, Attr15+}           | 支持度: 0.0345
+模式: {Attr2+, Attr4-}                    | 支持度: 0.0475
+模式: {Attr2+, Attr4-, Attr7+}            | 支持度: 0.0305
+模式: {Attr2+, Attr4-, Attr8+}            | 支持度: 0.0300
+模式: {Attr2+, Attr4-, Attr15+}           | 支持度: 0.0305
+模式: {Attr2+, Attr5+}                    | 支持度: 0.0410
+模式: {Attr2+, Attr5-}                    | 支持度: 0.0450
+模式: {Attr2+, Attr5-, Attr7+}            | 支持度: 0.0300
+模式: {Attr2+, Attr5-, Attr15+}           | 支持度: 0.0300
+模式: {Attr2+, Attr6+}                    | 支持度: 0.0555
+模式: {Attr2+, Attr6+, Attr7+}            | 支持度: 0.0350
+模式: {Attr2+, Attr6+, Attr8+}            | 支持度: 0.0345
+模式: {Attr2+, Attr6+, Attr11+}           | 支持度: 0.0305
+模式: {Attr2+, Attr6+, Attr15+}           | 支持度: 0.0335
+模式: {Attr2+, Attr6+, Attr16+}           | 支持度: 0.0300
+模式: {Attr2+, Attr6-}                    | 支持度: 0.0495
+模式: {Attr2+, Attr6-, Attr7+}            | 支持度: 0.0320
+模式: {Attr2+, Attr6-, Attr8+}            | 支持度: 0.0310
+模式: {Attr2+, Attr6-, Attr15+}           | 支持度: 0.0305
+模式: {Attr2+, Attr7+}                    | 支持度: 0.1501
+模式: {Attr2+, Attr7+, Attr8+}            | 支持度: 0.0745
+模式: {Attr2+, Attr7+, Attr8+, Attr15+}   | 支持度: 0.0495
+模式: {Attr2+, Attr7+, Attr9+}            | 支持度: 0.0315
+模式: {Attr2+, Attr7+, Attr9-}            | 支持度: 0.0340
+模式: {Attr2+, Attr7+, Attr11+}           | 支持度: 0.0345
+模式: {Attr2+, Attr7+, Attr11-}           | 支持度: 0.0330
+模式: {Attr2+, Attr7+, Attr12+}           | 支持度: 0.0345
+模式: {Attr2+, Attr7+, Attr12-}           | 支持度: 0.0315
+模式: {Attr2+, Attr7+, Attr13+}           | 支持度: 0.0345
+模式: {Attr2+, Attr7+, Attr14+}           | 支持度: 0.0355
+模式: {Attr2+, Attr7+, Attr14-}           | 支持度: 0.0300
+模式: {Attr2+, Attr7+, Attr15+}           | 支持度: 0.0725
+模式: {Attr2+, Attr7+, Attr16+}           | 支持度: 0.0330
+模式: {Attr2+, Attr7+, Attr16-}           | 支持度: 0.0330
+模式: {Attr2+, Attr8+}                    | 支持度: 0.1506
+模式: {Attr2+, Attr8+, Attr9+}            | 支持度: 0.0305
+模式: {Attr2+, Attr8+, Attr9-}            | 支持度: 0.0350
+模式: {Attr2+, Attr8+, Attr11+}           | 支持度: 0.0360
+模式: {Attr2+, Attr8+, Attr11-}           | 支持度: 0.0310
+模式: {Attr2+, Attr8+, Attr12+}           | 支持度: 0.0315
+模式: {Attr2+, Attr8+, Attr12-}           | 支持度: 0.0325
+模式: {Attr2+, Attr8+, Attr13+}           | 支持度: 0.0355
+模式: {Attr2+, Attr8+, Attr13-}           | 支持度: 0.0310
+模式: {Attr2+, Attr8+, Attr14+}           | 支持度: 0.0345
+模式: {Attr2+, Attr8+, Attr14-}           | 支持度: 0.0320
+模式: {Attr2+, Attr8+, Attr15+}           | 支持度: 0.0740
+模式: {Attr2+, Attr8+, Attr16+}           | 支持度: 0.0360
+模式: {Attr2+, Attr8+, Attr16-}           | 支持度: 0.0320
+模式: {Attr2+, Attr9+}                    | 支持度: 0.0485
+模式: {Attr2+, Attr9+, Attr15+}           | 支持度: 0.0305
+模式: {Attr2+, Attr9-}                    | 支持度: 0.0555
+模式: {Attr2+, Attr9-, Attr11+}           | 支持度: 0.0300
+模式: {Attr2+, Attr9-, Attr13+}           | 支持度: 0.0305
+模式: {Attr2+, Attr9-, Attr15+}           | 支持度: 0.0345
+模式: {Attr2+, Attr10+}                   | 支持度: 0.0445
+模式: {Attr2+, Attr10-}                   | 支持度: 0.0395
+模式: {Attr2+, Attr11+}                   | 支持度: 0.0570
+模式: {Attr2+, Attr11+, Attr14+}          | 支持度: 0.0310
+模式: {Attr2+, Attr11+, Attr15+}          | 支持度: 0.0345
+模式: {Attr2+, Attr11-}                   | 支持度: 0.0475
+模式: {Attr2+, Attr11-, Attr15+}          | 支持度: 0.0305
+模式: {Attr2+, Attr12+}                   | 支持度: 0.0550
+模式: {Attr2+, Attr12+, Attr14+}          | 支持度: 0.0300
+模式: {Attr2+, Attr12+, Attr15+}          | 支持度: 0.0330
+模式: {Attr2+, Attr12-}                   | 支持度: 0.0495
+模式: {Attr2+, Attr13+}                   | 支持度: 0.0555
+模式: {Attr2+, Attr13+, Attr15+}          | 支持度: 0.0345
+模式: {Attr2+, Attr13-}                   | 支持度: 0.0480
+模式: {Attr2+, Attr13-, Attr15+}          | 支持度: 0.0305
+模式: {Attr2+, Attr14+}                   | 支持度: 0.0570
+模式: {Attr2+, Attr14+, Attr15+}          | 支持度: 0.0340
+模式: {Attr2+, Attr14+, Attr16+}          | 支持度: 0.0300
+模式: {Attr2+, Attr14-}                   | 支持度: 0.0480
+模式: {Attr2+, Attr14-, Attr15+}          | 支持度: 0.0315
+模式: {Attr2+, Attr15+}                   | 支持度: 0.1421
+模式: {Attr2+, Attr15+, Attr16+}          | 支持度: 0.0335
+模式: {Attr2+, Attr15+, Attr16-}          | 支持度: 0.0305
+模式: {Attr2+, Attr16+}                   | 支持度: 0.0550
+模式: {Attr2+, Attr16-}                   | 支持度: 0.0500
+模式: {Attr2+, Attr17+}                   | 支持度: 0.0400
+模式: {Attr2+, Attr17-}                   | 支持度: 0.0400
+模式: {Attr2+, Attr18+}                   | 支持度: 0.0395
+模式: {Attr2+, Attr18-}                   | 支持度: 0.0405
+模式: {Attr2+, Attr19+}                   | 支持度: 0.0415
+模式: {Attr2+, Attr19-}                   | 支持度: 0.0425
+模式: {Attr3+, Attr4-}                    | 支持度: 0.1526
+模式: {Attr3+, Attr4-, Attr6-}            | 支持度: 0.0765
+模式: {Attr3+, Attr4-, Attr6-, Attr9+}    | 支持度: 0.0490
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr11-} | 支持度: 0.0405
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr11-, Attr12-} | 支持度: 0.0320
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0345
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0300
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr11-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr11-, Attr16-} | 支持度: 0.0325
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr12-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr12-, Attr13-} | 支持度: 0.0345
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0300
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr12-, Attr14-} | 支持度: 0.0335
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr12-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr13-} | 支持度: 0.0395
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr13-, Attr14-} | 支持度: 0.0345
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr14-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr6-, Attr9+, Attr16-} | 支持度: 0.0385
+模式: {Attr3+, Attr4-, Attr6-, Attr11-}   | 支持度: 0.0505
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr12-} | 支持度: 0.0410
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0355
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0300
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0300
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr12-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr12-, Attr16-} | 支持度: 0.0345
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr13-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr13-, Attr16-} | 支持度: 0.0345
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr14-} | 支持度: 0.0410
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr3+, Attr4-, Attr6-, Attr11-, Attr16-} | 支持度: 0.0395
+模式: {Attr3+, Attr4-, Attr6-, Attr12-}   | 支持度: 0.0505
+模式: {Attr3+, Attr4-, Attr6-, Attr12-, Attr13-} | 支持度: 0.0395
+模式: {Attr3+, Attr4-, Attr6-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr6-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0330
+模式: {Attr3+, Attr4-, Attr6-, Attr12-, Attr14-} | 支持度: 0.0405
+模式: {Attr3+, Attr4-, Attr6-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr3+, Attr4-, Attr6-, Attr12-, Attr16-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr6-, Attr13-}   | 支持度: 0.0530
+模式: {Attr3+, Attr4-, Attr6-, Attr13-, Attr14-} | 支持度: 0.0405
+模式: {Attr3+, Attr4-, Attr6-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr6-, Attr13-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr4-, Attr6-, Attr14-}   | 支持度: 0.0520
+模式: {Attr3+, Attr4-, Attr6-, Attr14-, Attr16-} | 支持度: 0.0395
+模式: {Attr3+, Attr4-, Attr6-, Attr16-}   | 支持度: 0.0535
+模式: {Attr3+, Attr4-, Attr8-}            | 支持度: 0.0315
+模式: {Attr3+, Attr4-, Attr9+}            | 支持度: 0.0750
+模式: {Attr3+, Attr4-, Attr9+, Attr11-}   | 支持度: 0.0495
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr12-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0330
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0335
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0415
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0345
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr14-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0320
+模式: {Attr3+, Attr4-, Attr9+, Attr11-, Attr16-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr9+, Attr12-}   | 支持度: 0.0505
+模式: {Attr3+, Attr4-, Attr9+, Attr12-, Attr13-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr9+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0330
+模式: {Attr3+, Attr4-, Attr9+, Attr12-, Attr14-} | 支持度: 0.0410
+模式: {Attr3+, Attr4-, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr3+, Attr4-, Attr9+, Attr12-, Attr16-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr9+, Attr13-}   | 支持度: 0.0510
+模式: {Attr3+, Attr4-, Attr9+, Attr13-, Attr14-} | 支持度: 0.0410
+模式: {Attr3+, Attr4-, Attr9+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr3+, Attr4-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0395
+模式: {Attr3+, Attr4-, Attr9+, Attr14-}   | 支持度: 0.0515
+模式: {Attr3+, Attr4-, Attr9+, Attr14-, Attr16-} | 支持度: 0.0395
+模式: {Attr3+, Attr4-, Attr9+, Attr16-}   | 支持度: 0.0505
+模式: {Attr3+, Attr4-, Attr11-}           | 支持度: 0.0760
+模式: {Attr3+, Attr4-, Attr11-, Attr12-}  | 支持度: 0.0525
+模式: {Attr3+, Attr4-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0405
+模式: {Attr3+, Attr4-, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr11-, Attr12-, Attr14-} | 支持度: 0.0415
+模式: {Attr3+, Attr4-, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr4-, Attr11-, Attr12-, Attr16-} | 支持度: 0.0415
+模式: {Attr3+, Attr4-, Attr11-, Attr13-}  | 支持度: 0.0535
+模式: {Attr3+, Attr4-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0405
+模式: {Attr3+, Attr4-, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr3+, Attr4-, Attr11-, Attr13-, Attr16-} | 支持度: 0.0415
+模式: {Attr3+, Attr4-, Attr11-, Attr14-}  | 支持度: 0.0520
+模式: {Attr3+, Attr4-, Attr11-, Attr14-, Attr16-} | 支持度: 0.0415
+模式: {Attr3+, Attr4-, Attr11-, Attr16-}  | 支持度: 0.0520
+模式: {Attr3+, Attr4-, Attr12-}           | 支持度: 0.0760
+模式: {Attr3+, Attr4-, Attr12-, Attr13-}  | 支持度: 0.0500
+模式: {Attr3+, Attr4-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0395
+模式: {Attr3+, Attr4-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr3+, Attr4-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0400
+模式: {Attr3+, Attr4-, Attr12-, Attr14-}  | 支持度: 0.0515
+模式: {Attr3+, Attr4-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0410
+模式: {Attr3+, Attr4-, Attr12-, Attr16-}  | 支持度: 0.0515
+模式: {Attr3+, Attr4-, Attr13-}           | 支持度: 0.0735
+模式: {Attr3+, Attr4-, Attr13-, Attr14-}  | 支持度: 0.0520
+模式: {Attr3+, Attr4-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr4-, Attr13-, Attr16-}  | 支持度: 0.0495
+模式: {Attr3+, Attr4-, Attr14-}           | 支持度: 0.0770
+模式: {Attr3+, Attr4-, Attr14-, Attr16-}  | 支持度: 0.0525
+模式: {Attr3+, Attr4-, Attr15-}           | 支持度: 0.0305
+模式: {Attr3+, Attr4-, Attr16-}           | 支持度: 0.0730
+模式: {Attr3+, Attr4-, Attr19+}           | 支持度: 0.0310
+模式: {Attr3+, Attr5+}                    | 支持度: 0.0415
+模式: {Attr3+, Attr5-}                    | 支持度: 0.0420
+模式: {Attr3+, Attr6-}                    | 支持度: 0.1506
+模式: {Attr3+, Attr6-, Attr8-}            | 支持度: 0.0300
+模式: {Attr3+, Attr6-, Attr9+}            | 支持度: 0.0730
+模式: {Attr3+, Attr6-, Attr9+, Attr11-}   | 支持度: 0.0495
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr12-} | 支持度: 0.0405
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0340
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0345
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0345
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr13-} | 支持度: 0.0400
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0330
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr14-} | 支持度: 0.0400
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr3+, Attr6-, Attr9+, Attr11-, Attr16-} | 支持度: 0.0385
+模式: {Attr3+, Attr6-, Attr9+, Attr12-}   | 支持度: 0.0530
+模式: {Attr3+, Attr6-, Attr9+, Attr12-, Attr13-} | 支持度: 0.0395
+模式: {Attr3+, Attr6-, Attr9+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0335
+模式: {Attr3+, Attr6-, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0335
+模式: {Attr3+, Attr6-, Attr9+, Attr12-, Attr14-} | 支持度: 0.0405
+模式: {Attr3+, Attr6-, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr6-, Attr9+, Attr12-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr6-, Attr9+, Attr13-}   | 支持度: 0.0510
+模式: {Attr3+, Attr6-, Attr9+, Attr13-, Attr14-} | 支持度: 0.0395
+模式: {Attr3+, Attr6-, Attr9+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr3+, Attr6-, Attr9+, Attr13-, Attr16-} | 支持度: 0.0390
+模式: {Attr3+, Attr6-, Attr9+, Attr14-}   | 支持度: 0.0495
+模式: {Attr3+, Attr6-, Attr9+, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr6-, Attr9+, Attr16-}   | 支持度: 0.0495
+模式: {Attr3+, Attr6-, Attr11-}           | 支持度: 0.0750
+模式: {Attr3+, Attr6-, Attr11-, Attr12-}  | 支持度: 0.0530
+模式: {Attr3+, Attr6-, Attr11-, Attr12-, Attr13-} | 支持度: 0.0410
+模式: {Attr3+, Attr6-, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0340
+模式: {Attr3+, Attr6-, Attr11-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0300
+模式: {Attr3+, Attr6-, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr6-, Attr11-, Attr12-, Attr14-} | 支持度: 0.0400
+模式: {Attr3+, Attr6-, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0350
+模式: {Attr3+, Attr6-, Attr11-, Attr12-, Attr16-} | 支持度: 0.0400
+模式: {Attr3+, Attr6-, Attr11-, Attr13-}  | 支持度: 0.0525
+模式: {Attr3+, Attr6-, Attr11-, Attr13-, Attr14-} | 支持度: 0.0400
+模式: {Attr3+, Attr6-, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr6-, Attr11-, Attr13-, Attr16-} | 支持度: 0.0415
+模式: {Attr3+, Attr6-, Attr11-, Attr14-}  | 支持度: 0.0535
+模式: {Attr3+, Attr6-, Attr11-, Attr14-, Attr16-} | 支持度: 0.0410
+模式: {Attr3+, Attr6-, Attr11-, Attr16-}  | 支持度: 0.0515
+模式: {Attr3+, Attr6-, Attr12-}           | 支持度: 0.0740
+模式: {Attr3+, Attr6-, Attr12-, Attr13-}  | 支持度: 0.0500
+模式: {Attr3+, Attr6-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0410
+模式: {Attr3+, Attr6-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr6-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr6-, Attr12-, Attr14-}  | 支持度: 0.0530
+模式: {Attr3+, Attr6-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr6-, Attr12-, Attr16-}  | 支持度: 0.0505
+模式: {Attr3+, Attr6-, Attr13-}           | 支持度: 0.0725
+模式: {Attr3+, Attr6-, Attr13-, Attr14-}  | 支持度: 0.0540
+模式: {Attr3+, Attr6-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr6-, Attr13-, Attr16-}  | 支持度: 0.0520
+模式: {Attr3+, Attr6-, Attr14-}           | 支持度: 0.0785
+模式: {Attr3+, Attr6-, Attr14-, Attr16-}  | 支持度: 0.0535
+模式: {Attr3+, Attr6-, Attr15-}           | 支持度: 0.0300
+模式: {Attr3+, Attr6-, Attr16-}           | 支持度: 0.0740
+模式: {Attr3+, Attr6-, Attr19+}           | 支持度: 0.0300
+模式: {Attr3+, Attr7+}                    | 支持度: 0.0465
+模式: {Attr3+, Attr7-}                    | 支持度: 0.0555
+模式: {Attr3+, Attr7-, Attr8-}            | 支持度: 0.0345
+模式: {Attr3+, Attr7-, Attr9+}            | 支持度: 0.0305
+模式: {Attr3+, Attr7-, Attr14-}           | 支持度: 0.0300
+模式: {Attr3+, Attr7-, Attr15-}           | 支持度: 0.0330
+模式: {Attr3+, Attr8+}                    | 支持度: 0.0470
+模式: {Attr3+, Attr8+, Attr15+}           | 支持度: 0.0310
+模式: {Attr3+, Attr8-}                    | 支持度: 0.0570
+模式: {Attr3+, Attr8-, Attr12-}           | 支持度: 0.0300
+模式: {Attr3+, Attr8-, Attr13-}           | 支持度: 0.0300
+模式: {Attr3+, Attr8-, Attr15-}           | 支持度: 0.0345
+模式: {Attr3+, Attr9+}                    | 支持度: 0.1496
+模式: {Attr3+, Attr9+, Attr11-}           | 支持度: 0.0745
+模式: {Attr3+, Attr9+, Attr11-, Attr12-}  | 支持度: 0.0505
+模式: {Attr3+, Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0405
+模式: {Attr3+, Attr9+, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0330
+模式: {Attr3+, Attr9+, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0335
+模式: {Attr3+, Attr9+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0415
+模式: {Attr3+, Attr9+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0340
+模式: {Attr3+, Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0390
+模式: {Attr3+, Attr9+, Attr11-, Attr13-}  | 支持度: 0.0515
+模式: {Attr3+, Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0405
+模式: {Attr3+, Attr9+, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0330
+模式: {Attr3+, Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0400
+模式: {Attr3+, Attr9+, Attr11-, Attr14-}  | 支持度: 0.0505
+模式: {Attr3+, Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0400
+模式: {Attr3+, Attr9+, Attr11-, Attr16-}  | 支持度: 0.0525
+模式: {Attr3+, Attr9+, Attr12-}           | 支持度: 0.0750
+模式: {Attr3+, Attr9+, Attr12-, Attr13-}  | 支持度: 0.0515
+模式: {Attr3+, Attr9+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0400
+模式: {Attr3+, Attr9+, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr3+, Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0385
+模式: {Attr3+, Attr9+, Attr12-, Attr14-}  | 支持度: 0.0540
+模式: {Attr3+, Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr9+, Attr12-, Attr16-}  | 支持度: 0.0495
+模式: {Attr3+, Attr9+, Attr13-}           | 支持度: 0.0775
+模式: {Attr3+, Attr9+, Attr13-, Attr14-}  | 支持度: 0.0505
+模式: {Attr3+, Attr9+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0400
+模式: {Attr3+, Attr9+, Attr13-, Attr16-}  | 支持度: 0.0510
+模式: {Attr3+, Attr9+, Attr14-}           | 支持度: 0.0750
+模式: {Attr3+, Attr9+, Attr14-, Attr16-}  | 支持度: 0.0505
+模式: {Attr3+, Attr9+, Attr15-}           | 支持度: 0.0300
+模式: {Attr3+, Attr9+, Attr16-}           | 支持度: 0.0740
+模式: {Attr3+, Attr9+, Attr19+}           | 支持度: 0.0310
+模式: {Attr3+, Attr10+}                   | 支持度: 0.0415
+模式: {Attr3+, Attr10-}                   | 支持度: 0.0450
+模式: {Attr3+, Attr10-, Attr12-}          | 支持度: 0.0305
+模式: {Attr3+, Attr11-}                   | 支持度: 0.1561
+模式: {Attr3+, Attr11-, Attr12-}          | 支持度: 0.0760
+模式: {Attr3+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0510
+模式: {Attr3+, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0410
+模式: {Attr3+, Attr11-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0345
+模式: {Attr3+, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0410
+模式: {Attr3+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0540
+模式: {Attr3+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0405
+模式: {Attr3+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0515
+模式: {Attr3+, Attr11-, Attr13-}          | 支持度: 0.0755
+模式: {Attr3+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0505
+模式: {Attr3+, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0390
+模式: {Attr3+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0530
+模式: {Attr3+, Attr11-, Attr14-}          | 支持度: 0.0810
+模式: {Attr3+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0545
+模式: {Attr3+, Attr11-, Attr15-}          | 支持度: 0.0305
+模式: {Attr3+, Attr11-, Attr16-}          | 支持度: 0.0765
+模式: {Attr3+, Attr11-, Attr17+}          | 支持度: 0.0305
+模式: {Attr3+, Attr12-}                   | 支持度: 0.1551
+模式: {Attr3+, Attr12-, Attr13-}          | 支持度: 0.0745
+模式: {Attr3+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0510
+模式: {Attr3+, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0410
+模式: {Attr3+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0520
+模式: {Attr3+, Attr12-, Attr14-}          | 支持度: 0.0755
+模式: {Attr3+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0540
+模式: {Attr3+, Attr12-, Attr16-}          | 支持度: 0.0715
+模式: {Attr3+, Attr12-, Attr19+}          | 支持度: 0.0300
+模式: {Attr3+, Attr13-}                   | 支持度: 0.1526
+模式: {Attr3+, Attr13-, Attr14-}          | 支持度: 0.0730
+模式: {Attr3+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0520
+模式: {Attr3+, Attr13-, Attr15-}          | 支持度: 0.0315
+模式: {Attr3+, Attr13-, Attr16-}          | 支持度: 0.0740
+模式: {Attr3+, Attr14-}                   | 支持度: 0.1521
+模式: {Attr3+, Attr14-, Attr16-}          | 支持度: 0.0785
+模式: {Attr3+, Attr14-, Attr17+}          | 支持度: 0.0300
+模式: {Attr3+, Attr14-, Attr18-}          | 支持度: 0.0300
+模式: {Attr3+, Attr14-, Attr19+}          | 支持度: 0.0305
+模式: {Attr3+, Attr15+}                   | 支持度: 0.0485
+模式: {Attr3+, Attr15-}                   | 支持度: 0.0570
+模式: {Attr3+, Attr15-, Attr16-}          | 支持度: 0.0300
+模式: {Attr3+, Attr16-}                   | 支持度: 0.1496
+模式: {Attr3+, Attr16-, Attr17+}          | 支持度: 0.0305
+模式: {Attr3+, Attr17+}                   | 支持度: 0.0415
+模式: {Attr3+, Attr17-}                   | 支持度: 0.0410
+模式: {Attr3+, Attr18+}                   | 支持度: 0.0390
+模式: {Attr3+, Attr18-}                   | 支持度: 0.0415
+模式: {Attr3+, Attr19+}                   | 支持度: 0.0440
+模式: {Attr3+, Attr19-}                   | 支持度: 0.0390
+模式: {Attr4+, Attr5+}                    | 支持度: 0.0405
+模式: {Attr4+, Attr5-}                    | 支持度: 0.0410
+模式: {Attr4+, Attr6+}                    | 支持度: 0.1486
+模式: {Attr4+, Attr6+, Attr7+}            | 支持度: 0.0310
+模式: {Attr4+, Attr6+, Attr9-}            | 支持度: 0.0735
+模式: {Attr4+, Attr6+, Attr9-, Attr11+}   | 支持度: 0.0505
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr12+} | 支持度: 0.0390
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr12+, Attr13+} | 支持度: 0.0335
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0300
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr12+, Attr14+} | 支持度: 0.0330
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr12+, Attr16+} | 支持度: 0.0340
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr13+} | 支持度: 0.0405
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr13+, Attr14+} | 支持度: 0.0340
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0305
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr13+, Attr16+} | 支持度: 0.0340
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr14+} | 支持度: 0.0410
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr14+, Attr16+} | 支持度: 0.0340
+模式: {Attr4+, Attr6+, Attr9-, Attr11+, Attr16+} | 支持度: 0.0400
+模式: {Attr4+, Attr6+, Attr9-, Attr12+}   | 支持度: 0.0510
+模式: {Attr4+, Attr6+, Attr9-, Attr12+, Attr13+} | 支持度: 0.0390
+模式: {Attr4+, Attr6+, Attr9-, Attr12+, Attr13+, Attr14+} | 支持度: 0.0325
+模式: {Attr4+, Attr6+, Attr9-, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0300
+模式: {Attr4+, Attr6+, Attr9-, Attr12+, Attr13+, Attr16+} | 支持度: 0.0335
+模式: {Attr4+, Attr6+, Attr9-, Attr12+, Attr14+} | 支持度: 0.0390
+模式: {Attr4+, Attr6+, Attr9-, Attr12+, Attr14+, Attr16+} | 支持度: 0.0335
+模式: {Attr4+, Attr6+, Attr9-, Attr12+, Attr16+} | 支持度: 0.0380
+模式: {Attr4+, Attr6+, Attr9-, Attr13+}   | 支持度: 0.0510
+模式: {Attr4+, Attr6+, Attr9-, Attr13+, Attr14+} | 支持度: 0.0415
+模式: {Attr4+, Attr6+, Attr9-, Attr13+, Attr14+, Attr16+} | 支持度: 0.0335
+模式: {Attr4+, Attr6+, Attr9-, Attr13+, Attr16+} | 支持度: 0.0400
+模式: {Attr4+, Attr6+, Attr9-, Attr14+}   | 支持度: 0.0525
+模式: {Attr4+, Attr6+, Attr9-, Attr14+, Attr16+} | 支持度: 0.0390
+模式: {Attr4+, Attr6+, Attr9-, Attr16+}   | 支持度: 0.0510
+模式: {Attr4+, Attr6+, Attr11+}           | 支持度: 0.0760
+模式: {Attr4+, Attr6+, Attr11+, Attr12+}  | 支持度: 0.0530
+模式: {Attr4+, Attr6+, Attr11+, Attr12+, Attr13+} | 支持度: 0.0415
+模式: {Attr4+, Attr6+, Attr11+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0330
+模式: {Attr4+, Attr6+, Attr11+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0345
+模式: {Attr4+, Attr6+, Attr11+, Attr12+, Attr14+} | 支持度: 0.0395
+模式: {Attr4+, Attr6+, Attr11+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0335
+模式: {Attr4+, Attr6+, Attr11+, Attr12+, Attr16+} | 支持度: 0.0400
+模式: {Attr4+, Attr6+, Attr11+, Attr13+}  | 支持度: 0.0510
+模式: {Attr4+, Attr6+, Attr11+, Attr13+, Attr14+} | 支持度: 0.0395
+模式: {Attr4+, Attr6+, Attr11+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0330
+模式: {Attr4+, Attr6+, Attr11+, Attr13+, Attr16+} | 支持度: 0.0420
+模式: {Attr4+, Attr6+, Attr11+, Attr14+}  | 支持度: 0.0530
+模式: {Attr4+, Attr6+, Attr11+, Attr14+, Attr16+} | 支持度: 0.0395
+模式: {Attr4+, Attr6+, Attr11+, Attr16+}  | 支持度: 0.0525
+模式: {Attr4+, Attr6+, Attr12+}           | 支持度: 0.0735
+模式: {Attr4+, Attr6+, Attr12+, Attr13+}  | 支持度: 0.0500
+模式: {Attr4+, Attr6+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0385
+模式: {Attr4+, Attr6+, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0335
+模式: {Attr4+, Attr6+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0395
+模式: {Attr4+, Attr6+, Attr12+, Attr14+}  | 支持度: 0.0515
+模式: {Attr4+, Attr6+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0400
+模式: {Attr4+, Attr6+, Attr12+, Attr16+}  | 支持度: 0.0500
+模式: {Attr4+, Attr6+, Attr13+}           | 支持度: 0.0735
+模式: {Attr4+, Attr6+, Attr13+, Attr14+}  | 支持度: 0.0530
+模式: {Attr4+, Attr6+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0400
+模式: {Attr4+, Attr6+, Attr13+, Attr16+}  | 支持度: 0.0500
+模式: {Attr4+, Attr6+, Attr14+}           | 支持度: 0.0740
+模式: {Attr4+, Attr6+, Attr14+, Attr16+}  | 支持度: 0.0530
+模式: {Attr4+, Attr6+, Attr15+}           | 支持度: 0.0315
+模式: {Attr4+, Attr6+, Attr16+}           | 支持度: 0.0740
+模式: {Attr4+, Attr7+}                    | 支持度: 0.0555
+模式: {Attr4+, Attr7+, Attr8+}            | 支持度: 0.0350
+模式: {Attr4+, Attr7+, Attr9-}            | 支持度: 0.0300
+模式: {Attr4+, Attr7+, Attr13+}           | 支持度: 0.0305
+模式: {Attr4+, Attr7+, Attr15+}           | 支持度: 0.0345
+模式: {Attr4+, Attr7-}                    | 支持度: 0.0475
+模式: {Attr4+, Attr7-, Attr15-}           | 支持度: 0.0310
+模式: {Attr4+, Attr8+}                    | 支持度: 0.0595
+模式: {Attr4+, Attr8+, Attr9-}            | 支持度: 0.0300
+模式: {Attr4+, Attr8+, Attr11+}           | 支持度: 0.0305
+模式: {Attr4+, Attr8+, Attr13+}           | 支持度: 0.0310
+模式: {Attr4+, Attr8+, Attr15+}           | 支持度: 0.0350
+模式: {Attr4+, Attr8+, Attr16+}           | 支持度: 0.0315
+模式: {Attr4+, Attr8-}                    | 支持度: 0.0500
+模式: {Attr4+, Attr9-}                    | 支持度: 0.1501
+模式: {Attr4+, Attr9-, Attr11+}           | 支持度: 0.0760
+模式: {Attr4+, Attr9-, Attr11+, Attr12+}  | 支持度: 0.0505
+模式: {Attr4+, Attr9-, Attr11+, Attr12+, Attr13+} | 支持度: 0.0390
+模式: {Attr4+, Attr9-, Attr11+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0325
+模式: {Attr4+, Attr9-, Attr11+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0335
+模式: {Attr4+, Attr9-, Attr11+, Attr12+, Attr14+} | 支持度: 0.0405
+模式: {Attr4+, Attr9-, Attr11+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0345
+模式: {Attr4+, Attr9-, Attr11+, Attr12+, Attr16+} | 支持度: 0.0420
+模式: {Attr4+, Attr9-, Attr11+, Attr13+}  | 支持度: 0.0505
+模式: {Attr4+, Attr9-, Attr11+, Attr13+, Attr14+} | 支持度: 0.0400
+模式: {Attr4+, Attr9-, Attr11+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0325
+模式: {Attr4+, Attr9-, Attr11+, Attr13+, Attr16+} | 支持度: 0.0405
+模式: {Attr4+, Attr9-, Attr11+, Attr14+}  | 支持度: 0.0515
+模式: {Attr4+, Attr9-, Attr11+, Attr14+, Attr16+} | 支持度: 0.0395
+模式: {Attr4+, Attr9-, Attr11+, Attr16+}  | 支持度: 0.0515
+模式: {Attr4+, Attr9-, Attr12+}           | 支持度: 0.0725
+模式: {Attr4+, Attr9-, Attr12+, Attr13+}  | 支持度: 0.0485
+模式: {Attr4+, Attr9-, Attr12+, Attr13+, Attr14+} | 支持度: 0.0400
+模式: {Attr4+, Attr9-, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0335
+模式: {Attr4+, Attr9-, Attr12+, Attr13+, Attr16+} | 支持度: 0.0385
+模式: {Attr4+, Attr9-, Attr12+, Attr14+}  | 支持度: 0.0505
+模式: {Attr4+, Attr9-, Attr12+, Attr14+, Attr16+} | 支持度: 0.0400
+模式: {Attr4+, Attr9-, Attr12+, Attr16+}  | 支持度: 0.0500
+模式: {Attr4+, Attr9-, Attr13+}           | 支持度: 0.0720
+模式: {Attr4+, Attr9-, Attr13+, Attr14+}  | 支持度: 0.0520
+模式: {Attr4+, Attr9-, Attr13+, Attr14+, Attr16+} | 支持度: 0.0410
+模式: {Attr4+, Attr9-, Attr13+, Attr16+}  | 支持度: 0.0505
+模式: {Attr4+, Attr9-, Attr14+}           | 支持度: 0.0755
+模式: {Attr4+, Attr9-, Attr14+, Attr16+}  | 支持度: 0.0490
+模式: {Attr4+, Attr9-, Attr16+}           | 支持度: 0.0710
+模式: {Attr4+, Attr10+}                   | 支持度: 0.0410
+模式: {Attr4+, Attr10-}                   | 支持度: 0.0415
+模式: {Attr4+, Attr11+}                   | 支持度: 0.1511
+模式: {Attr4+, Attr11+, Attr12+}          | 支持度: 0.0730
+模式: {Attr4+, Attr11+, Attr12+, Attr13+} | 支持度: 0.0520
+模式: {Attr4+, Attr11+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0400
+模式: {Attr4+, Attr11+, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0350
+模式: {Attr4+, Attr11+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0410
+模式: {Attr4+, Attr11+, Attr12+, Attr14+} | 支持度: 0.0500
+模式: {Attr4+, Attr11+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0410
+模式: {Attr4+, Attr11+, Attr12+, Attr16+} | 支持度: 0.0530
+模式: {Attr4+, Attr11+, Attr13+}          | 支持度: 0.0755
+模式: {Attr4+, Attr11+, Attr13+, Attr14+} | 支持度: 0.0515
+模式: {Attr4+, Attr11+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0390
+模式: {Attr4+, Attr11+, Attr13+, Attr16+} | 支持度: 0.0545
+模式: {Attr4+, Attr11+, Attr14+}          | 支持度: 0.0760
+模式: {Attr4+, Attr11+, Attr14+, Attr16+} | 支持度: 0.0520
+模式: {Attr4+, Attr11+, Attr16+}          | 支持度: 0.0760
+模式: {Attr4+, Attr12+}                   | 支持度: 0.1486
+模式: {Attr4+, Attr12+, Attr13+}          | 支持度: 0.0710
+模式: {Attr4+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0510
+模式: {Attr4+, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0405
+模式: {Attr4+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0495
+模式: {Attr4+, Attr12+, Attr14+}          | 支持度: 0.0750
+模式: {Attr4+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0520
+模式: {Attr4+, Attr12+, Attr16+}          | 支持度: 0.0745
+模式: {Attr4+, Attr12+, Attr19-}          | 支持度: 0.0300
+模式: {Attr4+, Attr13+}                   | 支持度: 0.1446
+模式: {Attr4+, Attr13+, Attr14+}          | 支持度: 0.0760
+模式: {Attr4+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0530
+模式: {Attr4+, Attr13+, Attr15+}          | 支持度: 0.0300
+模式: {Attr4+, Attr13+, Attr16+}          | 支持度: 0.0750
+模式: {Attr4+, Attr14+}                   | 支持度: 0.1536
+模式: {Attr4+, Attr14+, Attr16+}          | 支持度: 0.0760
+模式: {Attr4+, Attr15+}                   | 支持度: 0.0575
+模式: {Attr4+, Attr15+, Attr16+}          | 支持度: 0.0300
+模式: {Attr4+, Attr15-}                   | 支持度: 0.0485
+模式: {Attr4+, Attr16+}                   | 支持度: 0.1526
+模式: {Attr4+, Attr17+}                   | 支持度: 0.0410
+模式: {Attr4+, Attr17-}                   | 支持度: 0.0425
+模式: {Attr4+, Attr18+}                   | 支持度: 0.0420
+模式: {Attr4+, Attr18-}                   | 支持度: 0.0380
+模式: {Attr4+, Attr19+}                   | 支持度: 0.0410
+模式: {Attr4+, Attr19-}                   | 支持度: 0.0425
+模式: {Attr5+, Attr6+}                    | 支持度: 0.0400
+模式: {Attr5+, Attr6-}                    | 支持度: 0.0395
+模式: {Attr5+, Attr7+}                    | 支持度: 0.0415
+模式: {Attr5+, Attr7-}                    | 支持度: 0.0450
+模式: {Attr5+, Attr7-, Attr8-}            | 支持度: 0.0300
+模式: {Attr5+, Attr8+}                    | 支持度: 0.0405
+模式: {Attr5+, Attr8-}                    | 支持度: 0.0430
+模式: {Attr5+, Attr8-, Attr15-}           | 支持度: 0.0300
+模式: {Attr5+, Attr9+}                    | 支持度: 0.0395
+模式: {Attr5+, Attr9+, Attr11-}           | 支持度: 0.0300
+模式: {Attr5+, Attr9-}                    | 支持度: 0.0415
+模式: {Attr5+, Attr10+}                   | 支持度: 0.0405
+模式: {Attr5+, Attr10-}                   | 支持度: 0.0400
+模式: {Attr5+, Attr11+}                   | 支持度: 0.0405
+模式: {Attr5+, Attr11-}                   | 支持度: 0.0410
+模式: {Attr5+, Attr12+}                   | 支持度: 0.0405
+模式: {Attr5+, Attr12-}                   | 支持度: 0.0410
+模式: {Attr5+, Attr13+}                   | 支持度: 0.0405
+模式: {Attr5+, Attr13-}                   | 支持度: 0.0420
+模式: {Attr5+, Attr14+}                   | 支持度: 0.0415
+模式: {Attr5+, Attr14-}                   | 支持度: 0.0420
+模式: {Attr5+, Attr15+}                   | 支持度: 0.0390
+模式: {Attr5+, Attr15-}                   | 支持度: 0.0465
+模式: {Attr5+, Attr16+}                   | 支持度: 0.0395
+模式: {Attr5+, Attr16-}                   | 支持度: 0.0400
+模式: {Attr5+, Attr17+}                   | 支持度: 0.0425
+模式: {Attr5+, Attr17-}                   | 支持度: 0.0415
+模式: {Attr5+, Attr18+}                   | 支持度: 0.0410
+模式: {Attr5+, Attr18-}                   | 支持度: 0.0420
+模式: {Attr5+, Attr19+}                   | 支持度: 0.0420
+模式: {Attr5+, Attr19-}                   | 支持度: 0.0405
+模式: {Attr6+, Attr7+}                    | 支持度: 0.0560
+模式: {Attr6+, Attr7+, Attr8+}            | 支持度: 0.0335
+模式: {Attr6+, Attr7+, Attr9-}            | 支持度: 0.0305
+模式: {Attr6+, Attr7+, Attr15+}           | 支持度: 0.0350
+模式: {Attr6+, Attr7+, Attr16+}           | 支持度: 0.0310
+模式: {Attr6+, Attr7-}                    | 支持度: 0.0495
+模式: {Attr6+, Attr7-, Attr8-}            | 支持度: 0.0315
+模式: {Attr6+, Attr7-, Attr15-}           | 支持度: 0.0310
+模式: {Attr6+, Attr8+}                    | 支持度: 0.0570
+模式: {Attr6+, Attr8+, Attr9-}            | 支持度: 0.0300
+模式: {Attr6+, Attr8+, Attr13+}           | 支持度: 0.0300
+模式: {Attr6+, Attr8+, Attr15+}           | 支持度: 0.0365
+模式: {Attr6+, Attr8-}                    | 支持度: 0.0505
+模式: {Attr6+, Attr9-}                    | 支持度: 0.1536
+模式: {Attr6+, Attr9-, Attr11+}           | 支持度: 0.0770
+模式: {Attr6+, Attr9-, Attr11+, Attr12+}  | 支持度: 0.0510
+模式: {Attr6+, Attr9-, Attr11+, Attr12+, Attr13+} | 支持度: 0.0405
+模式: {Attr6+, Attr9-, Attr11+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0330
+模式: {Attr6+, Attr9-, Attr11+, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0300
+模式: {Attr6+, Attr9-, Attr11+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0345
+模式: {Attr6+, Attr9-, Attr11+, Attr12+, Attr14+} | 支持度: 0.0400
+模式: {Attr6+, Attr9-, Attr11+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0345
+模式: {Attr6+, Attr9-, Attr11+, Attr12+, Attr16+} | 支持度: 0.0405
+模式: {Attr6+, Attr9-, Attr11+, Attr13+}  | 支持度: 0.0530
+模式: {Attr6+, Attr9-, Attr11+, Attr13+, Attr14+} | 支持度: 0.0400
+模式: {Attr6+, Attr9-, Attr11+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0340
+模式: {Attr6+, Attr9-, Attr11+, Attr13+, Attr16+} | 支持度: 0.0400
+模式: {Attr6+, Attr9-, Attr11+, Attr14+}  | 支持度: 0.0520
+模式: {Attr6+, Attr9-, Attr11+, Attr14+, Attr16+} | 支持度: 0.0415
+模式: {Attr6+, Attr9-, Attr11+, Attr16+}  | 支持度: 0.0505
+模式: {Attr6+, Attr9-, Attr12+}           | 支持度: 0.0760
+模式: {Attr6+, Attr9-, Attr12+, Attr13+}  | 支持度: 0.0495
+模式: {Attr6+, Attr9-, Attr12+, Attr13+, Attr14+} | 支持度: 0.0390
+模式: {Attr6+, Attr9-, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0335
+模式: {Attr6+, Attr9-, Attr12+, Attr13+, Attr16+} | 支持度: 0.0395
+模式: {Attr6+, Attr9-, Attr12+, Attr14+}  | 支持度: 0.0515
+模式: {Attr6+, Attr9-, Attr12+, Attr14+, Attr16+} | 支持度: 0.0410
+模式: {Attr6+, Attr9-, Attr12+, Attr16+}  | 支持度: 0.0510
+模式: {Attr6+, Attr9-, Attr13+}           | 支持度: 0.0755
+模式: {Attr6+, Attr9-, Attr13+, Attr14+}  | 支持度: 0.0515
+模式: {Attr6+, Attr9-, Attr13+, Attr14+, Attr16+} | 支持度: 0.0405
+模式: {Attr6+, Attr9-, Attr13+, Attr16+}  | 支持度: 0.0510
+模式: {Attr6+, Attr9-, Attr14+}           | 支持度: 0.0780
+模式: {Attr6+, Attr9-, Attr14+, Attr16+}  | 支持度: 0.0510
+模式: {Attr6+, Attr9-, Attr15+}           | 支持度: 0.0300
+模式: {Attr6+, Attr9-, Attr16+}           | 支持度: 0.0720
+模式: {Attr6+, Attr10+}                   | 支持度: 0.0415
+模式: {Attr6+, Attr10+, Attr13+}          | 支持度: 0.0300
+模式: {Attr6+, Attr10-}                   | 支持度: 0.0430
+模式: {Attr6+, Attr11+}                   | 支持度: 0.1506
+模式: {Attr6+, Attr11+, Attr12+}          | 支持度: 0.0755
+模式: {Attr6+, Attr11+, Attr12+, Attr13+} | 支持度: 0.0505
+模式: {Attr6+, Attr11+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0400
+模式: {Attr6+, Attr11+, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0350
+模式: {Attr6+, Attr11+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0410
+模式: {Attr6+, Attr11+, Attr12+, Attr14+} | 支持度: 0.0510
+模式: {Attr6+, Attr11+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0405
+模式: {Attr6+, Attr11+, Attr12+, Attr16+} | 支持度: 0.0520
+模式: {Attr6+, Attr11+, Attr13+}          | 支持度: 0.0770
+模式: {Attr6+, Attr11+, Attr13+, Attr14+} | 支持度: 0.0520
+模式: {Attr6+, Attr11+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0395
+模式: {Attr6+, Attr11+, Attr13+, Attr16+} | 支持度: 0.0515
+模式: {Attr6+, Attr11+, Attr14+}          | 支持度: 0.0750
+模式: {Attr6+, Attr11+, Attr14+, Attr16+} | 支持度: 0.0520
+模式: {Attr6+, Attr11+, Attr16+}          | 支持度: 0.0755
+模式: {Attr6+, Attr12+}                   | 支持度: 0.1526
+模式: {Attr6+, Attr12+, Attr13+}          | 支持度: 0.0740
+模式: {Attr6+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0515
+模式: {Attr6+, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0395
+模式: {Attr6+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0510
+模式: {Attr6+, Attr12+, Attr14+}          | 支持度: 0.0775
+模式: {Attr6+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0510
+模式: {Attr6+, Attr12+, Attr16+}          | 支持度: 0.0730
+模式: {Attr6+, Attr13+}                   | 支持度: 0.1466
+模式: {Attr6+, Attr13+, Attr14+}          | 支持度: 0.0780
+模式: {Attr6+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0510
+模式: {Attr6+, Attr13+, Attr15+}          | 支持度: 0.0310
+模式: {Attr6+, Attr13+, Attr16+}          | 支持度: 0.0740
+模式: {Attr6+, Attr14+}                   | 支持度: 0.1536
+模式: {Attr6+, Attr14+, Attr15+}          | 支持度: 0.0310
+模式: {Attr6+, Attr14+, Attr16+}          | 支持度: 0.0765
+模式: {Attr6+, Attr15+}                   | 支持度: 0.0585
+模式: {Attr6+, Attr15-}                   | 支持度: 0.0495
+模式: {Attr6+, Attr16+}                   | 支持度: 0.1471
+模式: {Attr6+, Attr17+}                   | 支持度: 0.0425
+模式: {Attr6+, Attr17-}                   | 支持度: 0.0435
+模式: {Attr6+, Attr18+}                   | 支持度: 0.0415
+模式: {Attr6+, Attr18-}                   | 支持度: 0.0400
+模式: {Attr6+, Attr19+}                   | 支持度: 0.0415
+模式: {Attr6+, Attr19-}                   | 支持度: 0.0450
+模式: {Attr7+, Attr8+}                    | 支持度: 0.1536
+模式: {Attr7+, Attr8+, Attr9+}            | 支持度: 0.0315
+模式: {Attr7+, Attr8+, Attr9-}            | 支持度: 0.0350
+模式: {Attr7+, Attr8+, Attr11+}           | 支持度: 0.0350
+模式: {Attr7+, Attr8+, Attr11-}           | 支持度: 0.0305
+模式: {Attr7+, Attr8+, Attr12+}           | 支持度: 0.0350
+模式: {Attr7+, Attr8+, Attr12-}           | 支持度: 0.0315
+模式: {Attr7+, Attr8+, Attr13+}           | 支持度: 0.0340
+模式: {Attr7+, Attr8+, Attr13-}           | 支持度: 0.0305
+模式: {Attr7+, Attr8+, Attr14+}           | 支持度: 0.0330
+模式: {Attr7+, Attr8+, Attr14-}           | 支持度: 0.0320
+模式: {Attr7+, Attr8+, Attr15+}           | 支持度: 0.0755
+模式: {Attr7+, Attr8+, Attr16+}           | 支持度: 0.0340
+模式: {Attr7+, Attr8+, Attr16-}           | 支持度: 0.0325
+模式: {Attr7+, Attr9+}                    | 支持度: 0.0490
+模式: {Attr7+, Attr9+, Attr15+}           | 支持度: 0.0320
+模式: {Attr7+, Attr9-}                    | 支持度: 0.0565
+模式: {Attr7+, Attr9-, Attr14+}           | 支持度: 0.0305
+模式: {Attr7+, Attr9-, Attr15+}           | 支持度: 0.0345
+模式: {Attr7+, Attr10+}                   | 支持度: 0.0445
+模式: {Attr7+, Attr10-}                   | 支持度: 0.0425
+模式: {Attr7+, Attr11+}                   | 支持度: 0.0580
+模式: {Attr7+, Attr11+, Attr14+}          | 支持度: 0.0305
+模式: {Attr7+, Attr11+, Attr15+}          | 支持度: 0.0340
+模式: {Attr7+, Attr11+, Attr16+}          | 支持度: 0.0300
+模式: {Attr7+, Attr11-}                   | 支持度: 0.0500
+模式: {Attr7+, Attr11-, Attr15+}          | 支持度: 0.0310
+模式: {Attr7+, Attr12+}                   | 支持度: 0.0580
+模式: {Attr7+, Attr12+, Attr13+}          | 支持度: 0.0300
+模式: {Attr7+, Attr12+, Attr15+}          | 支持度: 0.0345
+模式: {Attr7+, Attr12-}                   | 支持度: 0.0490
+模式: {Attr7+, Attr12-, Attr15+}          | 支持度: 0.0320
+模式: {Attr7+, Attr13+}                   | 支持度: 0.0555
+模式: {Attr7+, Attr13+, Attr15+}          | 支持度: 0.0345
+模式: {Attr7+, Attr13-}                   | 支持度: 0.0505
+模式: {Attr7+, Attr13-, Attr15+}          | 支持度: 0.0330
+模式: {Attr7+, Attr14+}                   | 支持度: 0.0575
+模式: {Attr7+, Attr14+, Attr15+}          | 支持度: 0.0340
+模式: {Attr7+, Attr14-}                   | 支持度: 0.0495
+模式: {Attr7+, Attr14-, Attr15+}          | 支持度: 0.0325
+模式: {Attr7+, Attr15+}                   | 支持度: 0.1486
+模式: {Attr7+, Attr15+, Attr16+}          | 支持度: 0.0340
+模式: {Attr7+, Attr15+, Attr16-}          | 支持度: 0.0300
+模式: {Attr7+, Attr16+}                   | 支持度: 0.0580
+模式: {Attr7+, Attr16-}                   | 支持度: 0.0490
+模式: {Attr7+, Attr17+}                   | 支持度: 0.0405
+模式: {Attr7+, Attr17-}                   | 支持度: 0.0400
+模式: {Attr7+, Attr18+}                   | 支持度: 0.0430
+模式: {Attr7+, Attr18-}                   | 支持度: 0.0410
+模式: {Attr7+, Attr19+}                   | 支持度: 0.0405
+模式: {Attr7+, Attr19-}                   | 支持度: 0.0410
+模式: {Attr8+, Attr9+}                    | 支持度: 0.0480
+模式: {Attr8+, Attr9+, Attr15+}           | 支持度: 0.0305
+模式: {Attr8+, Attr9-}                    | 支持度: 0.0555
+模式: {Attr8+, Attr9-, Attr11+}           | 支持度: 0.0300
+模式: {Attr8+, Attr9-, Attr12+}           | 支持度: 0.0315
+模式: {Attr8+, Attr9-, Attr15+}           | 支持度: 0.0350
+模式: {Attr8+, Attr9-, Attr16+}           | 支持度: 0.0305
+模式: {Attr8+, Attr10+}                   | 支持度: 0.0435
+模式: {Attr8+, Attr10-}                   | 支持度: 0.0405
+模式: {Attr8+, Attr11+}                   | 支持度: 0.0585
+模式: {Attr8+, Attr11+, Attr14+}          | 支持度: 0.0305
+模式: {Attr8+, Attr11+, Attr15+}          | 支持度: 0.0340
+模式: {Attr8+, Attr11+, Attr16+}          | 支持度: 0.0310
+模式: {Attr8+, Attr11-}                   | 支持度: 0.0510
+模式: {Attr8+, Attr12+}                   | 支持度: 0.0575
+模式: {Attr8+, Attr12+, Attr14+}          | 支持度: 0.0300
+模式: {Attr8+, Attr12+, Attr15+}          | 支持度: 0.0345
+模式: {Attr8+, Attr12-}                   | 支持度: 0.0500
+模式: {Attr8+, Attr12-, Attr15+}          | 支持度: 0.0305
+模式: {Attr8+, Attr13+}                   | 支持度: 0.0585
+模式: {Attr8+, Attr13+, Attr15+}          | 支持度: 0.0360
+模式: {Attr8+, Attr13+, Attr16+}          | 支持度: 0.0300
+模式: {Attr8+, Attr13-}                   | 支持度: 0.0475
+模式: {Attr8+, Attr13-, Attr15+}          | 支持度: 0.0305
+模式: {Attr8+, Attr14+}                   | 支持度: 0.0550
+模式: {Attr8+, Attr14+, Attr15+}          | 支持度: 0.0345
+模式: {Attr8+, Attr14-}                   | 支持度: 0.0505
+模式: {Attr8+, Attr14-, Attr15+}          | 支持度: 0.0315
+模式: {Attr8+, Attr15+}                   | 支持度: 0.1516
+模式: {Attr8+, Attr15+, Attr16+}          | 支持度: 0.0350
+模式: {Attr8+, Attr15+, Attr16-}          | 支持度: 0.0315
+模式: {Attr8+, Attr15+, Attr19-}          | 支持度: 0.0300
+模式: {Attr8+, Attr16+}                   | 支持度: 0.0585
+模式: {Attr8+, Attr16-}                   | 支持度: 0.0530
+模式: {Attr8+, Attr17+}                   | 支持度: 0.0400
+模式: {Attr8+, Attr17-}                   | 支持度: 0.0415
+模式: {Attr8+, Attr18+}                   | 支持度: 0.0420
+模式: {Attr8+, Attr18-}                   | 支持度: 0.0415
+模式: {Attr8+, Attr19+}                   | 支持度: 0.0435
+模式: {Attr8+, Attr19-}                   | 支持度: 0.0410
+模式: {Attr9+, Attr10+}                   | 支持度: 0.0400
+模式: {Attr9+, Attr10-}                   | 支持度: 0.0440
+模式: {Attr9+, Attr10-, Attr12-}          | 支持度: 0.0300
+模式: {Attr9+, Attr11-}                   | 支持度: 0.1541
+模式: {Attr9+, Attr11-, Attr12-}          | 支持度: 0.0735
+模式: {Attr9+, Attr11-, Attr12-, Attr13-} | 支持度: 0.0515
+模式: {Attr9+, Attr11-, Attr12-, Attr13-, Attr14-} | 支持度: 0.0395
+模式: {Attr9+, Attr11-, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0335
+模式: {Attr9+, Attr11-, Attr12-, Attr13-, Attr16-} | 支持度: 0.0405
+模式: {Attr9+, Attr11-, Attr12-, Attr14-} | 支持度: 0.0530
+模式: {Attr9+, Attr11-, Attr12-, Attr14-, Attr16-} | 支持度: 0.0415
+模式: {Attr9+, Attr11-, Attr12-, Attr16-} | 支持度: 0.0500
+模式: {Attr9+, Attr11-, Attr13-}          | 支持度: 0.0745
+模式: {Attr9+, Attr11-, Attr13-, Attr14-} | 支持度: 0.0515
+模式: {Attr9+, Attr11-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0395
+模式: {Attr9+, Attr11-, Attr13-, Attr16-} | 支持度: 0.0495
+模式: {Attr9+, Attr11-, Attr14-}          | 支持度: 0.0780
+模式: {Attr9+, Attr11-, Attr14-, Attr16-} | 支持度: 0.0505
+模式: {Attr9+, Attr11-, Attr16-}          | 支持度: 0.0750
+模式: {Attr9+, Attr12-}                   | 支持度: 0.1496
+模式: {Attr9+, Attr12-, Attr13-}          | 支持度: 0.0735
+模式: {Attr9+, Attr12-, Attr13-, Attr14-} | 支持度: 0.0505
+模式: {Attr9+, Attr12-, Attr13-, Attr14-, Attr16-} | 支持度: 0.0385
+模式: {Attr9+, Attr12-, Attr13-, Attr16-} | 支持度: 0.0500
+模式: {Attr9+, Attr12-, Attr14-}          | 支持度: 0.0750
+模式: {Attr9+, Attr12-, Attr14-, Attr16-} | 支持度: 0.0540
+模式: {Attr9+, Attr12-, Attr15-}          | 支持度: 0.0300
+模式: {Attr9+, Attr12-, Attr16-}          | 支持度: 0.0730
+模式: {Attr9+, Attr13-}                   | 支持度: 0.1471
+模式: {Attr9+, Attr13-, Attr14-}          | 支持度: 0.0730
+模式: {Attr9+, Attr13-, Attr14-, Attr16-} | 支持度: 0.0490
+模式: {Attr9+, Attr13-, Attr16-}          | 支持度: 0.0750
+模式: {Attr9+, Attr14-}                   | 支持度: 0.1511
+模式: {Attr9+, Attr14-, Attr16-}          | 支持度: 0.0745
+模式: {Attr9+, Attr15+}                   | 支持度: 0.0510
+模式: {Attr9+, Attr15-}                   | 支持度: 0.0570
+模式: {Attr9+, Attr16-}                   | 支持度: 0.1471
+模式: {Attr9+, Attr17+}                   | 支持度: 0.0420
+模式: {Attr9+, Attr17-}                   | 支持度: 0.0410
+模式: {Attr9+, Attr18+}                   | 支持度: 0.0390
+模式: {Attr9+, Attr18-}                   | 支持度: 0.0450
+模式: {Attr9+, Attr19+}                   | 支持度: 0.0435
+模式: {Attr9+, Attr19-}                   | 支持度: 0.0430
+模式: {Attr10+, Attr11+}                  | 支持度: 0.0405
+模式: {Attr10+, Attr11-}                  | 支持度: 0.0430
+模式: {Attr10+, Attr12+}                  | 支持度: 0.0435
+模式: {Attr10+, Attr12-}                  | 支持度: 0.0395
+模式: {Attr10+, Attr13+}                  | 支持度: 0.0410
+模式: {Attr10+, Attr13-}                  | 支持度: 0.0420
+模式: {Attr10+, Attr14+}                  | 支持度: 0.0425
+模式: {Attr10+, Attr14-}                  | 支持度: 0.0395
+模式: {Attr10+, Attr15+}                  | 支持度: 0.0430
+模式: {Attr10+, Attr15-}                  | 支持度: 0.0415
+模式: {Attr10+, Attr16+}                  | 支持度: 0.0390
+模式: {Attr10+, Attr16-}                  | 支持度: 0.0420
+模式: {Attr10+, Attr17+}                  | 支持度: 0.0405
+模式: {Attr10+, Attr17-}                  | 支持度: 0.0410
+模式: {Attr10+, Attr18+}                  | 支持度: 0.0405
+模式: {Attr10+, Attr18-}                  | 支持度: 0.0400
+模式: {Attr10+, Attr19+}                  | 支持度: 0.0435
+模式: {Attr10+, Attr19-}                  | 支持度: 0.0405
+模式: {Attr11+, Attr12+}                  | 支持度: 0.1516
+模式: {Attr11+, Attr12+, Attr13+}         | 支持度: 0.0760
+模式: {Attr11+, Attr12+, Attr13+, Attr14+} | 支持度: 0.0520
+模式: {Attr11+, Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0410
+模式: {Attr11+, Attr12+, Attr13+, Attr16+} | 支持度: 0.0510
+模式: {Attr11+, Attr12+, Attr14+}         | 支持度: 0.0765
+模式: {Attr11+, Attr12+, Attr14+, Attr16+} | 支持度: 0.0530
+模式: {Attr11+, Attr12+, Attr16+}         | 支持度: 0.0770
+模式: {Attr11+, Attr13+}                  | 支持度: 0.1551
+模式: {Attr11+, Attr13+, Attr14+}         | 支持度: 0.0740
+模式: {Attr11+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0515
+模式: {Attr11+, Attr13+, Attr16+}         | 支持度: 0.0755
+模式: {Attr11+, Attr13+, Attr19-}         | 支持度: 0.0300
+模式: {Attr11+, Attr14+}                  | 支持度: 0.1551
+模式: {Attr11+, Attr14+, Attr16+}         | 支持度: 0.0765
+模式: {Attr11+, Attr14+, Attr19-}         | 支持度: 0.0300
+模式: {Attr11+, Attr15+}                  | 支持度: 0.0560
+模式: {Attr11+, Attr15-}                  | 支持度: 0.0475
+模式: {Attr11+, Attr16+}                  | 支持度: 0.1511
+模式: {Attr11+, Attr16+, Attr17-}         | 支持度: 0.0300
+模式: {Attr11+, Attr17+}                  | 支持度: 0.0415
+模式: {Attr11+, Attr17-}                  | 支持度: 0.0440
+模式: {Attr11+, Attr18+}                  | 支持度: 0.0430
+模式: {Attr11+, Attr18-}                  | 支持度: 0.0395
+模式: {Attr11+, Attr19+}                  | 支持度: 0.0380
+模式: {Attr11+, Attr19-}                  | 支持度: 0.0435
+模式: {Attr12+, Attr13+}                  | 支持度: 0.1506
+模式: {Attr12+, Attr13+, Attr14+}         | 支持度: 0.0715
+模式: {Attr12+, Attr13+, Attr14+, Attr16+} | 支持度: 0.0515
+模式: {Attr12+, Attr13+, Attr15+}         | 支持度: 0.0300
+模式: {Attr12+, Attr13+, Attr16+}         | 支持度: 0.0760
+模式: {Attr12+, Attr14+}                  | 支持度: 0.1551
+模式: {Attr12+, Attr14+, Attr15+}         | 支持度: 0.0300
+模式: {Attr12+, Attr14+, Attr16+}         | 支持度: 0.0765
+模式: {Attr12+, Attr15+}                  | 支持度: 0.0545
+模式: {Attr12+, Attr15-}                  | 支持度: 0.0485
+模式: {Attr12+, Attr16+}                  | 支持度: 0.1476
+模式: {Attr12+, Attr17+}                  | 支持度: 0.0410
+模式: {Attr12+, Attr17-}                  | 支持度: 0.0425
+模式: {Attr12+, Attr18+}                  | 支持度: 0.0410
+模式: {Attr12+, Attr18-}                  | 支持度: 0.0390
+模式: {Attr12+, Attr19+}                  | 支持度: 0.0405
+模式: {Attr12+, Attr19-}                  | 支持度: 0.0420
+模式: {Attr13+, Attr14+}                  | 支持度: 0.1466
+模式: {Attr13+, Attr14+, Attr16+}         | 支持度: 0.0740
+模式: {Attr13+, Attr15+}                  | 支持度: 0.0590
+模式: {Attr13+, Attr15-}                  | 支持度: 0.0515
+模式: {Attr13+, Attr16+}                  | 支持度: 0.1501
+模式: {Attr13+, Attr17+}                  | 支持度: 0.0410
+模式: {Attr13+, Attr17-}                  | 支持度: 0.0420
+模式: {Attr13+, Attr18+}                  | 支持度: 0.0430
+模式: {Attr13+, Attr18-}                  | 支持度: 0.0435
+模式: {Attr13+, Attr19+}                  | 支持度: 0.0405
+模式: {Attr13+, Attr19-}                  | 支持度: 0.0425
+模式: {Attr14+, Attr15+}                  | 支持度: 0.0540
+模式: {Attr14+, Attr15-}                  | 支持度: 0.0525
+模式: {Attr14+, Attr16+}                  | 支持度: 0.1521
+模式: {Attr14+, Attr17+}                  | 支持度: 0.0400
+模式: {Attr14+, Attr17-}                  | 支持度: 0.0430
+模式: {Attr14+, Attr18+}                  | 支持度: 0.0425
+模式: {Attr14+, Attr18-}                  | 支持度: 0.0405
+模式: {Attr14+, Attr19+}                  | 支持度: 0.0400
+模式: {Attr14+, Attr19-}                  | 支持度: 0.0430
+模式: {Attr15+, Attr16+}                  | 支持度: 0.0540
+模式: {Attr15+, Attr16-}                  | 支持度: 0.0515
+模式: {Attr15+, Attr17+}                  | 支持度: 0.0385
+模式: {Attr15+, Attr17-}                  | 支持度: 0.0425
+模式: {Attr15+, Attr18+}                  | 支持度: 0.0405
+模式: {Attr15+, Attr18-}                  | 支持度: 0.0440
+模式: {Attr15+, Attr19+}                  | 支持度: 0.0430
+模式: {Attr15+, Attr19-}                  | 支持度: 0.0450
+模式: {Attr16+, Attr17+}                  | 支持度: 0.0410
+模式: {Attr16+, Attr17-}                  | 支持度: 0.0440
+模式: {Attr16+, Attr18+}                  | 支持度: 0.0420
+模式: {Attr16+, Attr18-}                  | 支持度: 0.0395
+模式: {Attr16+, Attr19+}                  | 支持度: 0.0420
+模式: {Attr16+, Attr19-}                  | 支持度: 0.0410
+模式: {Attr17+, Attr18+}                  | 支持度: 0.0435
+模式: {Attr17+, Attr18-}                  | 支持度: 0.0420
+模式: {Attr17+, Attr19+}                  | 支持度: 0.0440
+模式: {Attr17+, Attr19-}                  | 支持度: 0.0400
+模式: {Attr18+, Attr19+}                  | 支持度: 0.0405
+模式: {Attr18+, Attr19-}                  | 支持度: 0.0405
+======================================================================
+
+模式总数: 1490

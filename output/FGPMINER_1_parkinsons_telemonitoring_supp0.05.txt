@@ -1,0 +1,71 @@
+================ 1. 数据清洗阶段 ================
+数据集: parkinsons_telemonitoring
+清洗后维度: 5875 x 21
+
+================ 2. 模式挖掘阶段 ================
+算法: FGPMINER_1
+最小支持度: 0.05
+
+============= CPU 执行时间统计 =============
+Matrix_AND_Operation      :  12891.919 ms
+Support_Evaluation        :  41307.404 ms
+Total_Algorithm_Time      :  58334.089 ms
+==========================================
+
+============= 内存占用统计 (Peak Memory) =============
+算法执行产生的峰值内存增量 : 16136.563 MB
+======================================================
+
+============ 候选模式统计 (Candidate Count) ============
+计算过支持度的候选模式总数 : 759
+======================================================
+
+================ 3. 频繁渐进模式结果 (45 个) ================
+模式: {test_time+}                        | 支持度: 0.4156
+模式: {motor_UPDRS+}                      | 支持度: 0.1837
+模式: {total_UPDRS+}                      | 支持度: 0.1920
+模式: {Jitter(%)+}                        | 支持度: 0.2220
+模式: {Jitter(Abs)+}                      | 支持度: 0.6987
+模式: {Jitter:RAP+}                       | 支持度: 0.1450
+模式: {Jitter:PPQ5+}                      | 支持度: 0.1428
+模式: {Jitter:DDP+}                       | 支持度: 0.2898
+模式: {Shimmer+}                          | 支持度: 0.6095
+模式: {Shimmer(dB)+}                      | 支持度: 0.1449
+模式: {Shimmer:APQ3+}                     | 支持度: 0.4534
+模式: {Shimmer:APQ5+}                     | 支持度: 0.4850
+模式: {Shimmer:APQ11+}                    | 支持度: 0.5587
+模式: {Shimmer:DDA+}                      | 支持度: 0.7188
+模式: {NHR+}                              | 支持度: 0.9416
+模式: {HNR+}                              | 支持度: 0.8136
+模式: {RPDE+}                             | 支持度: 0.9242
+模式: {DFA+}                              | 支持度: 0.8990
+模式: {PPE+}                              | 支持度: 0.8131
+模式: {Jitter(%)+, Jitter(Abs)+}          | 支持度: 0.0560
+模式: {Jitter(%)+, Jitter:RAP+}           | 支持度: 0.0562
+模式: {Jitter(%)+, Jitter:RAP+, Jitter:DDP+} | 支持度: 0.0562
+模式: {Jitter(%)+, Jitter:PPQ5+}          | 支持度: 0.0564
+模式: {Jitter(%)+, Jitter:DDP+}           | 支持度: 0.0626
+模式: {Jitter:RAP+, Jitter:DDP+}          | 支持度: 0.1450
+模式: {Jitter:PPQ5+, Jitter:DDP+}         | 支持度: 0.0538
+模式: {Shimmer+, Shimmer(dB)+}            | 支持度: 0.0821
+模式: {Shimmer+, Shimmer:APQ3+}           | 支持度: 0.0819
+模式: {Shimmer+, Shimmer:APQ3+, Shimmer:DDA+} | 支持度: 0.0819
+模式: {Shimmer+, Shimmer:APQ5+}           | 支持度: 0.0882
+模式: {Shimmer+, Shimmer:APQ11+}          | 支持度: 0.0666
+模式: {Shimmer+, Shimmer:DDA+}            | 支持度: 0.0839
+模式: {Shimmer(dB)+, Shimmer:APQ3+}       | 支持度: 0.0604
+模式: {Shimmer(dB)+, Shimmer:APQ3+, Shimmer:DDA+} | 支持度: 0.0604
+模式: {Shimmer(dB)+, Shimmer:APQ5+}       | 支持度: 0.0616
+模式: {Shimmer(dB)+, Shimmer:APQ11+}      | 支持度: 0.0529
+模式: {Shimmer(dB)+, Shimmer:DDA+}        | 支持度: 0.0611
+模式: {Shimmer:APQ3+, Shimmer:APQ5+}      | 支持度: 0.0778
+模式: {Shimmer:APQ3+, Shimmer:APQ5+, Shimmer:DDA+} | 支持度: 0.0778
+模式: {Shimmer:APQ3+, Shimmer:APQ11+}     | 支持度: 0.0531
+模式: {Shimmer:APQ3+, Shimmer:APQ11+, Shimmer:DDA+} | 支持度: 0.0531
+模式: {Shimmer:APQ3+, Shimmer:DDA+}       | 支持度: 0.4534
+模式: {Shimmer:APQ5+, Shimmer:APQ11+}     | 支持度: 0.0647
+模式: {Shimmer:APQ5+, Shimmer:DDA+}       | 支持度: 0.0793
+模式: {Shimmer:APQ11+, Shimmer:DDA+}      | 支持度: 0.0540
+======================================================================
+
+模式总数: 45

@@ -11,35 +11,35 @@ public class ExperimentRunner {
     private static final Map<String, String> DATASET_PATHS = new LinkedHashMap<>();
     static {
         DATASET_PATHS.put("air_quality1k",      "dataset/rawData/air_quality1k.csv");
-        DATASET_PATHS.put("eeg_eye_state",      "dataset/rawData/eeg_eye_state.csv");
-        DATASET_PATHS.put("appliances_energy",  "dataset/rawData/appliances_energy_prediction/energydata_complete.csv");
         DATASET_PATHS.put("breast_cancer",      "dataset/rawData/breast_cancer_wisconsin_diagnostic/wdbc.data");
-        DATASET_PATHS.put("parkinsons_telemonitoring", "dataset/rawData/parkinsons_telemonitoring/parkinsons_updrs.data");
+        DATASET_PATHS.put("eeg_eye_state",      "dataset/rawData/eeg_eye_state.csv");
         DATASET_PATHS.put("page_blocks",        "dataset/rawData/page_blocks_classification/page-blocks.data.Z");
+        DATASET_PATHS.put("parkinsons_telemonitoring", "dataset/rawData/parkinsons_telemonitoring/parkinsons_updrs.data");
+        DATASET_PATHS.put("wall_following_robot_navigation",  "dataset/rawData/wall_following_robot_navigation/sensor_readings_24.data");
         DATASET_PATHS.put("synthetic_n500_m20",       "dataset/rawData/synthetic_n500_m20.csv");
         DATASET_PATHS.put("synthetic_n1k_m20",       "dataset/rawData/synthetic_n1k_m20.csv");
         DATASET_PATHS.put("synthetic_n2k_m20",       "dataset/rawData/synthetic_n2k_m20.csv");
-        DATASET_PATHS.put("synthetic_n4k_m40",       "dataset/rawData/synthetic_n4k_m40.csv");
-        DATASET_PATHS.put("synthetic_n8k_m40",       "dataset/rawData/synthetic_n8k_m40.csv");
-        DATASET_PATHS.put("synthetic_n16k_m40",       "dataset/rawData/synthetic_n16k_m40.csv");
+        DATASET_PATHS.put("synthetic_n4k_m20",       "dataset/rawData/synthetic_n4k_m20.csv");
+        DATASET_PATHS.put("synthetic_n8k_m20",       "dataset/rawData/synthetic_n8k_m20.csv");
+        DATASET_PATHS.put("synthetic_n16k_m20",       "dataset/rawData/synthetic_n16k_m20.csv");
     }
 
     public static void main(String[] args) throws Exception {
-        // ==================== 在这里配置你要跑的实验 ====================
+        // ==================== 在这里配置实验 ====================
         Map<String, double[]> config = new LinkedHashMap<>();
         // 格式：数据集名 -> 支持度数组
         // config.put("air_quality1k", new double[]{0.01, 0.009, 0.008, 0.007, 0.006, 0.005});
         // config.put("breast_cancer", new double[]{0.1, 0.09, 0.08, 0.07, 0.06, 0.05});
+        // config.put("eeg_eye_state", new double[]{0.01, 0.009, 0.008, 0.007, 0.006, 0.005});
         // config.put("page_blocks", new double[]{0.05, 0.045, 0.04, 0.035, 0.03, 0.025});
-        // config.put("parkinsons_telemonitoring", new double[]{0.05, 0.045, 0.04, 0.035, 0.03, 0.025});
-        // config.put("appliances_energy", new double[]{0.1, 0.09, 0.08, 0.07, 0.06, 0.05});
-        config.put("eeg_eye_state", new double[]{0.01, 0.009, 0.008, 0.007, 0.006, 0.005});
-//         config.put("synthetic_n500_m20", new double[]{0.02});
-//         config.put("synthetic_n1k_m20", new double[]{0.02});
-//         config.put("synthetic_n2k_m20", new double[]{0.02});
-//         config.put("synthetic_n4k_m40", new double[]{0.02});
-//         config.put("synthetic_n8k_m40", new double[]{0.02});
-//         config.put("synthetic_n16k_m40", new double[]{0.02});
+        config.put("parkinsons_telemonitoring", new double[]{0.05, 0.045, 0.04, 0.035, 0.03, 0.025});
+        config.put("wall_following_robot_navigation", new double[]{0.05, 0.045, 0.04, 0.035, 0.03, 0.025});
+        config.put("synthetic_n500_m20", new double[]{0.03});
+        config.put("synthetic_n1k_m20", new double[]{0.03});
+        config.put("synthetic_n2k_m20", new double[]{0.03});
+        config.put("synthetic_n4k_m20", new double[]{0.03});
+        config.put("synthetic_n8k_m20", new double[]{0.03});
+        config.put("synthetic_n16k_m20", new double[]{0.03});
         // ============================================================
 
         // 要运行的算法（名字必须与 Main 中的 AlgoChoice 枚举一致）
@@ -68,7 +68,7 @@ public class ExperimentRunner {
 
                     ProcessBuilder pb = new ProcessBuilder(
                             javaHome,
-                            "-Xmx40g",                // 给每个子进程固定堆大小，可按需修改
+                            "-Xmx16g",                // 给每个子进程固定堆大小，可按需修改
                             "-cp", classpath,
                             "Main",                  // 如果 Main 在某个包下，请写成 "包名.Main"
                             dataset,
